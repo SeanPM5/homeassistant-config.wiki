@@ -1,7 +1,7 @@
-Here are some tips on using Visual Studio Code with Home Assistant.
+Visual Studio Code is a completely free, open source, powerful and extensible text editor. Best of all, it's cross-platform and available on Windows, macOS, and Linux. Here are some basic tips on using Visual Studio Code to edit your Home Assistant configuration and Lovelace files.
 
 ### Download Visual Studio Code
-To begin, download Visual Studio Code from [Microsoft's website](https://code.visualstudio.com/). Not only is it super powerful, but it's completely free, open source, and cross-platform (Windows, macOS, Linux).
+To begin, download and install Visual Studio Code from [Microsoft's website](https://code.visualstudio.com/).
 
 ### Install YAML extension
 In the sidebar of Visual Studio Code, select the "Extensions" button at the bottom (looks like a cube) and then type "YAML" in the search field. Or just click this [YAML](https://marketplace.visualstudio.com/items?itemName=redhat.vscode-yaml) link and press the Install button. Once installed it will validate your files and detect any errors.
@@ -20,4 +20,9 @@ If you're going to be using Visual Studio Code primarily to edit Home Assistant 
 From now on, any new files created will default to yaml rather than plain text.
 
 ### More Tips
-to be written....
+These are just a few basic tips to get you up to speed with using VSCode, not an extensive tutorial.
+
+**Indenting** - to be written....
+
+**Commenting Out Code** - In order to comment out blocks of code, use the keyboard shortcut <kbd>command</kbd> + <kbd>/</kbd>. Once commented out the text will be green.
+
