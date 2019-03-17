@@ -3,10 +3,18 @@ Visual Studio Code is a completely free, open source, powerful and extensible te
 ### Download Visual Studio Code
 To begin, download and install Visual Studio Code from [Microsoft's website](https://code.visualstudio.com/).
 
-### Install YAML extension
+### Optional: Install VS Code Extensions
+Although you don't need to do the following, it will make your experience smoother.
+
+#### Install Home Assistant Config Helper extension
+The [Home Assistant Config Helper extension](https://marketplace.visualstudio.com/items?itemName=keesschollaart.vscode-home-assistant) by Kees Schollaart connects Visual Studio Code to your Home Assistant instance, and then provides auto completion of your entity_id's. Spend more time coding your automations and less time looking up entity_id's on the States page. Nice!
+
+![image](https://raw.githubusercontent.com/keesschollaart81/vscode-home-assistant/master/assets/screenshot.gif)
+
+#### Install YAML extension
 In the sidebar of Visual Studio Code, select the "Extensions" button at the bottom (looks like a cube) and then type "YAML" in the search field. Or just click this [YAML](https://marketplace.visualstudio.com/items?itemName=redhat.vscode-yaml) link and press the Install button. Once installed it will validate your files and detect any errors.
 
-### Install Material Design Icons extension
+#### Install Material Design Icons extension
 This [Material Design Icons Intellisense](https://marketplace.visualstudio.com/items?itemName=lukas-tr.materialdesignicons-intellisense) by lukas-tr will let you auto-suggest Material Design Icon names whenever you type `mdi:`. Here's a quick demo gif:
 
 ![image](https://raw.githubusercontent.com/lukas-tr/vscode-materialdesignicons-intellisense/master/doc/usage-6.gif)
