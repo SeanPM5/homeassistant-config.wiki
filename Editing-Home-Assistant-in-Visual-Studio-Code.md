@@ -30,7 +30,7 @@ From now on, any new files created will default to yaml rather than plain text.
 ### More Tips
 These are just a few basic tips to get you up to speed with using VSCode, not an extensive tutorial.
 
-**Indenting** - to be written....
+**Indenting** - Highlight the portion you want ot indent and then press the <kbd>tab</kbd> and it will be indented two spaces. To un-indent, do the same but <kbd>tab</kbd> + <kbd>shift</kbd> together.
 
 **Commenting Out Code** - In order to comment out blocks of code, use the keyboard shortcut <kbd>command</kbd> + <kbd>/</kbd>. Once commented out the text will be green.
 
