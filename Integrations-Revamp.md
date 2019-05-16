@@ -1,5 +1,3 @@
-# Integrations
-
 Here's some in-depth UI / UX feedback on the current Integrations section of Home Assistant 0.92.2. 
 
 This took a long time to put together so hopefully there's some solid feedback and suggestions in here. While I'm sure some of these issues are known already, I also offered potential suggestions and mockups on how to improve things. It always helps to have a second pair of eyes when it comes to UI things.
