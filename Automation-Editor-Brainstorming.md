@@ -1,0 +1,97 @@
+> This page is intended to rethink the current Automation Editor in Home Assistant. It's very much an early work in progress / brainstorming session at the moment. After I get things mostly figured out I'll create some mockups and detailed explanation of how everything would work, but that's the best I can do without any programming or webdev experience. Hopefully I come up with some good ideas that motivates someone much smarter than me into making this a reality.
+
+# Automation Editor Revamp
+It would be extremely hard to fully satisfy both novice and advanced users at the same time, so it's important to pick a certain target audience to focus on (at least initially). And it makes a lot more sense to **focus on making things as simple as possible for novice users** in my opinion. More experienced users already have a wide range of options to choose from like YAML, Node-RED, and AppDaemon among others. But for beginners there's a very steep learning curve.
+
+I think a decent middle ground would be a "Raw" button that would show the generated YAML output. So the more experienced users could use this tool to quickly build out their automations, copy the YAML output, and then just put the finishing touches on it.
+
+## Core Goals
+**Simplicity is key**
+1. User should never be asked to enter JSON, Jinja templates, or YAML
+2. User should rarely have to enter any text period, nearly everything should be done through UI. This eliminates any errors.
+3. Simplify or de-emphasize technical jargon when possible. The reason IFTTT was so successful is because literally everyone can understand the simple "if this, then that" terminology.
+4. Remove the descriptive text on the left. A simple straightforward UI shouldn't need so much explanations.
+5. Maybe have a handful of pre-made automation templates where the automation is more or less done and the user just fills in some fields MadLibs style?
+
+<hr>
+
+## Triggers
+One of the friction points for beginners is that they might know what they want to automate, but it can be difficult to transfer that into Home Assistant lingo. For example the user might know they want to turn on the lights when motion is detected but it's not immediately obvious that they should select the "State" dropdown, find the `binary_sensor.living_room_motion` entity, and type `from: off` `to: on`.
+
+So I think it would be very helpful if the triggers section focused more on common use cases. Not only does it eliminate a lot of confusion but it also provides some automation inspiration too.
+
+_When this happens..._
+* **Location Event**
+  * Leaving or arriving at home
+  * Leaving or arriving at a zone
+* **Time of Day**
+  * At sunrise or sunset
+  * At time of day
+* **State**
+  * Motion detected
+  * Light turned on
+  * Temperature is above or below
+  * Battery falls below threshhold
+* **System**
+  * Home Assistant startup or shutdown
+
+## Conditions
+_Under the condition..._ (optional)
+
+* **Time of Day**
+  * Specific Times (Start / End)
+  * During the day
+  * At night
+* **Presence** (this will use `person` component)
+  * I'm at home
+  * I'm not at home
+  * Somebody is at home
+  * Nobody is home
+* **Weekday**
+
+
+todo:
+Merge `Sun` and `Time` into one `Time of Day` condition.
+
+## Actions
+_Home Assistant should perform the following actions..._
+
+The majority of actions are going to be of the `Call Service` type, but the current implementation of this is not good in my opinion. It asks you to fill in JSON service data which is useless for 99% of people... I think that `Call Service` should become an advanced option and we simplify it to focus on the dozen or so common core use cases again:
+
+* Turn on, off, or Toggle a Light
+* Turn on, off, or Toggle a Switch
+* Turn on, off, or Toggle a Fan
+* Turn on, off, or Toggle an Input Boolean
+* Control a Media Player (on/off/play/pause/stop/adjust volume/mute)
+* Control a Camera (enable/disable motion detection, play/record/take Snapshot)
+* Adjust thermostat
+* Trigger an Automation
+* Run a script
+* Set a scene
+* Say something (TTS)
+* Notify me using... 
+
+<hr>
+
+### Testing Automations
+At the very bottom of the page would be a `TEST AUTOMATION` button where the user could test run their automation prior to saving it. This would essentially be the same as running something on the "Services" page or the `TRIGGER` button on the more-info panel, but the benefit is that user doesn't have to save and then re-edit. I don't think it's necessary, but maybe even display some kind of helper window similar to Harmony Remotes where the user is asked to choose "Everything Works Fine" and "Something Needs Fixing" or something similar. 
+
+# Sharing Automations
+
+_reword this a lot, just jotting down jumbled thoughts atm_
+
+One of the biggest features of this overhaul is that it will be built with sharing of automations in mind. 
+
+Currently it's not the easiest thing in the world to share code with others. That's why the Community forums has a massive banner and animated gif showing how to post configuration snippets, and that's why there's HassBot telling people how to use backticks to share code snippets, and getting angry when people post 15+ lines.
+
+And besides just the hassle of sharing, there is the hassle of importing them into your UI especially for new users who don't know YAML. Which file does it go in, how do I indent this, spacing, blah blah. There can be a better way.
+
+Every automation would have a Share icon/button located at the top of the page just after the automations name. This would essentially create a link that other users can import directly into their Home Assistant instance with a single click.
+
+Another cool thing that would be possible, is that when setting up an integration through the UI (Config Flow) you could have an option to automatically add some automations (do a mockup of this). So the developers of the integration could basically build. 
+
+Since everyones entities are going to be unique, it would replace the entity ID's with a variable type thing. When clicked on you select your own entity_id to be there.
+
+Why this is awesome:
+* In the documentation you could have clickable buttons that beginners can add the automations to their setup.
+
