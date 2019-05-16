@@ -11,16 +11,16 @@ I think a decent middle ground would be a "Raw" button that would show the gener
 2. User should rarely have to enter any text period, nearly everything should be done through UI. This eliminates any errors.
 3. Simplify or de-emphasize technical jargon when possible. The reason IFTTT was so successful is because literally everyone can understand the simple "if this, then that" terminology.
 4. Remove the descriptive text on the left. A simple straightforward UI shouldn't need so much explanations.
-5. Maybe have a handful of pre-made automation templates where the automation is more or less done and the user just fills in some fields MadLibs style?
+5. Maybe have a handful of pre-made automation templates where the automation is more or less done and the user just fills in some fields MadLibs style? Use [Chips](https://material.io/design/components/chips.html)?
 
 <hr>
 
 ## Triggers
-One of the friction points for beginners is that they might know what they want to automate, but it can be difficult to transfer that into Home Assistant lingo. For example the user might know they want to turn on the lights when motion is detected but it's not immediately obvious that they should select the "State" dropdown, find the `binary_sensor.living_room_motion` entity, and type `from: off` `to: on`.
+One of the friction points for beginners is that they might know what they want to automate, but it can be difficult to transfer that into Home Assistant lingo. For example the user might know they want to turn on the lights when motion is detected but it's not immediately obvious that they should select the "State" dropdown, find the `binary_sensor.living_room_motion` entity, and type `from: off` `to: on`. And this is one of the more easier examples since it's just on/off - once you start getting into the various states of an entity, things become significantly harder. 
 
 So I think it would be very helpful if the triggers section focused more on common use cases. Not only does it eliminate a lot of confusion but it also provides some automation inspiration too.
 
-_When this happens..._
+Heading: _When this happens..._
 * **Location Event**
   * Leaving or arriving at home
   * Leaving or arriving at a zone
@@ -36,7 +36,7 @@ _When this happens..._
   * Home Assistant startup or shutdown
 
 ## Conditions
-_Under the condition..._ (optional)
+Heading: _Under the condition... (optional)_
 
 * **Time of Day**
   * Specific Times (Start / End)
@@ -54,7 +54,7 @@ todo:
 Merge `Sun` and `Time` into one `Time of Day` condition.
 
 ## Actions
-_Home Assistant should perform the following actions..._
+Heading: _Home Assistant should perform the following actions..._
 
 The majority of actions are going to be of the `Call Service` type, but the current implementation of this is not good in my opinion. It asks you to fill in JSON service data which is useless for 99% of people... I think that `Call Service` should become an advanced option and we simplify it to focus on the dozen or so common core use cases again:
 
@@ -74,13 +74,35 @@ The majority of actions are going to be of the `Call Service` type, but the curr
 <hr>
 
 ### Testing Automations
-At the very bottom of the page would be a `TEST AUTOMATION` button where the user could test run their automation prior to saving it. This would essentially be the same as running something on the "Services" page or the `TRIGGER` button on the more-info panel, but the benefit is that user doesn't have to save and then re-edit. I don't think it's necessary, but maybe even display some kind of helper window similar to Harmony Remotes where the user is asked to choose "Everything Works Fine" and "Something Needs Fixing" or something similar. 
+One of the more tedious parts of writing automations even for experienced users is actually _tweaking them_ to make sure they work right. You have to save, reload automations, test, open them back up, and repeat the process. There could be a better way.
+
+At the very bottom of the page would be a `TEST AUTOMATION` button where the user could test run their automation prior to saving it. 
+
+
+
+This would be particularly helpful for automations that use `delay` command, such as if you don't want two TTS commands to overlap and then need to tweak the delay value. users would be able to tweak the delay without jumping through hoops of saving/editing/tweaking.
+
+
+This would essentially be the same as running something on the "Services" page or the `TRIGGER` button on the more-info panel, but the benefit is that user doesn't have to save and then re-edit. I don't think it's necessary, but maybe even display some kind of helper window similar to Harmony Remotes where the user is asked to choose "Everything Works Fine" and "Something Needs Fixing" or something similar. 
 
 # Sharing Automations
 
 _reword this a lot, just jotting down jumbled thoughts atm_
 
-One of the biggest features of this overhaul is that it will be built with sharing of automations in mind. 
+One of the biggest features of this overhaul is that it will be built with sharing of automations in mind. Home Assistant has an amazing community that likes to help each other, and this feature will make it even easier to do so.
+
+There's two main problems with sharing code at the moment.
+* **Sharing Code** - Not everyone understands how to properly format code when sharing it. That's why the [Community Forums](https://community.home-assistant.io/) has a large animated gif at the top of every page (and people still don't follow those instructions much of the time). It's also why the Discord server has `HassBot` which tells people how to format code using backticks or that they pasted a message that was over 15 lines, and so forth. 
+* Using Shared Code - 
+
+Currently it's not the easiest thing in the world to share code with others.
+* The community forums have a gigantic animated gif telling people how to format their code.
+* Discord has HassBot which has to teach people how to use backticks to format their YAML pastes, and then there's anxiety over whether it's 15 lines, etc.
+* Users also have to figure out where to place those automations, how to indent them, etc.
+
+
+
+
 
 Currently it's not the easiest thing in the world to share code with others. That's why the Community forums has a massive banner and animated gif showing how to post configuration snippets, and that's why there's HassBot telling people how to use backticks to share code snippets, and getting angry when people post 15+ lines.
 
@@ -95,3 +117,8 @@ Since everyones entities are going to be unique, it would replace the entity ID'
 Why this is awesome:
 * In the documentation you could have clickable buttons that beginners can add the automations to their setup.
 
+
+# UI
+Look into using Action Chips.
+
+![image](https://storage.googleapis.com/spec-host-backup/mio-design%2Fassets%2F1gD9PUGah3V2AZ3CqSvFdsns3QiXGCM5t%2Fchips-types-action-outlined.png)
