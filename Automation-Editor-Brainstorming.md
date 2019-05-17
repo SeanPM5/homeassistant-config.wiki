@@ -8,10 +8,10 @@ I think a decent middle ground would be a "Raw" button that would show the gener
 ## Core Goals
 **Simplicity is key**
 1. User should never be asked to enter JSON, Jinja templates, or YAML
-2. User should rarely have to enter any text period, nearly everything should be done through UI. This eliminates any errors.
-3. Simplify or de-emphasize technical jargon when possible. The reason IFTTT was so successful is because literally everyone can understand the simple "if this, then that" terminology.
-4. Remove the descriptive text on the left. A simple straightforward UI shouldn't need so much explanations.
-5. Maybe have a handful of pre-made automation templates where the automation is more or less done and the user just fills in some fields MadLibs style? Use [Chips](https://material.io/design/components/chips.html)?
+2. User should rarely have to enter any text period, nearly everything should be done through UI. The Editor will use the full toolbox of available UI elements - checkboxes and radio selects, dropdown menus, sliders, etc. Not only would it be easier for the user, but would also eliminate any misconfiguration due to user error.
+3. Simplify or de-emphasize technical jargon when possible. Avoid terms like geolocation, geofence, etc. The reason IFTTT was so successful is because literally everyone can understand the simple "if this, then that" terminology.
+4. Remove all the descriptive text and links on the left. A simple straightforward UI shouldn't need so much explanations.
+5. Maybe experiment with a handful of pre-made automation templates where the automation is more or less done and the user just fills in some fields MadLibs style? Use [Chips](https://material.io/design/components/chips.html)?
 
 <hr>
 
@@ -29,11 +29,16 @@ Heading: _When this happens..._
   * At time of day
 * **State**
   * Motion detected
+  * Door opened
   * Light turned on
+  * Device turned on
   * Temperature is above or below
   * Battery falls below threshhold
 * **System**
   * Home Assistant startup or shutdown
+
+
+UI: Display a small info icon next to the dropdown that will allow user to see `more-info` panel. This way they can determine whether it's the right entity they want, and see the available states to use in automation. Or better yet, if all available states can be retrieved (leverage recorder or something?). 
 
 ## Conditions
 Heading: _Under the condition... (optional)_
@@ -49,9 +54,9 @@ Heading: _Under the condition... (optional)_
   * Nobody is home
 * **Weekday**
 
+Improve: Current Editor does not support "OR" conditions, just "AND" this can be fixed.
 
-todo:
-Merge `Sun` and `Time` into one `Time of Day` condition.
+Improve: Merge `Sun` and `Time` into one `Time of Day` condition.
 
 ## Actions
 Heading: _Home Assistant should perform the following actions..._
@@ -74,13 +79,9 @@ The majority of actions are going to be of the `Call Service` type, but the curr
 <hr>
 
 ### Testing Automations
-One of the more tedious parts of writing automations even for experienced users is actually _tweaking them_ to make sure they work right. You have to save, reload automations, test, open them back up, and repeat the process. There could be a better way.
+One of the more tedious parts of creating automations even for experienced users is actually _tweaking them_ until they're working as expected. The user might need to make a very minor adjustment like tweaking the value of a `delay` command but that involves saving, editing, reopening, reloading automations etc which can take quite a long time. There could be a much easier way.
 
-At the very bottom of the page would be a `TEST AUTOMATION` button where the user could test run their automation prior to saving it. 
-
-
-
-This would be particularly helpful for automations that use `delay` command, such as if you don't want two TTS commands to overlap and then need to tweak the delay value. users would be able to tweak the delay without jumping through hoops of saving/editing/tweaking.
+At the very bottom of the page would be a `TEST AUTOMATION` button where the user could test run their automation prior to saving it.
 
 
 This would essentially be the same as running something on the "Services" page or the `TRIGGER` button on the more-info panel, but the benefit is that user doesn't have to save and then re-edit. I don't think it's necessary, but maybe even display some kind of helper window similar to Harmony Remotes where the user is asked to choose "Everything Works Fine" and "Something Needs Fixing" or something similar. 
