@@ -123,3 +123,6 @@ Why this is awesome:
 Look into using Action Chips.
 
 ![image](https://storage.googleapis.com/spec-host-backup/mio-design%2Fassets%2F1gD9PUGah3V2AZ3CqSvFdsns3QiXGCM5t%2Fchips-types-action-outlined.png)
+
+Explanatory tooltips on hovering over a question mark (help) or "i" (info) icon. This will allow a more clean and minimal UI with just as much, if not more, helper text and links. 
+![image](https://i.imgur.com/DFB33FR.png)
