@@ -61,20 +61,36 @@ Improve: Merge `Sun` and `Time` into one `Time of Day` condition.
 ## Actions
 Heading: _Home Assistant should perform the following actions..._
 
-The majority of actions are going to be of the `Call Service` type, but the current implementation of this is not good in my opinion. It asks you to fill in JSON service data which is useless for 99% of people... I think that `Call Service` should become an advanced option and we simplify it to focus on the dozen or so common core use cases again:
+The majority of actions are going to be of the `Call Service` type, and out of the many available services there's really only like a dozen or so that people actually use on a regular basis, so the UI should be optimized for those cases.
 
+It asks you to fill in JSON service data which is useless for 99% of people... I think that `Call Service` should become an advanced option and we simplify it to focus on the dozen or so common core use cases again:
+
+**Call Service**
 * Turn on, off, or Toggle a Light
 * Turn on, off, or Toggle a Switch
 * Turn on, off, or Toggle a Fan
 * Turn on, off, or Toggle an Input Boolean
 * Control a Media Player (on/off/play/pause/stop/adjust volume/mute)
-* Control a Camera (enable/disable motion detection, play/record/take Snapshot)
+* Control a Camera (enable/disable motion detection, play/record/take snapshot)
 * Adjust thermostat
 * Trigger an Automation
 * Run a script
 * Set a scene
 * Say something (TTS)
 * Notify me using... 
+* Call any other service (Advanced)
+
+**Other**
+* Delay for...
+* Wait until...
+* Under the Conditions... (would benefit from the improvements to Conditions section above, use same type of UI)
+
+Here's an example of how it would look:
+![automation editor actions](https://i.imgur.com/GNsRacJ.png)
+
+The picture above combines **eighteen different services** into a very clean and organized list of just four.
+* There are nice icons that allow you to quickly find what you're looking for. These icons would use theme `primary-color` as the background color, in this case it's using the default theme which is blue. [See here for more examples](https://i.imgur.com/cwpqZNd.png).
+* Although this pic has info buttons that can be hovered over for tooltips, I don't think they're needed as it's rather self explanatory already.
 
 <hr>
 
@@ -119,10 +135,30 @@ Why this is awesome:
 * In the documentation you could have clickable buttons that beginners can add the automations to their setup.
 
 
-# UI
+# UI Ideas
 Look into using Action Chips.
 
 ![image](https://storage.googleapis.com/spec-host-backup/mio-design%2Fassets%2F1gD9PUGah3V2AZ3CqSvFdsns3QiXGCM5t%2Fchips-types-action-outlined.png)
 
 Explanatory tooltips on hovering over a question mark (help) or "i" (info) icon. This will allow a more clean and minimal UI with just as much, if not more, helper text and links. 
 ![image](https://i.imgur.com/DFB33FR.png)
+
+
+Gradient similar to this on the input_number slider for battery level (red represents low battery obviously, green high battery):
+
+```
+.gradient {
+  background-image:
+    linear-gradient(
+      to right, 
+      red, 
+      #f06d06, 
+      rgb(255, 255, 0), 
+      green
+    );
+}
+```
+
+![gradient](https://i.imgur.com/D0Iz1GO.png)
+
+and do a similar one for weather slider (blue for cold, red for hot)
