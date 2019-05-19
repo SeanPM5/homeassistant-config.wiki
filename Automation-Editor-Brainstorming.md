@@ -61,11 +61,11 @@ Improve: Merge `Sun` and `Time` into one `Time of Day` condition.
 ## Actions
 Heading: _Home Assistant should perform the following actions..._
 
-The majority of actions are going to be of the `Call Service` type, and out of the many available services there's really only like a dozen or so that people actually use on a regular basis, so the UI should be optimized for those cases.
+The majority of actions are going to be of the `Call Service` type, and out of the many available services there's really only like a dozen or so that people actually use on a regular basis, so the UI should be optimized for those most common use cases.
 
-It asks you to fill in JSON service data which is useless for 99% of people... I think that `Call Service` should become an advanced option and we simplify it to focus on the dozen or so common core use cases again:
+There would still be the ability to call any service, but it would be listed under the bottom as a more advanced option.
 
-**Call Service**
+**Action** (groupings of various services)
 * Turn on, off, or Toggle a Light
 * Turn on, off, or Toggle a Switch
 * Turn on, off, or Toggle a Fan
@@ -79,6 +79,7 @@ It asks you to fill in JSON service data which is useless for 99% of people... I
 * Say something (TTS)
 * Notify me using... 
 * Call any other service (Advanced)
+* Control Home Assistant (set theme, restart, purge recorder, hassio snapshot)
 
 **Other**
 * Delay for...
@@ -88,9 +89,16 @@ It asks you to fill in JSON service data which is useless for 99% of people... I
 Here's an example of how it would look:
 ![automation editor actions](https://i.imgur.com/GNsRacJ.png)
 
-The picture above combines **eighteen different services** into a very clean and organized list of just four.
-* There are nice icons that allow you to quickly find what you're looking for. These icons would use theme `primary-color` as the background color, in this case it's using the default theme which is blue. [See here for more examples](https://i.imgur.com/cwpqZNd.png).
+The example mockup above combines **eighteen different services** into a very clean and organized list of just four items.
+* There are nice icons that allow you to quickly scan the list and find what you're looking for. These icons would use theme `primary-color` as the background color. In this example it's using the default theme which is blue, but here's some [more examples](https://i.imgur.com/cwpqZNd.png) of various colors.
+* Not only is it more readable in plain english, but also solves some discoverability issues. For example `camera.play_stream` and `stream.record` are related services, but they're on far opposite ends of the Services list. This UI combines them into a relevant group.
 * Although this pic has info buttons that can be hovered over for tooltips, I don't think they're needed as it's rather self explanatory already.
+
+**Step 2**: After selecting the category, you then select the entity from a dropdown list. This will be filtered to only show relevant entities - for example if you select "Control a Light" it would only show entities prefixed with `light.*` and so forth.
+
+**Step 3**: Lastly you select the specific action to perform. These would be radio selects or something similar, really simple layout. Print the "Friendly Name" inside here if there is one.
+
+![input boolean controls](https://i.imgur.com/NvjcHD0.gif)
 
 <hr>
 
