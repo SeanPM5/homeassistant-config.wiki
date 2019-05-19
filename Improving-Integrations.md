@@ -32,9 +32,11 @@ In order to make Home Assistant truly user friendly and accessible to the masses
 
 2. I also discovered a potential issue where poorly designed themes can make this button even harder to find. Take a look at [this screenshot](https://i.imgur.com/4L4N7QS.png) on the `solarized_dark` theme ([theme link](https://community.home-assistant.io/t/solarized-dark/77403)) for example. Admittedly this was the _only_ theme out of the dozens I tested that exhibited this behavior, but thought it was worth mentioning, because ideally a theme should not be able to make a crucial UI element like this nearly invisible.
 
-3. But the biggest issue with this design is that it hinders discoverability. You cannot see which integrations are available until clicking this button, which has no label or anything. People are going to think "I don't want to install or add anything, just browse." 
+3. Because the official iOS and upcoming Android mobile apps uses pull to refresh, and the bottom list doesn't have scroll bar, user could want to be scrolling up to the very top of the list and accidentally invoke a pull to refresh which takes them to the Lovelace default view. This is a little hard to explain but hopefully [this screenshot](https://i.imgur.com/v23vINy.png) demonstrates what I mean. You can see the pull to refresh spinner at the top of the page when I was just trying to scroll to the top of the list. 
 
-**Proposal**: There's a very simple solution that solves all three of these problems: just make it a standard tab bar at the top of the screen, similar to the Hass.io panel. There would be two clearly defined sections - "Configured" and "Available". No confusion, right at the top of the screen and hard to miss, UI looks nice on both mobile _and_ desktop, and as a bonus it's also consistent with an already familiar area.
+4. But the biggest issue with this design is that it hinders discoverability. You cannot see which integrations are available until clicking this button, which has no label or anything. People are going to think "I don't want to install or add anything, just browse." 
+
+**Proposal**: There's a very simple solution that solves all four of these problems: just make it a standard tab bar at the top of the screen, similar to the Hass.io panel. There would be two clearly defined sections - "Configured" and "Available". No confusion, right at the top of the screen and hard to miss, UI looks nice on both mobile _and_ desktop, and as a bonus it's also consistent with an already familiar area.
 
 ***
 
@@ -171,6 +173,10 @@ This mockup has the following improvements that were identified above.
   * As mentioned in the "Adding Integrations" section above, instead of the orange plus button there'd be a tab bar at the top of this page with two clearly defined sections - Configured and Available. You could potentially do some neat things with that type of design. For example when new integrations are added, display a "NEW" text or some kind of numbered badge next to the Available tab to let user know 5 new integrations were added in this latest version / since user last clicked.
   * The "Available" / Integration Store area would be sorted by popularity or a curated "Featured" section would be shown first, similar to the [Featured Components](https://www.home-assistant.io/components/#featured) page. This makes it easy for users to find and set up the most popular integrations. 
   * On the "Available" tab there would be a search bar and some dropdown menus or something to filter the results by category or whatever. As currently there's only 3 or 4 dozen integrations I don't think this is needed right away.
+
+**EDIT 5/18**: Updated with a mockup of how it would look on mobile. This shows an example of official partner integration with verified checkmark, the configured/available seperator, and search and filter options. 
+
+![mobile mockup](https://i.imgur.com/PH4vhVT.jpg)
 
 ## Manifest
 I do not have any programming experience so it might be more complicated than this, but from what I can tell, I think that all of this seems possible with just a few more items added to `manifest.json` - icon, description, category (or perhaps a comma separated list of category ID's or something)?
