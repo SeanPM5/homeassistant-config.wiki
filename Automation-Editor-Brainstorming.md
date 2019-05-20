@@ -5,11 +5,12 @@ It would be extremely hard to fully satisfy both novice and advanced users at th
 
 And it makes a lot more sense to **focus on making things as simple as possible for novice users** in my opinion. More experienced users already have a wide range of options to choose from like YAML, Node-RED, and AppDaemon among others. But for beginners there's a very steep learning curve and no good options.
 
-I think a decent middle ground would be a "Raw" button that would show the generated YAML output. So the more experienced users could use this tool to quickly build out their automations, copy the YAML output, and then just put the finishing touches on it.
+Although the focus will be on simplicity, I think it's possible to satisfy the more advanced users too by having a button or tab that shows a raw YAML output. So the more experienced users could use this tool to quickly build out their automations, copy the YAML output, and then just put the finishing touches on it in their text editor of choice.
 
 ## Core Goals
 **Simplicity is key**
-1. User should never be asked to enter JSON, Jinja templates, or YAML
+1. The user should never be asked to enter JSON, Jinja templates, or YAML. This is the job of the UI.
+
 2. User should rarely have to enter any text period, nearly everything should be done through UI. The Editor will use the full toolbox of available UI elements - checkboxes and radio selects, dropdown menus, sliders, etc. Not only would it be easier for the user, but would also eliminate any misconfiguration due to user error.
 3. Simplify or de-emphasize technical jargon when possible. Avoid terms like geolocation, geofence, etc. The reason IFTTT was so successful is because literally everyone can understand the simple "if this, then that" terminology.
 4. Remove all the descriptive text and links on the left. A simple straightforward UI shouldn't need so much explanations.
@@ -69,20 +70,24 @@ The majority of actions are going to be of the `Call Service` type, and out of t
 
 There would still be the ability to call any service, but it would be listed under the bottom as a more advanced option.
 
+
+| Icon | Action Category | Services |
+| :--- | :--- | :---: |
+| `mdi:light` | **Control a Light**<br>Turn on, off, or toggle a light. | 3 |
+| `mdi:fan` | **Control a Fan**<br>Turn on, off, or toggle a fan. | 3 |
+| `mdi:toggle-switch` | **Control an Input Boolean**<br>Turn on, off, or toggle an input boolean. | 3 |
+| `mdi:cast` | **Control a Media Player**<br>Turn on, off, play, pause, stop, adjust volume, mute. | 7 |
+| `mdi:camera` | **Control a Camera**<br>Play or record camera stream, take snapshot, enable or disable motion. | 5 |
+| `mdi:bell-ring` | **Notify Me**<br>Send a notification to you or a family member using any notify service. | ? |
+| `mdi:voice` | **Say something**<br>Send a TTS (text to speech) message to a supported media_player. | 1 |
+| `mdi:robot` | **Trigger an Automation** | 1 |
+| `mdi:script-text-outline` | **Run a script** | 1 |
+| `mdi:image-area` | **Set a scene** | 1 |
+| `mdi:wrench` | **Call any service**<br>Advanced option that lets you run any Service not listed above. | 1 |
+
 **Action** (groupings of various services)
-* Turn on, off, or Toggle a Light
 * Turn on, off, or Toggle a Switch
-* Turn on, off, or Toggle a Fan
-* Turn on, off, or Toggle an Input Boolean
-* Control a Media Player (on/off/play/pause/stop/adjust volume/mute)
-* Control a Camera (enable/disable motion detection, play/record/take snapshot)
 * Adjust thermostat
-* Trigger an Automation
-* Run a script
-* Set a scene
-* Say something (TTS)
-* Notify me using... 
-* Call any other service (Advanced)
 * Control Home Assistant (set theme, restart, purge recorder, hassio snapshot)
 
 **Other**
@@ -105,6 +110,14 @@ The example mockup above combines **eighteen different services** into a very cl
 ![input boolean controls](https://i.imgur.com/NvjcHD0.gif)
 
 <hr>
+
+# New Features
+
+### Initial State
+There will be an "Initial State on Startup" option that you can toggle on or off. Right now there's no way of doing so through the Automation Editor.
+
+### Icon
+User can set an icon in the Editor now. This would appear by the name field.
 
 ### Testing Automations
 One of the more tedious parts of creating automations even for experienced users is actually _tweaking them_ until they're working as expected. The user might need to make a very minor adjustment like tweaking the value of a `delay` command but that involves saving, editing, reopening, reloading automations etc which can take quite a long time. There could be a much easier way.
@@ -136,8 +149,8 @@ Another cool thing that would be possible, is that when setting up an integratio
 Since everyones entities are going to be unique, it would replace the entity ID's with a variable type thing. When clicked on you select your own entity_id to be there.
 
 **Why this is awesome**:
-* In the documentation you could have clickable buttons that beginners can add the automations to their setup.
-
+* In the documentation you could have clickable buttons/links that beginners can add the automations to their setup.
+* Every link that gets shared is also promoting Home Assistant, and the Home Assistant apps.
 
 # UI Ideas
 Look into using Action Chips.
