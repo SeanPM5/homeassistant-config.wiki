@@ -1,7 +1,9 @@
 > This page is intended to rethink the current Automation Editor in Home Assistant. It's very much an early work in progress / brainstorming session at the moment. After I get things mostly figured out I'll create some mockups and detailed explanation of how everything would work, but that's the best I can do without any programming or webdev experience. Hopefully I come up with some good ideas that motivates someone much smarter than me into making this a reality.
 
 # Automation Editor Revamp
-It would be extremely hard to fully satisfy both novice and advanced users at the same time, so it's important to pick a certain target audience to focus on (at least initially). And it makes a lot more sense to **focus on making things as simple as possible for novice users** in my opinion. More experienced users already have a wide range of options to choose from like YAML, Node-RED, and AppDaemon among others. But for beginners there's a very steep learning curve.
+It would be extremely hard to fully satisfy both novice and advanced users at the same time, so it's important to pick a certain target audience to focus on (at least initially). 
+
+And it makes a lot more sense to **focus on making things as simple as possible for novice users** in my opinion. More experienced users already have a wide range of options to choose from like YAML, Node-RED, and AppDaemon among others. But for beginners there's a very steep learning curve and no good options.
 
 I think a decent middle ground would be a "Raw" button that would show the generated YAML output. So the more experienced users could use this tool to quickly build out their automations, copy the YAML output, and then just put the finishing touches on it.
 
@@ -18,7 +20,7 @@ I think a decent middle ground would be a "Raw" button that would show the gener
 ## Triggers
 One of the friction points for beginners is that they might know what they want to automate, but it can be difficult to transfer that into Home Assistant lingo. For example the user might know they want to turn on the lights when motion is detected but it's not immediately obvious that they should select the "State" dropdown, find the `binary_sensor.living_room_motion` entity, and type `from: off` `to: on`. And this is one of the more easier examples since it's just on/off - once you start getting into the various states of an entity, things become significantly harder. 
 
-So I think it would be very helpful if the triggers section focused more on common use cases. Not only does it eliminate a lot of confusion but it also provides some automation inspiration too.
+So it would be very helpful if the triggers section focused more on common use cases. Not only does it eliminate a lot of confusion but it also provides some inspiration too.
 
 Heading: _When this happens..._
 * **Location Event**
@@ -33,12 +35,14 @@ Heading: _When this happens..._
   * Light turned on
   * Device turned on
   * Temperature is above or below
-  * Battery falls below threshhold
+  * Battery falls below threshold
 * **System**
   * Home Assistant startup or shutdown
 
 
 UI: Display a small info icon next to the dropdown that will allow user to see `more-info` panel. This way they can determine whether it's the right entity they want, and see the available states to use in automation. Or better yet, if all available states can be retrieved (leverage recorder or something?). 
+
+Another idea here, that I'm kind of iffy about, is hiding things that the user doesn't have. If user doesn't have any motion sensors inside their HA instance, it wouldn't display the "Motion Detected" trigger for example. This would make the UI even more simpler, but on the other hand it might be useful to show the user that they _can_ do certain things after buying the appropriate hardware. So it's sort of a tradeoff. Maybe display it but in a grayed out / disabled state.
 
 ## Conditions
 Heading: _Under the condition... (optional)_
@@ -116,22 +120,14 @@ _reword this a lot, just jotting down jumbled thoughts atm_
 
 One of the biggest features of this overhaul is that it will be built with sharing of automations in mind. Home Assistant has an amazing community that likes to help each other, and this feature will make it even easier to do so.
 
-There's two main problems with sharing code at the moment.
-* **Sharing Code** - Not everyone understands how to properly format code when sharing it. That's why the [Community Forums](https://community.home-assistant.io/) has a large animated gif at the top of every page (and people still don't follow those instructions much of the time). It's also why the Discord server has `HassBot` which tells people how to format code using backticks or that they pasted a message that was over 15 lines, and so forth. 
-* Using Shared Code - 
+First, let's take a look at the two main problems with sharing code at the moment.
+* **Sharing Code** - Not everyone understands how to properly format code when sharing it. Which is why...
+  * Home Assistant's [Community Forums](https://community.home-assistant.io/) has an obnoxiously large animated gif at the top of every page. And people _still_ don't follow those instructions much of the time.
+  * Home Assistant's Discord server has `HassBot` which tells people how to format code using backticks or that they pasted a message that was over 15 lines, and so forth. 
+* **Using Shared Code** - the other problem is importing code that someone shared into your setup.
+  * Users have to figure out where to place those automations, how to indent them, etc.
 
-Currently it's not the easiest thing in the world to share code with others.
-* The community forums have a gigantic animated gif telling people how to format their code.
-* Discord has HassBot which has to teach people how to use backticks to format their YAML pastes, and then there's anxiety over whether it's 15 lines, etc.
-* Users also have to figure out where to place those automations, how to indent them, etc.
-
-
-
-
-
-Currently it's not the easiest thing in the world to share code with others. That's why the Community forums has a massive banner and animated gif showing how to post configuration snippets, and that's why there's HassBot telling people how to use backticks to share code snippets, and getting angry when people post 15+ lines.
-
-And besides just the hassle of sharing, there is the hassle of importing them into your UI especially for new users who don't know YAML. Which file does it go in, how do I indent this, spacing, blah blah. There can be a better way.
+And now, the solution to those problems.
 
 Every automation would have a Share icon/button located at the top of the page just after the automations name. This would essentially create a link that other users can import directly into their Home Assistant instance with a single click.
 
@@ -139,7 +135,7 @@ Another cool thing that would be possible, is that when setting up an integratio
 
 Since everyones entities are going to be unique, it would replace the entity ID's with a variable type thing. When clicked on you select your own entity_id to be there.
 
-Why this is awesome:
+**Why this is awesome**:
 * In the documentation you could have clickable buttons that beginners can add the automations to their setup.
 
 
