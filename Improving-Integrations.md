@@ -174,9 +174,69 @@ This mockup has the following improvements that were identified above.
   * The "Available" / Integration Store area would be sorted by popularity or a curated "Featured" section would be shown first, similar to the [Featured Components](https://www.home-assistant.io/components/#featured) page. This makes it easy for users to find and set up the most popular integrations. 
   * On the "Available" tab there would be a search bar and some dropdown menus or something to filter the results by category or whatever. As currently there's only 3 or 4 dozen integrations I don't think this is needed right away.
 
-**EDIT 5/18**: Updated with a mockup of how it would look on mobile. This shows an example of official partner integration with verified checkmark, the configured/available seperator, and search and filter options. 
+## Updated Mockups
+Mobile mockup:
 
 ![mobile mockup](https://i.imgur.com/PH4vhVT.jpg)
+
+
+more will be edited in soon.
+
+## Categories
+Every integration will have an icon, so here's a list of all categories on the [Home Assistant Components page](https://www.home-assistant.io/components/) along with a default icon for that categorization. It seems like a good idea to keep the categories on the website and HA consistent.
+
+Integrations will be able to override these defaults by specifying their own icon to use. For example the PS4 media player integration would by default be assigned `mdi:play` but it could use `mdi:playstation` instead. Google Hangouts by default would get the notification bell icon since it's in the Notifications category, but it could be `mdi:google-hangouts` instead. 
+
+| Category           | Default Icon     |
+| ------------------ | ---------------- |
+| Alarm              | `mdi:security`   |
+| Automation         | `mdi:robot`      |
+| Binary Sensor      | `mdi:checkbox-marked-circle` |
+| Calendar           | `mdi:calendar-multiple-check` |
+| Camera             | `mdi:cctv`       |
+| Car                | `mdi:car`        |
+| Climate            |                  |
+| Cover              | `mdi:garage`     |
+| DIY                | `mdi:chip`       |
+| Doorbell           | `mdi:doorbell-video` |
+| Downloading        | `mdi:download`   |
+| Energy             | `mdi:solar-power` |
+| Environment        | `mdi:flower`     |
+| Fan                | `mdi:fan`        |
+| Finance            | `mdi:cash-usd` or `mdi:chart-areaspline` |
+| Front end          | `mdi:palette`    |
+| Geolocation        |                  |
+| Health             | `mdi:medical-bag` |
+| History            | `mdi:history`     |
+| Hub                |                   |
+| Image Processing   | `mdi:file-image` |
+| Intent             |                  |
+| Irrigation         | `mdi:water-outline` |
+| Light              | `mdi:lightbulb-on-outline` |
+| Lock               | `mdi:lock`       |
+| Mailbox            | `mdi:mailbox`    |
+| Media Player       | `mdi:play`       |
+| Multimedia         |                  |
+| Network            | `mdi:access-point-network` |
+| Notifications      | `mdi:bell-ring`  |
+| Organization       |                  |
+| Postal Service     | `mdi:mailbox`    |
+| Presence Detection | `mdi:crosshairs-gps` |
+| Remote             | `mdi:remote`     |
+| Scene              |                  |
+| Sensor             |                  |
+| Social             | `mdi:chat-processing` |
+| Switch             |                  |
+| System Monitor     | `mdi:pulse`      |
+| Text-to-speech     | `mdi:voice`      |
+| Transport          | `mdi:bus`        |
+| Utility            |                  |
+| Vacuum             | `mdi:broom`      |
+| Voice              | `mdi:microphone` |
+| Water heater       |                  |
+| Weather            | `mdi:weather-hail` |
+| Other              | `mdi:dots-horizontal` |
+
 
 ## Manifest
 I do not have any programming experience so it might be more complicated than this, but from what I can tell, I think that all of this seems possible with just a few more items added to `manifest.json` - icon, description, category (or perhaps a comma separated list of category ID's or something)?
