@@ -153,6 +153,14 @@ Since everyones entities are going to be unique, it would replace the entity ID'
 * Every link that gets shared is also promoting Home Assistant, and the Home Assistant apps.
 
 # UI Ideas
+Card based UI
+
+Each trigger would have a number, so it's clear which order things run in.
+
+![1](http://services.google.com/fh/files/emails/crosssell_contesnt_number1.png)
+![2](http://services.google.com/fh/files/emails/crosssell_contesnt_number2.png)
+![3](http://services.google.com/fh/files/emails/crosssell_contesnt_number3.png)
+
 Look into using Action Chips.
 
 ![image](https://storage.googleapis.com/spec-host-backup/mio-design%2Fassets%2F1gD9PUGah3V2AZ3CqSvFdsns3QiXGCM5t%2Fchips-types-action-outlined.png)
