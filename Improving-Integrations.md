@@ -18,8 +18,9 @@ In order to make Home Assistant truly user friendly and accessible to the masses
     1. An icon-oriented view is not particularly helpful in distinguishing items, because the icons can be the same more often than not (especially for new users who haven't customized their entities yet). My Google Cast integration shows that I have 7 cast devices, but [they all have identical icons](https://i.imgur.com/f0hsx9v.png). Which brings me to the next point.
     2. The only way to truly tell these devices apart is to hover over each tiny individual icon and wait for a tiny tooltip to appear. This takes considerably longer than simply going to the device overview page where you can quickly read everything in a second (thanks to larger font and better layout).
     3. The device overview page is laid out in a far superior way _and_ has more features to boot (like being able to assign areas for instance). The interface should be directing users to this far more helpful area, rather than wasting their time hovering over tooltips (which when clicked on ultimately brings them to the same device overview page anyway, just with a `more-info` window on top of it). See [this comparison of the two](https://i.imgur.com/DyjgSbX.jpg).
-    4. Experience on mobile is even worse, because you don't even have hover/tooltips on a touch screen device obviously. Now depending on where the user taps, they get taken to the `more-info` view of a random device rather than the device overview page they almost were almost certainly expecting. [Here is an annotated image demonstrating that there's up to 13 tap targets on one row](https://i.imgur.com/MY5EddO.png), which is kind of insane. Mobile users are used to tapping anywhere on the row, but this turns it into a minefield where you have to be careful of where you tap.
-    5. Lastly, this is a more minor thing, but it can look bad and visually inconsistent when some items have 20 icons (Hue) and another right next to it (IFTTT) has 0. Makes it look like one failed to be setup properly.
+    4. Sometimes these tooltips appear inside of the table cell or something, see [this image](https://i.imgur.com/uon3kqg.png) of my Z-Wave setup. All of my Z-Wave stuff has the generic eye icon, and I can read zero tooltips when hovering for some reason.
+    5. Experience on mobile is even worse, because you don't even have hover/tooltips on a touch screen device obviously. Now depending on where the user taps, they get taken to the `more-info` view of a random device rather than the device overview page they almost were almost certainly expecting. [Here is an annotated image demonstrating that there's up to 13 tap targets on one row](https://i.imgur.com/MY5EddO.png), which is kind of insane. Mobile users are used to tapping anywhere on the row, but this turns it into a minefield where you have to be careful of where you tap.
+    6. Lastly, this is a more minor thing, but it can look bad and visually inconsistent when some items have 20 icons (Hue) and another right next to it (IFTTT) has 0. Makes it look like one failed to be setup properly.
 
 **Proposal**: Don't display devices here. It offers practically no value and just introduces problems. Getting rid of it makes the UI look cleaner, is more simple and consistent for users, and gets them to the page they want faster.
 
@@ -175,12 +176,32 @@ This mockup has the following improvements that were identified above.
   * On the "Available" tab there would be a search bar and some dropdown menus or something to filter the results by category or whatever. As currently there's only 3 or 4 dozen integrations I don't think this is needed right away.
 
 ## Updated Mockups
-Mobile mockup:
+
+**Mobile mockup**:
 
 ![mobile mockup](https://i.imgur.com/PH4vhVT.jpg)
 
 
-more will be edited in soon.
+**Integrated Search and Category Filter**: 
+
+![image](https://cdn.discordapp.com/attachments/575894536203796480/580614099142967296/Integrations_Desktop_Search_Inside.png)
+
+This one was put together quickly so is kinda sloppy/rough, but it shows an example of the search field and category filter directly inside of the content area (rather than up in the top app bar / blue header area). Having it in the top app bar looks a lot cleaner, but it could also be easier to miss since it'd be two small right aligned icons. 
+
+I don't think it's necessary to stress over the filter/search UI too much in this first version anyway since there's "only" a couple dozen integrations at this stage.
+
+
+**Revised mockup (possibly final?)**:
+
+![desktop mockup generic icons](https://i.ibb.co/94LWpct/No-Category.png)
+[Full Size Link](https://i.ibb.co/94LWpct/No-Category.png)
+
+This one uses all "generic" mdi icons rather than real logos since it was a bit questionable whether they could be distributed. I'll do a chart below of which categories get assigned which icons. 
+
+The backdrop of the icons will match the users `primary-color` of their theme. So in the default theme it'd be blue, if the user had a red theme it would be red, etc. See [this image](https://i.imgur.com/pkea2Gh.png) for an idea.
+
+It's also simplified a bit by removing the category and arrow icon, which now makes the entire card clickable. The reduced height of cards (see bottom row for example) would also have the benefit of allowing more cards on screen at once. 
+
 
 ## Categories
 Every integration will have an icon, so here's a list of all categories on the [Home Assistant Components page](https://www.home-assistant.io/components/) along with a default icon for that categorization. It seems like a good idea to keep the categories on the website and HA consistent.
