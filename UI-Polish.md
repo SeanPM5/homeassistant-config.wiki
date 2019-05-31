@@ -1,0 +1,49 @@
+This is just a page to write down some ideas on polishing up the UI / UX. The vast majority of these things are relatively small tweaks and changes but would make a big difference. Hopefully many of these issues can be resolved prior to Home Assistant 1.0. Even if my suggestions are not always the chosen one, hopefully I'll at least be able to identify some areas for improvement.
+
+# Settings
+The current design of the Settings page is kind of sterile, lots of plain text. Both iOS and Android use icons in their settings screen which help users more easily find what they're looking for.
+
+![settings](https://cdn.discordapp.com/attachments/575894536203796480/580973729006485504/Settings.png)
+
+* Much of the descriptive text here doesn't add much. Not saying to get rid of it, but let's improve the copy. Also inconsistent too - half of the descriptions end with periods and the other half don't.
+* The Profile page should also have a prominent space in the settings, rather than being just in the sidebar. I suspect many people aren't even aware they can click that.
+* I think that "Entity Registry" and "Area Registry" should be renamed to just "Entities" and "Areas" 
+
+## General Settings
+* "Configuration validation" and "Configuration reloading" should be renamed to "Validate configuration" and "Reload configuration." It's a minor change, but it means users can scan the page faster - they only have to read one word instead of two.
+
+![image](https://i.imgur.com/1i4CggS.jpg)
+
+* Reload Core button should be renamed to "Reload Customizations" instead as that more clearly describes what it does.
+* Should the Home name / location stuff even be shown at all if the user has it configured via YAML? Having a grayed out UI with the `Editor disabled because config stored in configuration.yaml.` does not do too much for the user, except make them have to scroll more.
+  * Maybe a "Don't Show Again" button in the top right corner of that message?
+  * Maybe the `Editor disabled because config stored in configuration.yaml.` should be themeable? Or use `--accent-color` of the theme? [MOCKUP IMAGE](https://i.imgur.com/iY1y3ge.jpg) and also [MOCKUP #2](https://i.imgur.com/rZwEoAx.jpg).
+
+## Home Assistant Cloud Settings
+* There are two different style links inside cards on the HA Cloud view. "LEARN HOW IT WORKS" in the Remote Control card is all caps, the "Learn more about creating webhook-powered automations." is in normal case. I think the Remote Control one should follow the precedent set by Webhooks card and be normal case.
+* The tooltips for exposed entities do not show entity id's. I have three TV's and they all just say "TV" and there's no way to differentiate.
+* Should avoid abbreviated terms like "Config documentation" and instead use more user friendly terms like "Setup Help" or something like that.  
+* **Alexa Card** ([see mockup](https://i.imgur.com/tcoxyv1.jpg))
+  * Rather than text saying "To activate, search in the Alexa app for the Home Assistant Smart Home skill", can make things easier and simply [provide a link directly to the skill](https://skills-store.amazon.com/deeplink/dp/B0772J1QKB?deviceType=app&share&refSuffix=ss_copy) like with the Google Assistant card.
+  * There should also be a "Manage Entities" button that takes you to [Amazon's Alexa website](https://alexa.amazon.com/spa/index.html#appliances) where you could discover new devices or forget all devices.
+  * Remove the "_This integration requires an Alexa-enabled device like the Amazon Echo_" text because the description already makes that clear.
+  * My above mockup could use some refinement still, in the description area mostly, but it's better imo.
+* **Google Assistant Card**
+  * Remove the "_This integration requires a Google Assistant-enabled device like the Google Home or Android phone_" text because the description already makes that clear.
+  * Improve the UI for Secure Device Pin. The grayed out placeholder text of "Secure devices disabled" almost makes it look like you cannot click inside the field to set one.
+* **New Features**
+  * **Cheat Sheet** - Would be handy to have some kind of "Cheat Sheet" view that would tell the user various voice commands they can use in their setup. For example if the user exposes their nursery camera to Google it'd say something like: You can now use the following commands: `Is the nursery cam on?`, `Show nursery camera`, `What's on the nursery camera?`, `Show nursery camera on Living Room TV` and so forth. The [Hass.io Google Assistant Skill](https://assistant.google.com/services/a/uid/00000091fd5fb875?hl=en-US) has a UI for this already kinda. This feature adds a lot of value because many people don't know all the commands.
+
+## Z-Wave Settings
+Oh boy, where to start...
+
+* Right off the bat there's an icon overlapping the main heading of the page when on mobile devices ([pic](https://i.imgur.com/XhfgjEa.jpg)).
+
+### OZW Log
+This is such an important part of the page, but it's never really explained what "OZW" even stands for. The log needs to be better integrated like the Hass.io System Log and the Dev Info Log. 
+
+
+# Profile Page
+* "Change Password" and "Multi-factor Authentication Modules" should be merged into a single "Password & Security" card.
+  * The 2FA stuff could use some descriptive text. What is the benefit, why people should enable it etc.
+* "Refresh Tokens" section should have a way to easily clear out old login sessions, a "Log out of all other sessions" button or something. I had like more than two dozen from months ago that had to be tediously removed one by one.
