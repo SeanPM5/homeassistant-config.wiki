@@ -20,9 +20,11 @@ The current design of the Settings page is kind of sterile, lots of plain text. 
   * Maybe the `Editor disabled because config stored in configuration.yaml.` should be themeable? Or use `--accent-color` of the theme? [MOCKUP IMAGE](https://i.imgur.com/iY1y3ge.jpg) and also [MOCKUP #2](https://i.imgur.com/rZwEoAx.jpg).
 
 ## Home Assistant Cloud Settings
-* There are two different style links inside cards on the HA Cloud view. "LEARN HOW IT WORKS" in the Remote Control card is all caps, the "Learn more about creating webhook-powered automations." is in normal case. I think the Remote Control one should follow the precedent set by Webhooks card and be normal case.
 * The tooltips for exposed entities do not show entity id's. I have three TV's and they all just say "TV" and there's no way to differentiate.
-* Should avoid abbreviated terms like "Config documentation" and instead use more user friendly terms like "Setup Help" or something like that.  
+* Should avoid abbreviated terms like "Config documentation" and instead use more user friendly terms like "Setup Help" or something like that.
+* **Remote Control Card**
+  * The Nabu Casa URL goes outside of the card width on mobile (GitHub issue)
+  * There are two different style links inside cards on the HA Cloud view. "LEARN HOW IT WORKS" in the Remote Control card is all caps, the "Learn more about creating webhook-powered automations." is in normal case. I think the Remote Control one should follow the precedent set by Webhooks card and be normal case.
 * **Alexa Card** ([see mockup](https://i.imgur.com/tcoxyv1.jpg))
   * Rather than text saying "To activate, search in the Alexa app for the Home Assistant Smart Home skill", can make things easier and simply [provide a link directly to the skill](https://skills-store.amazon.com/deeplink/dp/B0772J1QKB?deviceType=app&share&refSuffix=ss_copy) like with the Google Assistant card.
   * There should also be a "Manage Entities" button that takes you to [Amazon's Alexa website](https://alexa.amazon.com/spa/index.html#appliances) where you could discover new devices or forget all devices.
@@ -38,12 +40,22 @@ The current design of the Settings page is kind of sterile, lots of plain text. 
 Oh boy, where to start...
 
 * Right off the bat there's an icon overlapping the main heading of the page when on mobile devices ([pic](https://i.imgur.com/XhfgjEa.jpg)).
+* Also right off the bat, the introductory text on the left kind of has a downer tone. "You won't get feedback on whether the command succeeded" and you can "try to figure out."
+* **Node config options card** - What does this do? No descriptive text at all.
+* Could use a "learn more" link to the Z-Wave Docs, like script/automation editor has.
 
 ### OZW Log
-This is such an important part of the page, but it's never really explained what "OZW" even stands for. The log needs to be better integrated like the Hass.io System Log and the Dev Info Log. 
+This is such an important part of the page, with almost every single option referencing it in some way, yet it feels very detached and not integrated well.The log needs to be better integrated like the Hass.io System Log and the Dev Info Log. 
+
+Heck, it's never even really explained what "OZW" even stands for. 
 
 
 # Profile Page
 * "Change Password" and "Multi-factor Authentication Modules" should be merged into a single "Password & Security" card.
   * The 2FA stuff could use some descriptive text. What is the benefit, why people should enable it etc.
 * "Refresh Tokens" section should have a way to easily clear out old login sessions, a "Log out of all other sessions" button or something. I had like more than two dozen from months ago that had to be tediously removed one by one.
+* The Push Notifications toggle is extremely close to the Log Out button on mobile ([pic](https://i.imgur.com/CqPg86v.png)). Could easily imagine accidental taps.
+
+# Notifications
+* Long text goes outside of width (#3160)
+* Badge doesn't work when 2+ characters long (#3082)
