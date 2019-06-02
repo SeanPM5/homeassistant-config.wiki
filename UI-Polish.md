@@ -1,4 +1,4 @@
-This is just a page to write down some ideas on polishing up the UI / UX. The vast majority of these things are relatively small tweaks and changes but would make a big difference. Hopefully many of these issues can be resolved prior to Home Assistant 1.0. Even if my suggestions are not always the chosen one, hopefully I'll at least be able to identify some areas for improvement.
+This is just a page to write down some ideas on polishing up the UI / UX. The vast majority of these things are relatively small tweaks and changes but would make a big difference to usability. Hopefully many of these issues can be resolved prior to Home Assistant 1.0. Even if my suggestions are not always the chosen one, hopefully I'll at least be able to identify some areas for improvement.
 
 # Settings
 The current design of the Settings page is kind of sterile, lots of plain text. Both iOS and Android use icons in their settings screen which help users more easily find what they're looking for.
@@ -36,6 +36,9 @@ The current design of the Settings page is kind of sterile, lots of plain text. 
 * **New Features**
   * **Cheat Sheet** - Would be handy to have some kind of "Cheat Sheet" view that would tell the user various voice commands they can use in their setup. For example if the user exposes their nursery camera to Google it'd say something like: You can now use the following commands: `Is the nursery cam on?`, `Show nursery camera`, `What's on the nursery camera?`, `Show nursery camera on Living Room TV` and so forth. The [Hass.io Google Assistant Skill](https://assistant.google.com/services/a/uid/00000091fd5fb875?hl=en-US) has a UI for this already kinda. This feature adds a lot of value because many people don't know all the commands.
 
+## Entity Registry Settings
+* There should be an "info" button where you can bring up the `more-info` panel. Often on this screen people will be coming here to clean up duplicate entities and such, and it would be helpful to see which one is the last updated.
+
 ## Z-Wave Settings
 Oh boy, where to start...
 
@@ -59,3 +62,26 @@ Heck, it's never even really explained what "OZW" even stands for.
 # Notifications
 * Long text goes outside of width (#3160)
 * Badge doesn't work when 2+ characters long (#3082)
+
+
+# New Features / Enhancements
+
+## Map Previews
+Anywhere that coordinates are displayed, it would be helpful to display a small embedded map with pin marker. This makes the user feel much more comfortable knowing they've entered the data correctly and the location is correct. With a map preview, any errors would be spotted and corrected right away.
+
+Places this would be used include:
+* Your home zone under Configuration -> General
+* Adding Zones via the UI
+* More info panels on device trackers
+
+![more-info-enhanced-view](https://i.imgur.com/0xA8fUV.jpg)
+
+## Permission Manager
+Currently there's users and admins, with user accounts having more limited functionality (no renaming, no admin panels etc). But there should also be more fine-grained control. You might want a user account that cannot view cameras, or cannot control climate, or mess with your garage doors and smart locks, media players too. This stuff would still be displayed in the UI, but in a disabled state. 
+
+Here is a mockup of how it might look when cameras are restricted on a users account.
+![disabled-camera](https://i.imgur.com/SqT1bq9.jpg)
+
+You also might want to allow a user access to a certain Hass.io Ingress panel (say Pi-Hole so they can temporarily disable adblocking / whitelist a site) but restrict access to others like Configurator. 
+
+## Icon Picker
