@@ -43,7 +43,9 @@ The current design of the Settings page is kind of sterile, lots of plain text. 
 Oh boy, where to start...
 
 * Right off the bat there's an icon overlapping the main heading of the page when on mobile devices ([pic](https://i.imgur.com/XhfgjEa.jpg)).
-* Also right off the bat, the introductory text on the left kind of has a downer tone. "You won't get feedback on whether the command succeeded" and you can "try to figure out."
+* Another bad first impression is that the introductory text on the left kind of has a downer tone. "You won't get feedback on whether the command succeeded" and you can "try to figure out."
+* Z-Wave Node Management section:
+  * In just three lines there's three different spellings of Z-Wave: "zwave", "z-wave", and "Z-Wave" ([see pic](https://i.imgur.com/hZvTCbw.png))
 * **Node config options card** - What does this do? No descriptive text at all.
 * Could use a "learn more" link to the Z-Wave Docs, like script/automation editor has.
 
