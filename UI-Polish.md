@@ -39,6 +39,9 @@ The current design of the Settings page is kind of sterile, lots of plain text. 
 ## Entity Registry Settings
 * There should be an "info" button where you can bring up the `more-info` panel. Often on this screen people will be coming here to clean up duplicate entities and such, and it would be helpful to see which one is the last updated.
 
+## Hass.io Updates
+* When a beta version is in the update prompt, it should link to the relevant beta release notes website (see [issue #3226](https://github.com/home-assistant/home-assistant-polymer/issues/3226))
+
 ## Z-Wave Settings
 Oh boy, where to start...
 
