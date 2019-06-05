@@ -9,9 +9,11 @@ Although the focus will be on simplicity, I think it's possible to satisfy the m
 
 ## Core Goals
 **Simplicity is key**
-1. The user should never be asked to enter JSON, Jinja templates, or YAML. This is the job of the UI.
-
-2. User should rarely have to enter any text period, nearly everything should be done through UI. The Editor will use the full toolbox of available UI elements - checkboxes and radio selects, dropdown menus, sliders, etc. Not only would it be easier for the user, but would also eliminate any misconfiguration due to user error.
+1. The user should never be asked to enter JSON, Jinja templates, or YAML. This is the job of the UI editor to solve.
+2. The "Developer Tools" section in the sidebar should be exactly that, developer tools. The current editor forces you to be familiar with the States section at the very least. This new one is going to hopefully retrieve all available states for an entity.
+3. Minimize any text entry period. The most a user should ever have to type is a few characters before the auto-suggest kicks in. 
+  * 2a. Editor will use the full toolbox of available UI elements. Checkboxes and radio selects, sliders, etc.
+  * 2b. This eliminates errors
 3. Simplify or de-emphasize technical jargon when possible. Avoid terms like geolocation, geofence, etc. The reason IFTTT was so successful is because literally everyone can understand the simple "if this, then that" terminology.
 4. Remove all the descriptive text and links on the left. A simple straightforward UI shouldn't need so much explanations.
 5. Maybe experiment with a handful of pre-made automation templates where the automation is more or less done and the user just fills in some fields MadLibs style? Use [Chips](https://material.io/design/components/chips.html)?
