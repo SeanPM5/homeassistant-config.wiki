@@ -9,20 +9,26 @@ Besides the addition of icons, here are other things that should be looked at:
 
 * The current secondary descriptive text here doesn't add much value. Not saying to get rid of it necessarily, but at the very least the copy should be improved. It's also fairly inconsistent at the moment too - half of the descriptions end with periods and the other half don't.
 * The users "Profile" page should be listed on this settings screen and with prominent placement too. I suspect that many people aren't even aware of being able to click on their initials in the sidebar.
-* Now would be a good time to give the settings screen a real hard look, and think about the order and placement of menu items.
+* Now would be a good time to closely examine the settings screen, and experiment with the order and placement of menu items.
   * For example, I think that Automation and Script should be given more prominence. These are things that users continually return to the Configuration section for, yet they are listed near the very bottom more like an afterthought. I think that it should be in the same area as Integrations. Integrations, Automations, Scripts in that order.
   * Maybe "Entity Registry" and "Customization" should possibly be merged and renamed to "Entity Manager" perhaps? Then it's your one stop shop for all entity related stuff.
   * Maybe think about merging "Users" and "Persons" into one screen? I can imagine these different yet similarly named sections being very confusing to new people. Not sure if this would work, just throwing out an idea.
 
 ## General Settings
-* "Configuration validation" and "Configuration reloading" should be renamed to "Validate configuration" and "Reload configuration." It's a minor change, but it means users can scan the page faster - they only have to read one word instead of two.
+* "Configuration validation" and "Configuration reloading" (nouns) should be renamed to "Validate configuration" and "Reload configuration" (verbs). It's a minor change, but it means users can scan the page faster since they now only have to read the first word instead of the entire heading.
 
 ![image](https://i.imgur.com/1i4CggS.jpg)
 
-* Reload Core button should be renamed to "Reload Customizations" instead as that more clearly describes what it does.
-* Should the Home name / location stuff even be shown at all if the user has it configured via YAML? Having a grayed out UI with the `Editor disabled because config stored in configuration.yaml.` does not do too much for the user, except make them have to scroll more.
-  * Maybe a "Don't Show Again" button in the top right corner of that message?
-  * Maybe the `Editor disabled because config stored in configuration.yaml.` should be themeable? Or use `--accent-color` of the theme? [MOCKUP IMAGE](https://i.imgur.com/iY1y3ge.jpg) and also [MOCKUP #2](https://i.imgur.com/rZwEoAx.jpg).
+* **Validation Card**
+  * There's a mismatch between the card title and the button title. Ideally the verbiage should be consistent.
+* **Reloading Card**
+  * Reload Core button should be renamed to "Reload Customizations" instead as that more clearly describes what action is performed. I've seen a lot of questions where people add a sensor and then reload core and wonder why their sensor is not showing up etc.  
+  * Could maybe think about using the outlined style button with a leading icon here? https://i.imgur.com/UiJA00r.jpg
+* **Other Settings**
+  * The map should not allow user to interact with it, if their configuration is in the yaml
+  * Should the Home name / location stuff even be shown at all if the user has it configured via YAML? Having a grayed out UI with the `Editor disabled because config stored in configuration.yaml.` does not do too much for the user, except make them have to scroll more.
+    * Maybe a "Don't Show Again" button in the top right corner of that message?
+    * Maybe the `Editor disabled because config stored in configuration.yaml.` should be themeable? Or use `--accent-color` of the theme? [MOCKUP IMAGE](https://i.imgur.com/iY1y3ge.jpg) and also [MOCKUP #2](https://i.imgur.com/rZwEoAx.jpg).
 
 ## Home Assistant Cloud Settings
 * The tooltips for exposed entities do not show entity id's. I have three TV's and they all just say "TV" and there's no way to differentiate.
