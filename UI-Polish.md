@@ -1,13 +1,18 @@
 This is just a page to write down some ideas on polishing up the UI / UX. The vast majority of these things are relatively small tweaks and changes but would make a big difference to usability. Hopefully many of these issues can be resolved prior to Home Assistant 1.0. Even if my suggestions are not always the chosen one, hopefully I'll at least be able to identify some areas for improvement.
 
 # Settings
-The current design of the Settings page is kind of sterile, lots of plain text. Both iOS and Android use icons in their settings screen which help users more easily find what they're looking for.
+The current design of the Settings page is kind of sterile, lots of plain text. Menu items should be easy to scan. Both iOS and Android use icons in their settings screen which help users more easily find what they're looking for.
 
 ![settings](https://cdn.discordapp.com/attachments/575894536203796480/580973729006485504/Settings.png)
 
-* Much of the descriptive text here doesn't add much. Not saying to get rid of it, but let's improve the copy. Also inconsistent too - half of the descriptions end with periods and the other half don't.
-* The Profile page should also have a prominent space in the settings, rather than being just in the sidebar. I suspect many people aren't even aware they can click that.
-* I think that "Entity Registry" and "Area Registry" should be renamed to just "Entities" and "Areas" 
+Besides the addition of icons, here are other things that should be looked at:
+
+* The current secondary descriptive text here doesn't add much value. Not saying to get rid of it necessarily, but at the very least the copy should be improved. It's also fairly inconsistent at the moment too - half of the descriptions end with periods and the other half don't.
+* The users "Profile" page should be listed on this settings screen and with prominent placement too. I suspect that many people aren't even aware of being able to click on their initials in the sidebar.
+* Now would be a good time to give the settings screen a real hard look, and think about the order and placement of menu items.
+  * For example, I think that Automation and Script should be given more prominence. These are things that users continually return to the Configuration section for, yet they are listed near the very bottom more like an afterthought. I think that it should be in the same area as Integrations. Integrations, Automations, Scripts in that order.
+  * Maybe "Entity Registry" and "Customization" should possibly be merged and renamed to "Entity Manager" perhaps? Then it's your one stop shop for all entity related stuff.
+  * Maybe think about merging "Users" and "Persons" into one screen? I can imagine these different yet similarly named sections being very confusing to new people. Not sure if this would work, just throwing out an idea.
 
 ## General Settings
 * "Configuration validation" and "Configuration reloading" should be renamed to "Validate configuration" and "Reload configuration." It's a minor change, but it means users can scan the page faster - they only have to read one word instead of two.
@@ -23,7 +28,7 @@ The current design of the Settings page is kind of sterile, lots of plain text. 
 * The tooltips for exposed entities do not show entity id's. I have three TV's and they all just say "TV" and there's no way to differentiate.
 * Should avoid abbreviated terms like "Config documentation" and instead use more user friendly terms like "Setup Help" or something like that.
 * **Remote Control Card**
-  * The Nabu Casa URL goes outside of the card width on mobile (GitHub issue)
+  * The Nabu Casa URL goes outside of the card width on mobile (issue #[2982](https://github.com/home-assistant/home-assistant-polymer/issues/2982))
   * There are two different style links inside cards on the HA Cloud view. "LEARN HOW IT WORKS" in the Remote Control card is all caps, the "Learn more about creating webhook-powered automations." is in normal case. I think the Remote Control one should follow the precedent set by Webhooks card and be normal case.
 * **Alexa Card** ([see mockup](https://i.imgur.com/tcoxyv1.jpg))
   * Rather than text saying "To activate, search in the Alexa app for the Home Assistant Smart Home skill", can make things easier and simply [provide a link directly to the skill](https://skills-store.amazon.com/deeplink/dp/B0772J1QKB?deviceType=app&share&refSuffix=ss_copy) like with the Google Assistant card.
@@ -38,6 +43,13 @@ The current design of the Settings page is kind of sterile, lots of plain text. 
 
 ## Entity Registry Settings
 * There should be an "info" button where you can bring up the `more-info` panel. Often on this screen people will be coming here to clean up duplicate entities and such, and it would be helpful to see which one is the last updated.
+
+## Users Settings
+* **New Feature: Invite by Email** - when adding a new user, there should be an "invite by email" option as well. The email could explain what Home Assistant is, offer links to the official iOS and Android apps, etc. The invited user would feel more comfortable because they get to actually pick their username and password etc.
+* System generated users need to be filtered / separated here.
+
+## Persons Settings
+* There needs to be a more clear designation between actual real user accounts and system generated user accounts. Currently, when adding a new person you see system accounts like "Hass.io", "Home Assistant Cloud", "Legacy API password user" and others. These should all be filtered out. (issue #[22372](https://github.com/home-assistant/home-assistant/issues/22372))
 
 ## Hass.io Updates
 * When a beta version is in the update prompt, it should link to the relevant beta release notes website (see [issue #3226](https://github.com/home-assistant/home-assistant-polymer/issues/3226))
