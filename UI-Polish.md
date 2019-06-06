@@ -1,6 +1,6 @@
 Here are some ideas on polishing up the UI / UX in Home Assistant in preparation for 1.0 release. The vast majority of these suggestions are relatively small tweaks but would have a big cumulative impact. Even if some of these suggestions are not always usable, hopefully they'll at least shine some light on areas for improvement.
 
-I will create a separate page for Lovelace UX suggestions since this will already be long.
+I will create a separate page for Lovelace UX suggestions since this will already be quite long.
 
 # Settings
 The current design of the Settings page is kind of sterile, lots of plain text. Menu items should be easy to scan. Both iOS and Android use icons in their settings screen which help users more easily find what they're looking for. Here is a mockup with icons.
@@ -81,9 +81,37 @@ I've went over this in great depth on the "Improving Integrations" page [here](h
 ## Persons Settings
 * There needs to be a more clear designation between actual real user accounts and system generated user accounts. Currently, when adding a new person you see system accounts like "Hass.io", "Home Assistant Cloud", "Legacy API password user" and others. These should all be filtered out. (issue #[22372](https://github.com/home-assistant/home-assistant/issues/22372))
 
-## Hass.io Updates
-* When a beta version is in the update prompt, it should link to the relevant beta release notes website (see [issue #3226](https://github.com/home-assistant/home-assistant-polymer/issues/3226))
+## Hass.io Settings
 
+### Dashboard Tab
+* The tab/page name "Dashboard" should instead be more descriptive like "Installed Add-ons" and do the same thing for the heading ("Add-ons" becomes "Your Installed Add-ons" or something a bit more descriptive).
+* The "Add-on Store" tab should come directly after, so that Installed and Available add-ons are right next to each other.
+
+Here is a quick mockup of how the nav would look after the above suggestions:
+
+![hassio nav mockup](https://i.imgur.com/0LHkkvB.png)
+
+### Snapshots Tab
+It's not immediately clear how to restore a snapshot. There's a Create Snapshot card, there should be a Restore Snapshot card too in my opinion.
+
+* The CSS on the create snapshot card should be tweaked a bit. The checkboxes are practically touching the text to the left of them, there should be a bit more spacing.
+* "Create" button should be "Create Snapshot" or something a little more descriptive.
+* There needs to be way more description here. Backup and restore is a very important thing that should be fully explained in-depth so the user feels comfortable. Have tooltips or buttons that can be hovered over, or even a link to a documentation page, but there needs to be something a bit more.
+
+### Hass.io Add-on Store Tab
+* The "Add new repository by URL" card should be listed first, before all the other repository cards.
+* The "Remove" buttons on repositories should be red, because it's performing a destructive action.
+
+### Hass.io System Tab
+* Change the "Hardware" button text to say "Hardware Info", makes it a bit more clear what it does
+* Change the "Import from USB" button to say "Import Update from USB", again makes it a bit more clear
+* The "Reboot" and "Shutdown" buttons on the Host system card should both be red
+* The "Leave Beta Channel" button on the Hass.io supervisor card should also be red imo
+
+
+### Hass.io Updates
+* ~When a beta version is in the update prompt, it should link to the relevant beta release notes website (see [issue #3226](https://github.com/home-assistant/home-assistant-polymer/issues/3226))~
+* I've made a mockup a few months ago that seemed well liked: [Improving the Update Available screen](https://github.com/home-assistant/home-assistant-polymer/issues/2819).
 
 ## Z-Wave Settings
 Oh boy, where to start...
