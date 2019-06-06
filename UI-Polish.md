@@ -1,18 +1,57 @@
-This is just a page to write down some ideas on polishing up the UI / UX. The vast majority of these things are relatively small tweaks and changes but would make a big difference to usability. Hopefully many of these issues can be resolved prior to Home Assistant 1.0. Even if my suggestions are not always the chosen one, hopefully I'll at least be able to identify some areas for improvement.
+Here are some ideas on polishing up the UI / UX in Home Assistant in preparation for 1.0 release. The vast majority of these suggestions are relatively small tweaks but would have a big cumulative impact. Even if some of these suggestions are not always usable, hopefully they'll at least shine some light on areas for improvement.
+
+I will create a separate page for Lovelace UX suggestions since this will already be long.
 
 # Settings
-The current design of the Settings page is kind of sterile, lots of plain text. Menu items should be easy to scan. Both iOS and Android use icons in their settings screen which help users more easily find what they're looking for.
+The current design of the Settings page is kind of sterile, lots of plain text. Menu items should be easy to scan. Both iOS and Android use icons in their settings screen which help users more easily find what they're looking for. Here is a mockup with icons.
 
 ![settings](https://cdn.discordapp.com/attachments/575894536203796480/580973729006485504/Settings.png)
 
-Besides the addition of icons, here are other things that should be looked at:
+Besides the addition of icons, here are some other things that should be looked at:
 
-* The current secondary descriptive text here doesn't add much value. Not saying to get rid of it necessarily, but at the very least the copy should be improved. It's also fairly inconsistent at the moment too - half of the descriptions end with periods and the other half don't.
+* The secondary descriptive text here doesn't add all that much value currently. Not saying to get rid of it necessarily, but at the very least the copy should be improved. It's also fairly inconsistent at the moment too - half of the descriptions end with periods and the other half don't.
 * The users "Profile" page should be listed on this settings screen and with prominent placement too. I suspect that many people aren't even aware of being able to click on their initials in the sidebar.
 * Now would be a good time to closely examine the settings screen, and experiment with the order and placement of menu items.
-  * For example, I think that Automation and Script should be given more prominence. These are things that users continually return to the Configuration section for, yet they are listed near the very bottom more like an afterthought. I think that it should be in the same area as Integrations. Integrations, Automations, Scripts in that order.
+  * For example, I think that Automation and Script should be given more prominence. These are what users continually return to the Configuration section for, yet they're currently listed near the very bottom more like an afterthought. I think that it should be in the same area as where Integrations currently is. So Integrations, Automations, Scripts in that order.
   * Maybe "Entity Registry" and "Customization" should possibly be merged and renamed to "Entity Manager" perhaps? Then it's your one stop shop for all entity related stuff.
-  * Maybe think about merging "Users" and "Persons" into one screen? I can imagine these different yet similarly named sections being very confusing to new people. Not sure if this would work, just throwing out an idea.
+  * Maybe think about merging "Users" and "Persons" into one screen? I can imagine these different yet similarly named sections being very confusing to new people. And since they're already integrated (on the Persons screen you can link a User) it kind of makes sense. Not sure if this would work, just throwing an idea out there.
+
+Now I'll go over each individual settings page (in order of how they appear in 0.94).
+
+## Home Assistant Cloud Settings
+* The tooltips for exposed entities do not show entity id's. I have three TV's and they all just say "TV" and there's no way to differentiate.
+* Should avoid abbreviated terms like "Config documentation" and instead use more user friendly terms like "Setup Help" or something like that.
+* **Nabu Casa Account card**
+  * Should the card title be renamed to "Home Assistant Cloud Account" instead? There could be a "Powered by Nabu Casa" subtitle instead maybe. There's not a single other reference to "Nabu Casa" on this page so it just sort of makes things confusing. 
+  * The "Sign Out" button should be red because it performs a destructive action.
+* **Remote Control card**
+  * The Nabu Casa URL goes outside of the card width on mobile (issue #[2982](https://github.com/home-assistant/home-assistant-polymer/issues/2982))
+  * There are two different style links inside cards on the HA Cloud view. "LEARN HOW IT WORKS" in the Remote Control card is all caps, the "Learn more about creating webhook-powered automations." is in normal case. I think the Remote Control one should follow the precedent set by Webhooks card and be normal case, since it's a link and not a button.
+* **Alexa card** ([see mockup](https://i.imgur.com/tcoxyv1.jpg))
+  * Rather than text saying "To activate, search in the Alexa app for the Home Assistant Smart Home skill", can make things easier and simply [provide a link directly to the skill](https://skills-store.amazon.com/deeplink/dp/B0772J1QKB?deviceType=app&share&refSuffix=ss_copy) like with the Google Assistant card.
+  * There should also be a "Manage Entities" button that takes you to [Amazon's Alexa website](https://alexa.amazon.com/spa/index.html#appliances) where you could discover new devices or forget all devices.
+  * Remove the "_This integration requires an Alexa-enabled device like the Amazon Echo_" text because the description already makes that clear.
+  * My above mockup could use some refinement still, in the description area mostly, but it's better imo.
+* **Google Assistant card**
+  * Remove the "_This integration requires a Google Assistant-enabled device like the Google Home or Android phone_" text because the description already makes that clear.
+  * Improve the UI for Secure Device Pin. The grayed out placeholder text of "Secure devices disabled" almost makes it look like you cannot click inside the field to set one.
+* **Google Assistant Manage Entities Screen**
+  * Toggle Domains is not the best heading. It should be "Expose Domains to Google Assistant" or something instead. There should also be some kind of descriptive text explaining what exactly this does. 
+  * This dialog uses regular "OFF" and "ON" text buttons while the rest of the UI uses a toggle switch. I think a toggle would be more appropriate here and more consistent too.
+* **New Features**
+  * **Cheat Sheet** - Would be handy to have some kind of "Cheat Sheet" view that would tell the user various voice commands they can use in their setup. For example if the user exposes their nursery camera to Google it'd say something like: You can now use the following commands: `Is the nursery cam on?`, `Show nursery camera`, `What's on the nursery camera?`, `Show nursery camera on Living Room TV` and so forth. The [Hass.io Google Assistant Skill](https://assistant.google.com/services/a/uid/00000091fd5fb875?hl=en-US) has a UI for this already kinda. This feature adds a lot of value because many people don't know all the commands.
+
+## Integrations Settings
+I've went over this in great depth on the "Improving Integrations" page [here](https://github.com/SeanPM5/homeassistant-config/wiki/Improving-Integrations). It contains several mockups.
+
+## Users Settings
+* As mentioned above, the placement of this should be "demoted" a little bit. 
+* There should be better organization on this page. 
+
+** New Feature Proposal: Invite User to Home - when adding a new user, there should be an additional "invite by email" option. This is more convenient for everyone involved, since 
+
+* **New Feature: Invite by Email** - when adding a new user, there should be an "invite by email" option as well. The email could explain what Home Assistant is, offer links to the official iOS and Android apps, etc. The invited user would feel more comfortable because they get to actually pick their username and password etc.
+* System generated users need to be filtered / separated here.
 
 ## General Settings
 * "Configuration validation" and "Configuration reloading" (nouns) should be renamed to "Validate configuration" and "Reload configuration" (verbs). It's a minor change, but it means users can scan the page faster since they now only have to read the first word instead of the entire heading.
@@ -21,44 +60,30 @@ Besides the addition of icons, here are other things that should be looked at:
 
 * **Validation Card**
   * There's a mismatch between the card title and the button title. Ideally the verbiage should be consistent.
+  * Improve the description text a bit.
 * **Reloading Card**
-  * Reload Core button should be renamed to "Reload Customizations" instead as that more clearly describes what action is performed. I've seen a lot of questions where people add a sensor and then reload core and wonder why their sensor is not showing up etc.  
+  * Reload Core button should be renamed to "Reload Customizations" instead as that more accurately describes what action is performed. I've seen many cases where someone adds a sensor and thinks that "reload core" will make it show without a restart.  
   * Could maybe think about using the outlined style button with a leading icon here? https://i.imgur.com/UiJA00r.jpg
+* **Server management card**
+  * Rewrite the text here. It should be explained a bit when it's necessary to restart Home Assistant.
+  * Consider introducing a confirmation dialog prompt for shutdown at least. Both the Restart and Stop buttons are the same color and close to each other, it would be possible for a user to select the wrong one by accident. 
 * **Other Settings**
   * The map should not allow user to interact with it, if their configuration is in the yaml
   * Should the Home name / location stuff even be shown at all if the user has it configured via YAML? Having a grayed out UI with the `Editor disabled because config stored in configuration.yaml.` does not do too much for the user, except make them have to scroll more.
     * Maybe a "Don't Show Again" button in the top right corner of that message?
     * Maybe the `Editor disabled because config stored in configuration.yaml.` should be themeable? Or use `--accent-color` of the theme? [MOCKUP IMAGE](https://i.imgur.com/iY1y3ge.jpg) and also [MOCKUP #2](https://i.imgur.com/rZwEoAx.jpg).
 
-## Home Assistant Cloud Settings
-* The tooltips for exposed entities do not show entity id's. I have three TV's and they all just say "TV" and there's no way to differentiate.
-* Should avoid abbreviated terms like "Config documentation" and instead use more user friendly terms like "Setup Help" or something like that.
-* **Remote Control Card**
-  * The Nabu Casa URL goes outside of the card width on mobile (issue #[2982](https://github.com/home-assistant/home-assistant-polymer/issues/2982))
-  * There are two different style links inside cards on the HA Cloud view. "LEARN HOW IT WORKS" in the Remote Control card is all caps, the "Learn more about creating webhook-powered automations." is in normal case. I think the Remote Control one should follow the precedent set by Webhooks card and be normal case.
-* **Alexa Card** ([see mockup](https://i.imgur.com/tcoxyv1.jpg))
-  * Rather than text saying "To activate, search in the Alexa app for the Home Assistant Smart Home skill", can make things easier and simply [provide a link directly to the skill](https://skills-store.amazon.com/deeplink/dp/B0772J1QKB?deviceType=app&share&refSuffix=ss_copy) like with the Google Assistant card.
-  * There should also be a "Manage Entities" button that takes you to [Amazon's Alexa website](https://alexa.amazon.com/spa/index.html#appliances) where you could discover new devices or forget all devices.
-  * Remove the "_This integration requires an Alexa-enabled device like the Amazon Echo_" text because the description already makes that clear.
-  * My above mockup could use some refinement still, in the description area mostly, but it's better imo.
-* **Google Assistant Card**
-  * Remove the "_This integration requires a Google Assistant-enabled device like the Google Home or Android phone_" text because the description already makes that clear.
-  * Improve the UI for Secure Device Pin. The grayed out placeholder text of "Secure devices disabled" almost makes it look like you cannot click inside the field to set one.
-* **New Features**
-  * **Cheat Sheet** - Would be handy to have some kind of "Cheat Sheet" view that would tell the user various voice commands they can use in their setup. For example if the user exposes their nursery camera to Google it'd say something like: You can now use the following commands: `Is the nursery cam on?`, `Show nursery camera`, `What's on the nursery camera?`, `Show nursery camera on Living Room TV` and so forth. The [Hass.io Google Assistant Skill](https://assistant.google.com/services/a/uid/00000091fd5fb875?hl=en-US) has a UI for this already kinda. This feature adds a lot of value because many people don't know all the commands.
 
 ## Entity Registry Settings
 * There should be an "info" button where you can bring up the `more-info` panel. Often on this screen people will be coming here to clean up duplicate entities and such, and it would be helpful to see which one is the last updated.
-
-## Users Settings
-* **New Feature: Invite by Email** - when adding a new user, there should be an "invite by email" option as well. The email could explain what Home Assistant is, offer links to the official iOS and Android apps, etc. The invited user would feel more comfortable because they get to actually pick their username and password etc.
-* System generated users need to be filtered / separated here.
+* This could really use a multi-select option. There are times when you want to remove a dozen or more entities at once, but you're forced to do them one by one. 
 
 ## Persons Settings
 * There needs to be a more clear designation between actual real user accounts and system generated user accounts. Currently, when adding a new person you see system accounts like "Hass.io", "Home Assistant Cloud", "Legacy API password user" and others. These should all be filtered out. (issue #[22372](https://github.com/home-assistant/home-assistant/issues/22372))
 
 ## Hass.io Updates
 * When a beta version is in the update prompt, it should link to the relevant beta release notes website (see [issue #3226](https://github.com/home-assistant/home-assistant-polymer/issues/3226))
+
 
 ## Z-Wave Settings
 Oh boy, where to start...
