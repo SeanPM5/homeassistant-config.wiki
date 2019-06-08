@@ -35,7 +35,10 @@ Now I'll go over each individual settings page (in order of how they appear in 0
 * **Google Assistant card**
   * Remove the "_This integration requires a Google Assistant-enabled device like the Google Home or Android phone_" text because the description already makes that clear.
   * Improve the UI for Secure Device Pin. The grayed out placeholder text of "Secure devices disabled" almost makes it look like you cannot click inside the field to set one.
-* **Google Assistant Manage Entities Screen**
+* **Google Assistant Manage Entities Screen** ([see mockup](https://i.imgur.com/VoU9qpv.png))
+  * See mockup link for some improvements to current design. Basically it splits the list into two sections: "Entities exposed to Google Assistant" and "Unexposed entities."
+    * When a user toggles an entity to be exposed to GA, it would get pinned to the top list. 
+    * This wouldn't happen immediately, but only after a sync is performed. This is so items are not "flying" around the screen constantly, and it will allow a user the ability to correct a mistaken toggle.
   * Toggle Domains is not the best heading. It should be "Expose Domains to Google Assistant" or something instead. There should also be some kind of descriptive text explaining what exactly this does. 
   * This dialog uses regular "OFF" and "ON" text buttons while the rest of the UI uses a toggle switch. I think a toggle would be more appropriate here and more consistent too.
 * **New Features**
@@ -75,7 +78,7 @@ I've went over this in great depth on the "Improving Integrations" page [here](h
 
 
 ## Entity Registry Settings
-* There should be an "info" button where you can bring up the `more-info` panel. Often on this screen people will be coming here to clean up duplicate entities and such, and it would be helpful to see which one is the last updated.
+* There should be an "info" button where you can bring up the `more-info` panel. Often on this screen people will be coming here to clean up duplicate entities, and it would be helpful to see which one has stale/outdated data.
 * This could really use a multi-select option. There are times when you want to remove a dozen or more entities at once, but you're forced to do them one by one. 
 
 ## Persons Settings
@@ -83,9 +86,9 @@ I've went over this in great depth on the "Improving Integrations" page [here](h
 
 ## Hass.io Settings
 
-### Dashboard Tab
-* The tab/page name "Dashboard" should instead be more descriptive like "Installed Add-ons" and do the same thing for the heading ("Add-ons" becomes "Your Installed Add-ons" or something a bit more descriptive).
-* The "Add-on Store" tab should come directly after, so that Installed and Available add-ons are right next to each other.
+### Dashboard Tab & Tweaked Navigation
+* The "Dashboard" tab should be renamed something more descriptive like "Installed Add-ons" and use that same text for the page heading as well.
+* The placement of the "Add-on Store" tab should come directly after, so that Installed and Available add-ons are right next to each other navigation-wise. This also puts Snapshots and System next to each other, both of which are system-related tasks. I think this works a lot better.
 
 Here is a quick mockup of how the nav would look after the above suggestions:
 
