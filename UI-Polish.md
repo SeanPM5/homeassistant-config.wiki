@@ -23,6 +23,7 @@ Now I'll go over each individual settings page (in order of how they appear in 0
 * Should avoid abbreviated terms like "Config documentation" and instead use more user friendly terms like "Setup Help" or something like that.
 * **Nabu Casa Account card**
   * Should the card title be renamed to "Home Assistant Cloud Account" instead? There could be a "Powered by Nabu Casa" subtitle instead maybe. There's not a single other reference to "Nabu Casa" on this page so it just sort of makes things confusing. 
+  * Although not in the HA Cloud page, the `cloud.remote_connect` and `cloud.remote_disconnect` services both list "NabuCasa Cloud" in their service descriptions rather than Home Assistant Cloud.
   * The "Sign Out" button should be red because it performs a destructive action.
 * **Remote Control card**
   * The Nabu Casa URL goes outside of the card width on mobile (issue #[2982](https://github.com/home-assistant/home-assistant-polymer/issues/2982))
@@ -110,6 +111,7 @@ It's not immediately clear how to restore a snapshot. There's a Create Snapshot 
 * Change the "Import from USB" button to say "Import Update from USB", again makes it a bit more clear
 * The "Reboot" and "Shutdown" buttons on the Host system card should both be red
 * The "Leave Beta Channel" button on the Hass.io supervisor card should also be red imo
+* The System log appears blank when there’s nothing in it, which looks weird and like a bug. It should have some type of default message there (“Nothing to show yet” or whatever). Also think that if the user is on that page, it should live refresh every ten seconds or so without having to hit a button. https://i.imgur.com/Xd5sxFH.png
 
 
 ### Hass.io Updates
@@ -146,7 +148,7 @@ Heck, it's never even really explained what "OZW" even stands for.
 # New Features / Enhancements
 
 ## Map Previews
-Anywhere that coordinates are displayed, it would be helpful to display a small embedded map with pin marker. This makes the user feel much more comfortable knowing they've entered the data correctly and the location is correct. With a map preview, any errors would be spotted and corrected right away.
+Anywhere that coordinates are displayed, it would be helpful to display a small embedded map with pin marker. This makes the user feel much more comfortable knowing their device tracker is working correctly and reporting the proper data. And if it's not, any errors would be spotted and corrected right away. Makes monitoring a family member way more convenient too.
 
 Places this would be used include:
 * Your home zone under Configuration -> General
@@ -157,6 +159,9 @@ Places this would be used include:
 
 ## Permission Manager
 Currently there's users and admins, with user accounts having more limited functionality (no renaming, no admin panels etc). But there should also be more fine-grained control. You might want a user account that cannot view cameras, or cannot control climate, or mess with your garage doors and smart locks, media players too. This stuff would still be displayed in the UI, but in a disabled state. 
+
+Restrict Lovelace views - 
+Restrict by Type -
 
 Here is a mockup of how it might look when cameras are restricted on a users account.
 ![disabled-camera](https://i.imgur.com/SqT1bq9.jpg)
