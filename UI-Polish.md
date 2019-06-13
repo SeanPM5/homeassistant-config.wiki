@@ -37,11 +37,13 @@ Now I'll go over each individual settings page (in order of how they appear in 0
   * Remove the "_This integration requires a Google Assistant-enabled device like the Google Home or Android phone_" text because the description already makes that clear.
   * Improve the UI for Secure Device Pin. The grayed out placeholder text of "Secure devices disabled" almost makes it look like you cannot click inside the field to set one.
 * **Google Assistant Manage Entities Screen** ([see mockup](https://i.imgur.com/VoU9qpv.png))
-  * See mockup link for some improvements to current design. Basically it splits the list into two sections: "Entities exposed to Google Assistant" and "Unexposed entities."
-    * When a user toggles an entity to be exposed to GA, it would get pinned to the top list. 
-    * This wouldn't happen immediately, but only after a sync is performed. This is so items are not "flying" around the screen constantly, and it will allow a user the ability to correct a mistaken toggle.
+  * ~See mockup link for some improvements to current design. Basically it splits the list into two sections: "Entities exposed to Google Assistant" and "Unexposed entities."~
+    * ~When a user toggles an entity to be exposed to GA, it would get pinned to the top list.~ 
+    * ~This wouldn't happen immediately, but only after a sync is performed. This is so items are not "flying" around the screen constantly, and it will allow a user the ability to correct a mistaken toggle.~
   * Toggle Domains is not the best heading. It should be "Expose Domains to Google Assistant" or something instead. There should also be some kind of descriptive text explaining what exactly this does. 
   * This dialog uses regular "OFF" and "ON" text buttons while the rest of the UI uses a toggle switch. I think a toggle would be more appropriate here and more consistent too.
+* **Webhooks card**
+  * Should this be renamed to "Cloud Webhooks" instead?
 * **New Features**
   * **Cheat Sheet** - Would be handy to have some kind of "Cheat Sheet" view that would tell the user various voice commands they can use in their setup. For example if the user exposes their nursery camera to Google it'd say something like: You can now use the following commands: `Is the nursery cam on?`, `Show nursery camera`, `What's on the nursery camera?`, `Show nursery camera on Living Room TV` and so forth. The [Hass.io Google Assistant Skill](https://assistant.google.com/services/a/uid/00000091fd5fb875?hl=en-US) has a UI for this already kinda. This feature adds a lot of value because many people don't know all the commands.
 
