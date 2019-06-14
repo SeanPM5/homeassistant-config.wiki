@@ -44,8 +44,6 @@ Now I'll go over each individual settings page (in order of how they appear in 0
   * This dialog uses regular "OFF" and "ON" text buttons while the rest of the UI uses a toggle switch. I think a toggle would be more appropriate here and more consistent too.
 * **Webhooks card**
   * Should this be renamed to "Cloud Webhooks" instead?
-* **New Features**
-  * **Cheat Sheet** - Would be handy to have some kind of "Cheat Sheet" view that would tell the user various voice commands they can use in their setup. For example if the user exposes their nursery camera to Google it'd say something like: You can now use the following commands: `Is the nursery cam on?`, `Show nursery camera`, `What's on the nursery camera?`, `Show nursery camera on Living Room TV` and so forth. The [Hass.io Google Assistant Skill](https://assistant.google.com/services/a/uid/00000091fd5fb875?hl=en-US) has a UI for this already kinda. This feature adds a lot of value because many people don't know all the commands.
 
 ## Integrations Settings
 I've went over this in great depth on the "Improving Integrations" page [here](https://github.com/SeanPM5/homeassistant-config/wiki/Improving-Integrations). It contains several mockups.
@@ -103,17 +101,24 @@ It's not immediately clear how to restore a snapshot. There's a Create Snapshot 
 * The CSS on the create snapshot card should be tweaked a bit. The checkboxes are practically touching the text to the left of them, there should be a bit more spacing.
 * "Create" button should be "Create Snapshot" or something a little more descriptive.
 * There needs to be way more description here. Backup and restore is a very important thing that should be fully explained in-depth so the user feels comfortable. Have tooltips or buttons that can be hovered over, or even a link to a documentation page, but there needs to be something a bit more.
+* Clicking on "Available Snapshots" doesn't seem to reflect the users current theme. It's always white.
 
 ### Hass.io Add-on Store Tab
 * The "Add new repository by URL" card should be listed first, before all the other repository cards.
 * The "Remove" buttons on repositories should be red, because it's performing a destructive action.
 
 ### Hass.io System Tab
-* Change the "Hardware" button text to say "Hardware Info", makes it a bit more clear what it does
-* Change the "Import from USB" button to say "Import Update from USB", again makes it a bit more clear
-* The "Reboot" and "Shutdown" buttons on the Host system card should both be red
-* The "Leave Beta Channel" button on the Hass.io supervisor card should also be red imo
-* The System log appears blank when there’s nothing in it, which looks weird and like a bug. It should have some type of default message there (“Nothing to show yet” or whatever). Also think that if the user is on that page, it should live refresh every ten seconds or so without having to hit a button. https://i.imgur.com/Xd5sxFH.png
+* **Hass.io supervisor card**
+  * The "Reload" button should have a tooltip on hover, because it's not exactly clear what that does.
+  * The "Leave Beta Channel" button should maybe be red?
+* **Host system card**
+  * Change the "Hardware" button text to say "Hardware Info" as that makes it more clear what it does. There's enough room to where it doesn't mess with the card width at all.
+  * The "Hardware" dialog window doesn't reflect the users current theme, it is always white. 
+  * Change the "Import from USB" button to say either "Import Update from USB" or "Update from USB", this makes it a bit more clear.
+  * The "Reboot" and "Shutdown" buttons on the Host system card should both be red. This is how the "Server management" card under Configuration -> General does it, and consistency is good.
+* **System log card**
+  * The System log appears blank when there’s nothing in it, which looks weird and kind of seems like a bug: https://i.imgur.com/Xd5sxFH.png There should be some kind of default message there such as "Nothing to show yet" or something. 
+  * Perhaps this could be a live refresh type thing where it refreshes every ten seconds (only when the page is active)? Simplifies the UI and also provides a better user experience at the same time since now the user doesn't have to keep hitting a button constantly to see their progress.
 
 
 ### Hass.io Updates
@@ -121,7 +126,7 @@ It's not immediately clear how to restore a snapshot. There's a Create Snapshot 
 * I've made a mockup a few months ago that seemed well liked: [Improving the Update Available screen](https://github.com/home-assistant/home-assistant-polymer/issues/2819).
 
 ## Z-Wave Settings
-Oh boy, where to start...
+Oh boy, where to start... This one needs a complete overhaul to be honest. 
 
 * Right off the bat there's an icon overlapping the main heading of the page when on mobile devices ([pic](https://i.imgur.com/XhfgjEa.jpg)).
 * Another bad first impression is that the introductory text on the left kind of has a downer tone. "You won't get feedback on whether the command succeeded" and you can "try to figure out."
@@ -131,9 +136,10 @@ Oh boy, where to start...
 * Could use a "learn more" link to the Z-Wave Docs, like script/automation editor has.
 
 ### OZW Log
-This is such an important part of the page, with almost every single option referencing it in some way, yet it feels very detached and not integrated well.The log needs to be better integrated like the Hass.io System Log and the Dev Info Log. 
+* For starters, it's never explained what "OZW" even means. Most people aren't going to know it stands for OpenZWave. For the vast majority of users, it's just going to be a confusing unexplained acronym. 
+* This section has zero descriptive text unlike the above two sections.
+* The log is arguably the most important part of this page, with almost every single option referencing it in some way. Despite this, it's not integrated well at all. Having to type in line numbers to and press a button to load a popup feels not so user friendly. It should be displayed directly on the page similar to the Hass.io System Log and the Dev Info Log. 
 
-Heck, it's never even really explained what "OZW" even stands for. 
 
 
 # Profile Page
@@ -149,6 +155,17 @@ Heck, it's never even really explained what "OZW" even stands for.
 
 # New Features / Enhancements
 
+## Enhanced "More Info" Panels
+I did this mockup in February, and with the recently added support for exposing Alexa and Google via UI toggles, I would assume that part at least would be a lot easier to implement now that most of the legwork has been done?
+
+![enhanced-more-info-panels](https://i.imgur.com/yC6OAeb.jpg)
+
+The first three toggles you'll see are for including/excluding from recorder, history, and logbook. Managing this stuff via YAML is extremely tedious, time consuming, and confusing to new users. Having simple toggles with descriptive text makes it a lot nicer to manage. Also, note the text that says "This entity updates frequently."  The idea behind that is to point out which entities are causing the most database writes or potentially hogging the most space - prime candidates for excluding.
+
+Second thing you'll see is the icon and a way to set a new one. I think this could probably be implemented better, I would probably move it to the top next to name and entity_id, since that is how it'll always appear in the frontend. 
+
+And lastly is the Expose to Google Assistant and Alexa toggles. If the user isn't subscribed to Nabu Casa, these would show in disabled state with a brief descriptive text / upsell message underneath. "Subscribe to Home Assistant Cloud to easily control this via Google and Alexa. Learn More."
+
 ## Map Previews
 Anywhere that coordinates are displayed, it would be helpful to display a small embedded map with pin marker. This makes the user feel much more comfortable knowing their device tracker is working correctly and reporting the proper data. And if it's not, any errors would be spotted and corrected right away. Makes monitoring a family member way more convenient too.
 
@@ -160,14 +177,33 @@ Places this would be used include:
 ![more-info-enhanced-view](https://i.imgur.com/0xA8fUV.jpg)
 
 ## Permission Manager
-Currently there's users and admins, with user accounts having more limited functionality (no renaming, no admin panels etc). But there should also be more fine-grained control. You might want a user account that cannot view cameras, or cannot control climate, or mess with your garage doors and smart locks, media players too. This stuff would still be displayed in the UI, but in a disabled state. 
+Currently there's users and admins, with user accounts having more limited functionality (such as no renaming, no admin panels, hidden developer tools, etc). This is very cool and useful, but sometimes you need more fine-grained control over permissions. That's where the permission manager comes in.
 
-Restrict Lovelace views - 
-Restrict by Type -
+**Restrict Lovelace views** - Let's say you are introducing a more casual user to Home Assistant, 
+
+**Restrict by Domain** - The above scenario of restricting entire views is not always feasible, because different people organize their Lovelace layouts in different ways. You might not have a dedicated view for cameras, and instead have cameras on your main page. 
+
+You might want a user account that cannot view cameras, or cannot control climate, or mess with your garage doors and smart locks, media players too. This stuff would still be displayed in the UI, but in a disabled state. 
+
 
 Here is a mockup of how it might look when cameras are restricted on a users account.
 ![disabled-camera](https://i.imgur.com/SqT1bq9.jpg)
 
 You also might want to allow a user access to a certain Hass.io Ingress panel (say Pi-Hole so they can temporarily disable adblocking / whitelist a site) but restrict access to others like Configurator. 
 
+## Cloud Cheat Sheet
+The biggest frustration users experience with voice commands is that it's not always clear what you can say or how things should be phrased. This is why the big three (Siri, Google Assistant, Alexa) include some form of "cheat sheet" built into their UI's, and send out newsletters highlighting this stuff too (see here: https://i.imgur.com/hKCpo4z.png). I think that this would make sense for Home Assistant also.
+
+This could be a Lovelace card, which would be especially useful for users new to the whole home automation thing. It's basically the equivalent of having a sticky note to remind you things. Could ease them into using voice commands.
+
+Would be handy to have some kind of "Cheat Sheet" view that would tell the user various voice commands they can use in their setup. For example if the user exposes their nursery camera to Google it'd say something like: You can now use the following commands: `Is the nursery cam on?`, `Show nursery camera`, `What's on the nursery camera?`, `Show nursery camera on Living Room TV` and so forth. The [Hass.io Google Assistant Skill](https://assistant.google.com/services/a/uid/00000091fd5fb875?hl=en-US) has a UI for this already kinda. This feature adds a lot of value because many people don't know all the commands.
+
 ## Icon Picker
+Selecting icons should be as easy as doing an emoji. Similar UI (expand further, mockup)
+
+## Dark Theme
+I think that including an official dark theme would make a lot of sense. This way there's both a light and dark mode. 
+
+1. It introduces users to the concept of themes inside Home Assistant.
+2. It encourages all contributors to take into account different themes when designing their UI's, whether it's custom cards or config flows or whatever.
+3. Both Safari and Chrome can match websites to the users OS-level dark mode setting. With iOS 13 and Android having dark mode built in, a lot of people are going to be using that, and this will make it fit right in.
