@@ -202,8 +202,9 @@ Would be handy to have some kind of "Cheat Sheet" view that would tell the user 
 Selecting icons should be as easy as doing an emoji. Similar UI (expand further, mockup)
 
 ## Dark Theme
-I think that including an official dark theme would make a lot of sense. This way there's both a light and dark mode. 
+Now would be a good time to consider including an official dark theme as part of the default install.
 
-1. It introduces users to the concept of themes inside Home Assistant.
-2. It encourages all contributors to take into account different themes when designing their UI's, whether it's custom cards or config flows or whatever.
-3. Both Safari and Chrome can match websites to the users OS-level dark mode setting. With iOS 13 and Android having dark mode built in, a lot of people are going to be using that, and this will make it fit right in.
+1. Both iOS and Android are introducing a system-wide dark mode this year. Dark mode is no longer going to be a "nice to have" option, it's going to be something that users expect out of every app and website going forward. Safari, Chrome and Firefox all support the `prefers-color-scheme: dark` CSS feature ([more info](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme)), so the theme will be able to fit right in to the users preference. And this would make a much better first impression on the demo specifically. 
+2. While it's true there's already a number of existing dark themes available on the community forums, they are not that easy to discover or install. Majority of them are lacking in various ways whether it be poor color choices or lacking the variables. There is an opportunity here to do things the proper way and serve as a baseline for community themes going forward.
+3. This introduces users to the concept of themes within Home Assistant. 
+4. Most importantly though, it encourages all contributors to take into account different themes when creating custom cards or designing user interfaces for their integrations. As an example, the Hue image doesn't look great on dark themes.
