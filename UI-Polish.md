@@ -49,8 +49,9 @@ Now I'll go over each individual settings page (in order of how they appear in 0
 I've went over this in great depth on the "Improving Integrations" page [here](https://github.com/SeanPM5/homeassistant-config/wiki/Improving-Integrations). It contains several mockups.
 
 ## Users Settings
-* As mentioned above, the placement of this should be "demoted" a little bit. 
+* As mentioned above, the placement of this menu option on the main settings page should be "demoted" a little bit. 
 * There should be better organization on this page. 
+* When deleting a user it asks "Are you sure you want to delete John Doe" without a question mark.
 
 ** New Feature Proposal: Invite User to Home - when adding a new user, there should be an additional "invite by email" option. This is more convenient for everyone involved, since 
 
@@ -114,6 +115,7 @@ It's not immediately clear how to restore a snapshot. There's a Create Snapshot 
 * **Host system card**
   * Change the "Hardware" button text to say "Hardware Info" as that makes it more clear what it does. There's enough room to where it doesn't mess with the card width at all.
   * The "Hardware" dialog window doesn't reflect the users current theme, it is always white. 
+  * After pressing the "Change Hostname" button and changing the hostname, there's zero indication (prompt, toast message, etc) at all whether the action was successful. The hostname doesn't actually update until you refresh the page - so it _appears_ like it failed to rename.
   * Change the "Import from USB" button to say either "Import Update from USB" or "Update from USB", this makes it a bit more clear.
   * The "Reboot" and "Shutdown" buttons on the Host system card should both be red. This is how the "Server management" card under Configuration -> General does it, and consistency is good.
 * **System log card**
@@ -152,6 +154,14 @@ Oh boy, where to start... This one needs a complete overhaul to be honest.
 * Long text goes outside of width (#3160)
 * Badge doesn't work when 2+ characters long (#3082)
 
+## Script Editor
+* The introductory/helper text on the left says "Please read the instructions to make sure that you have configured Home Assistant correctly." and it links to a page about including `scripts.yaml` into your configuration. The thing is, new user setups work out of the box so this just confuses them. And existing users would have had 2 years to update their configs. This text should be removed.
+* The Automation Editor shows the "Edit" pencil icons in a disabled gray state which is great, but the Script Editor still allows the user to click on them and get a frustrating `Only scripts inside scripts.yaml are editable.` prompt.
+* Tooltips to Tweak: The plus button for adding a script is "Add script" - it should be "Create New Script" instead for more clarity. Similarly, the tooltip when hovering over the floating action button for SAVE is "Save" when it should say "Save Script". 
+* Tooltips to Add: The "Edit" pencil icon has no tooltip at all, and neither does the "Play" icon for running scripts. 
+* When saving a script, there's no indication that it was saved besides the orange floating action button disappearing. Maybe that floppy icon could change into `mdi:check-circle` for a second before fading out to better convey that it was saved. Or a toast, or something better than what's there now. Not sure about this one, but might be useful to return the user to the main scripts view too. 
+* The heading is "Pick script to edit" but what if I want to run a script from here? Heading can be improved/changed.
+* When you create a script via the script editor, it's named with the ID (`script.1560912082153`) rather than the friendly name (ie `script.clear_log`). This makes it nearly impossible to call script via the call service sequence.
 
 # New Features / Enhancements
 
