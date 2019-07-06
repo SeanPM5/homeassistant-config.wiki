@@ -90,13 +90,11 @@ Note that these Shortcuts URL's will only work while on your iOS device. Clickin
 
 # Shortcuts Personal Automations + Home Assistant
 
-
-
 <h1 align="center">
-  <a name="logo" href=""><a name="logo" href=""><img src="https://media.idownloadblog.com/wp-content/uploads/2019/06/iOS-13-Shortcuts-Automations-Lock-screen-Camera-Halide-001.png" alt="Shortcuts personal automations" width="600"></a>
+  <a name="shortcuts personal automations" href=""><a name="logo" href="https://i.imgur.com/Ih6rnUM.png"><img src="https://i.imgur.com/Ih6rnUM.png" alt="Shortcuts personal automations" width="600"></a>
 </h1>
 
-Easily the best new feature of the new Shortcuts app in iOS 13 is the introduction of Personal Automations. Since Shortcuts is now a default app bundled into iOS, it has access to system-related functions. 
+Easily the best new feature of Shortcuts in iOS 13 is the introduction of Personal Automations. Since Shortcuts was acquired by Apple and is now a default app bundled with iOS, it now has access to system-related functions.
 
 You can run automations based on time of day, location, when connecting or disconnecting to CarPlay, connecting to Wi-Fi networks, connecting to a specific Bluetooth device, starting or stopping an Apple Watch workout, stopping or snoozing an Alarm, opening specific apps, scanning NFC tags, and enabling things like Airplane Mode, Low Power Mode, or Do Not Disturb.
 
