@@ -1,4 +1,4 @@
-Here are some ideas on polishing up the UI / UX in Home Assistant in preparation for 1.0 release. The vast majority of these suggestions are relatively small tweaks but would have a big cumulative impact. Even if some of these suggestions are not always usable, hopefully they'll at least shine some light on areas for improvement.
+Here are some ideas on polishing up the UI / UX in Home Assistant in preparation for 1.0 release. The vast majority of these suggestions are relatively small tweaks but would have a big cumulative impact. Even if some of these suggestions are decided against, hopefully they'll at least shine some light on areas for improvement.
 
 I will create a separate page for Lovelace UX suggestions since this will already be quite long.
 
@@ -163,6 +163,39 @@ Oh boy, where to start... This one needs a complete overhaul to be honest.
 * The heading is "Pick script to edit" but what if I want to run a script from here? Heading can be improved/changed.
 * When you create a script via the script editor, it's named with the ID (`script.1560912082153`) rather than the friendly name (ie `script.clear_log`). This makes it nearly impossible to call script via the call service sequence.
 
+# Lovelace UI Polish
+I will move this to another dedicated page probably in the future, just writing down some things here for now.
+
+## Configure UI
+* **General Configure UI feedback**
+  * I think the "X" button should be reconsidered. It's not immediately clear what it does, it has no tooltip on hover, and it's not in a great location either. The user enters Configure UI mode on the right side, that should also be where they exit it.  
+  * The "Raw config editor" menu option and "Edit Config" text (after clicked) should both be updated to something better. Even though most of us use this type of shorthand when discussing it casually on chat and forums, it shouldn't be written like that in the UI. Apple doesn't refer to things as "System Prefs" on macOS for example.
+  * Related to the above, "Configure UI" seems like something that can be worded better. This makes sense to us, but our parents probably don't know what a "UI" is, maybe it is worth considering other options. "Organize Layout" or even just "Customize" perhaps?
+  * Upon clicking the vertical ellipses under a card, the menu options for "Move" and "Delete" should be updated to a more descriptive "Move Card To..." and "Delete Card" or something similar. Especially since there's already move buttons (the up/down arrow icons), having unique text there will differentiate. 
+  * When attempting to Configure UI while in YAML mode, the error message is not as great as it could be. `The edit UI is not available when in YAML mode.`
+
+* **Moving Cards**
+  * The list of views should display an icon to the left of the text if the view has an icon specified. This allows for quicker visual identification when selecting a view to move it to. And would look nicer as well.
+  * The bottom of this window should have a "Cancel" option.
+  * I think a little more can be done to show the user a move was successful. Maybe display a toast saying "Moved card to Lights view." Maybe also switch to the view it was moved to?
+  * It would be nice to include a "Move to new view" option here as well. When this option is selected it would show the UI for creating a new view, and then finish moving the card to it once that view is created.
+* **Deleting Cards**
+  * I realize there's already a confirmation prompt to prevent accidental deletions, but maybe there could also be a toast message shown with undo button? "Deleted Lights card. Undo?"
+* **Renaming Home**
+  * The "Edit Lovelace" heading for this needs to be more descriptive. 
+  * The button for "Save" should be more descriptive, like "Update Name" for example.
+  * Try to have some consistency with the panel in Configuration -> General.
+
+* **Adding Views**
+  * The "URL path" field should be auto-populated after the user types in a title. 99% of the time these are going to be named the exact same thing (a "Lights" title and `/lights/` URL path, a "Cameras" title and `/cameras/` URL path etc) so let's auto-generate that for the user and save them some extra taps and keystrokes. WordPress blogging software does something like this. 
+  * Panel mode toggle could use some descriptive text. Users shouldn't have to go to the docs page to find out what it does. Even if the option was renamed to "Panel Mode (Full Width)" it would help a bit.
+  * Rather than "Save" the button should be something more descriptive like "Create View" or "Add View"
+  * The bottom of this window shows a trash can icon for delete, yet the cancel and save buttons are plain text buttons. Why the inconsistency? It should say "DELETE VIEW" in red text to indicate it's destructive. 
+
+* **Adding Cards**
+  * The interface for this feels rather cramped, especially on mobile. It's attempting to fit 25 different options onto a single screen. These are all buttons in CAPITAL LETTERS real close to one another. And there's no information on what these cards look like or do. What's the difference between Picture, Picture Elements, Picture Entity, Picture Glance? I think it would make sense to do a **card interface** here. 
+
+
 # New Features / Enhancements
 
 ## Enhanced "More Info" Panels
@@ -189,7 +222,7 @@ Places this would be used include:
 ## Permission Manager
 Currently there's users and admins, with user accounts having more limited functionality (such as no renaming, no admin panels, hidden developer tools, etc). This is very cool and useful, but sometimes you need more fine-grained control over permissions. That's where the permission manager comes in.
 
-**Restrict Lovelace views** - Let's say you are introducing a more casual user to Home Assistant, 
+**Restrict Lovelace views** - Let's say you are introducing a more casual user to Home Assistant, ..expand.
 
 **Restrict by Domain** - The above scenario of restricting entire views is not always feasible, because different people organize their Lovelace layouts in different ways. You might not have a dedicated view for cameras, and instead have cameras on your main page. 
 
@@ -209,7 +242,7 @@ This could be a Lovelace card, which would be especially useful for users new to
 Would be handy to have some kind of "Cheat Sheet" view that would tell the user various voice commands they can use in their setup. For example if the user exposes their nursery camera to Google it'd say something like: You can now use the following commands: `Is the nursery cam on?`, `Show nursery camera`, `What's on the nursery camera?`, `Show nursery camera on Living Room TV` and so forth. The [Hass.io Google Assistant Skill](https://assistant.google.com/services/a/uid/00000091fd5fb875?hl=en-US) has a UI for this already kinda. This feature adds a lot of value because many people don't know all the commands.
 
 ## Icon Picker
-Selecting icons should be as easy as doing an emoji. Similar UI (expand further, mockup)
+There are many places icons are used and displayed in Home Assistant. Selecting icons should be as easy as doing an emoji. Similar UI (expand further, mockup)
 
 ## Dark Theme
 Now would be a good time to consider including an official dark theme as part of the default install.
