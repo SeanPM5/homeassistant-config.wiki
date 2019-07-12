@@ -50,13 +50,14 @@ I've went over this in great depth on the "Improving Integrations" page [here](h
 
 ## Users Settings
 * As mentioned above, the placement of this menu option on the main settings page should be "demoted" a little bit. 
-* There should be better organization on this page. 
-* When deleting a user it asks "Are you sure you want to delete John Doe" without a question mark.
-
-** New Feature Proposal: Invite User to Home - when adding a new user, there should be an additional "invite by email" option. This is more convenient for everyone involved, since 
-
-* **New Feature: Invite by Email** - when adding a new user, there should be an "invite by email" option as well. The email could explain what Home Assistant is, offer links to the official iOS and Android apps, etc. The invited user would feel more comfortable because they get to actually pick their username and password etc.
-* System generated users need to be filtered / separated here.
+* There should be better organization on this page. System generated users need to be filtered / separated here.
+* **Creating Users**
+  * "Create" button should be "Add User"
+  * There should be a checkbox to also create a new Person (which would automatically link the User/Person).
+  * **New Feature: Invite by Email** - when adding a new user, there should be an "invite by email" option as well. The email could explain what Home Assistant is, offer links to the official iOS and Android apps, etc. This method has a number of benefits - the new user gets more accustomed to HA quicker, and feels more comfortable that they actually got to pick their username and password rather than a family member deciding for them etc.
+* **Deleting Users**
+  * It says `Unable to remove system generated users.` yet the Delete button still shows grayed out. It should be gone completely.
+  * When deleting a user it asks "Are you sure you want to delete John Doe" without a question mark.
 
 ## General Settings
 * "Configuration validation" and "Configuration reloading" (nouns) should be renamed to "Validate configuration" and "Reload configuration" (verbs). It's a minor change, but it means users can scan the page faster since they now only have to read the first word instead of the entire heading.
@@ -81,10 +82,27 @@ I've went over this in great depth on the "Improving Integrations" page [here](h
 
 ## Entity Registry Settings
 * There should be an "info" button where you can bring up the `more-info` panel. Often on this screen people will be coming here to clean up duplicate entities, and it would be helpful to see which one has stale/outdated data.
-* This could really use a multi-select option. There are times when you want to remove a dozen or more entities at once, but you're forced to do them one by one. 
+* This could really use a multi-select option. There are times when you want to remove a dozen or more entities at once, but you're forced to do them one by one.
+* Delete button should be "Delete Entity"
+
+## Area Registry Settings
+* The tooltip is currently "CREATE AREA" why the screaming? Guessing accidental.
+* Create button should be "Create Area"
+* Delete button should be "Delete Area"
+* Areas should have icons, this will allow for much greater flexibility (and prettier looks) when displaying them in UI. 
+* Home Assistant should also suggest some common areas when the user goes to add one. The UI for this would basically be "Enter the name of an area, or choose from one below." There are common areas that every place has like Living Room, Kitchen, Bedroom, Bathroom, Hallway etc. The user being able to just click the one they want saves a whole lot of typing and thinking -- and it would ensure there is always an icon (for example the pre-configured/suggested "Garden" area would have `mdi:flower` for example).
 
 ## Persons Settings
-* There needs to be a more clear designation between actual real user accounts and system generated user accounts. Currently, when adding a new person you see system accounts like "Hass.io", "Home Assistant Cloud", "Legacy API password user" and others. These should all be filtered out. (issue #[22372](https://github.com/home-assistant/home-assistant/issues/22372))
+* **Overview Page**
+  * The intro/helper text on the main page ("Here you can define each person of interest in Home Assistant.") is not that helpful at explaining what it actually does or the benefits it provides. Wording needs to be improved.
+  * There should also be a link to the [Person docs](https://www.home-assistant.io/components/person/) underneath the intro text.
+  * The tooltip when hovering the + button says "Create Area" rather than "Add Person"
+
+* **Editing a person**
+  * There needs to be a more clear designation between actual real user accounts and system generated user accounts. Currently, when adding or editing a person you see system accounts like "Hass.io", "Home Assistant Cloud", "Legacy API password user" and others. These should all be filtered out. (issue #[22372](https://github.com/home-assistant/home-assistant/issues/22372))
+  * Instead of using words like "this person" it feels nicer to use their real name. So the helper text would become "Select the devices that belong to Paulus." 
+  * The "Create" button should be "Add Person"
+  * The "Delete" button should be "Delete Person"
 
 ## Hass.io Settings
 
@@ -136,6 +154,7 @@ Oh boy, where to start... This one needs a complete overhaul to be honest.
   * In just three lines there's three different spellings of Z-Wave: "zwave", "z-wave", and "Z-Wave" ([see pic](https://i.imgur.com/hZvTCbw.png))
 * **Node config options card** - What does this do? No descriptive text at all.
 * Could use a "learn more" link to the Z-Wave Docs, like script/automation editor has.
+* Continue expanding thoughts on this section later...
 
 ### OZW Log
 * For starters, it's never explained what "OZW" even means. Most people aren't going to know it stands for OpenZWave. For the vast majority of users, it's just going to be a confusing unexplained acronym. 
