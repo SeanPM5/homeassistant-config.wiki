@@ -171,7 +171,7 @@ Oh boy, where to start... This one needs a complete overhaul to be honest.
 
 # Notifications
 * Long text goes outside of width (#3160)
-* Badge doesn't work when 2+ characters long (#3082)
+* Show the orange notification dot / badge on the favicon itself ([guide](https://webdesign.tutsplus.com/tutorials/how-to-display-update-notifications-in-the-browser-tab--cms-23458))
 
 ## Script Editor
 * The introductory/helper text on the left says "Please read the instructions to make sure that you have configured Home Assistant correctly." and it links to a page about including `scripts.yaml` into your configuration. The thing is, new user setups work out of the box so this just confuses them. And existing users would have had 2 years to update their configs. This text should be removed.
