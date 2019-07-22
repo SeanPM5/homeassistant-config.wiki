@@ -1,4 +1,4 @@
-Here are some ideas on polishing up the UI / UX in Home Assistant in preparation for 1.0 release. The vast majority of these suggestions are relatively small tweaks but would have a big cumulative impact. Even if some of these suggestions are decided against, hopefully they'll at least shine some light on areas for improvement.
+Here are some ideas on polishing up the UI / UX in Home Assistant in preparation for 1.0 release. The vast majority of these suggestions are relatively small tweaks but would have a big cumulative impact. Even if some of these suggestions are decided against, hopefully they'll at least shine some light on potential areas for improvement.
 
 I will create a separate page for Lovelace UX suggestions since this will already be quite long.
 
@@ -181,6 +181,24 @@ Oh boy, where to start... This one needs a complete overhaul to be honest.
 * When saving a script, there's no indication that it was saved besides the orange floating action button disappearing. Maybe that floppy icon could change into `mdi:check-circle` for a second before fading out to better convey that it was saved. Or a toast, or something better than what's there now. Not sure about this one, but might be useful to return the user to the main scripts view too. 
 * The heading is "Pick script to edit" but what if I want to run a script from here? Heading can be improved/changed.
 * When you create a script via the script editor, it's named with the ID (`script.1560912082153`) rather than the friendly name (ie `script.clear_log`). This makes it nearly impossible to call script via the call service sequence.
+
+# Map page
+* The **zoom controls should be moved** to the bottom right. The sidebar tooltip for the Map icon will be covering the zoom controls. But more important issue, is that top left corner area is extremely hard to reach on mobile devices when using a phone one-handed. Google Maps, Waze, and Apple Maps all have these controls the bottom right and I think that's a better place for it.
+* You can click on device trackers to see the `more-info` popup, but **you cannot click on any zones** on the map. This feels weird and inconsistent. I think most users would expect to see a similar `more-info` window showing the zone name, radius, latitude, longitude. 
+  * Added benefit of making this interactive, is that **it would make it easy to edit zones through the UI in the future**. The user could look at their map and go hmm, this doesn't appear to be correct, let me press the edit cog on this `more-info` window and change the coordinates real quick.
+* On iOS / mobile Safari, when you are pinching to zoom on the map, the zone icons remain in place but the orange circular radius moves around all over the map which is weird.
+* The circle for radius is hardcoded to always be `#FF9800` (orange) when it could probably use a theme value?
+* Similarly, the icon doesn't seem to have any color specified, so it falls back to displaying as `primary-text-color` so on dark themes, the icon is almost always white on white background. Here is an [example picture](https://i.imgur.com/v72olgt.png) showing what the maps look on my instance (left) and the demo (right). Theme creators have made [workarounds like this](https://community.home-assistant.io/t/green-slate/96179/4?u=seanm) and users have complained like [here](https://community.home-assistant.io/t/how-to-change-map-icon/59218) and [here](https://community.home-assistant.io/t/separate-css-for-map-icons/97864) for example.
+
+# Logbook page
+Currently the Logbook page is read-only. There's no way to delete logbook entries and there's no way to exclude them either. This leads to a lot of users ignoring it completely, and very long load times on a Raspberry Pi. Here are some ideas on how to improve the user experience of Logbook.
+
+* **Exclude domains from UI** - Add an `mdi:settings` to the top right corner next to the refresh button. Clicking on it will allow you to exclude/include entire domains. Home Assistant Cloud does something similar already on the Google Assistant manage entities page.
+* **Logbook "Edit" Mode** - Have some kind of button to put Logbook into "Edit" mode, similar to how Lovelace works. This allows it to maintain a clean and minimal appearance by default, but still allow users to clean things up when necessary. When in edit mode, each logbook entry will have an `mdi:dots-vertical` to the left of it, with options:
+  * "Delete this entry" - for when you have something you want to get rid of once. You might be testing an automation that writes custom logbook entries for example.
+  * "Exclude entity from Logbook" - this would allow you to exclude a specific entity id from the logbook. You might have a specific `input_boolean` or some chatty sensor that you want to exclude.
+* In addition to managing the Logbook on this page, the more info panels would have a toggle where you could exclude from Logbook. See the **Enhanced "More Info" Panels** mockup below.
+* Flesh this out later with mockups etc.
 
 # Lovelace UI Polish
 I will move this to another dedicated page probably in the future, just writing down some things here for now.
