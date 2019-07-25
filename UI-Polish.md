@@ -3,14 +3,33 @@ Here are some ideas on polishing up the UI / UX in Home Assistant in preparation
 I will create a separate page for Lovelace UX suggestions since this will already be quite long.
 
 # Settings
-The current design of the Settings page is kind of sterile, lots of plain text. Menu items should be easy to scan. Both iOS and Android use icons in their settings screen which help users more easily find what they're looking for. Here is a mockup with icons.
+The current design of the Settings page is kind of sterile, lots of plain text. Menu items should be easy to scan and icons help with that. Both iOS and Android use icons in their settings screen which help users more easily find what they're looking for. Here is a mockup with icons.
 
 ![settings](https://cdn.discordapp.com/attachments/575894536203796480/580973729006485504/Settings.png)
+
+
+| Category               | Icon             |
+| ---------------------- | ---------------- |
+| Home Assistant Cloud   | `mdi:cloud-check`|
+| Integrations           | `mdi:puzzle`     |
+| Users                  | `mdi:account-group` |
+| General                |  |
+| Persons                | `mdi:account-group` |
+| Entity Registry        | `mdi:code-tags`  |
+| Area Registry          | `mdi:sofa`       |
+| Automation             | `mdi:robot`      |
+| Script                 | `mdi:script-text`|
+| Z-Wave                 | `mdi:z-wave`     |
+| Customization          | `mdi:pencil`     |
+| Server Control         |                  |
+
+
 
 Besides the addition of icons, here are some other things that should be looked at:
 
 * The secondary descriptive text here doesn't add all that much value currently. Not saying to get rid of it necessarily, but at the very least the copy should be improved. It's also fairly inconsistent at the moment too - half of the descriptions end with periods and the other half don't.
-* The users "Profile" page should be listed on this settings screen and with prominent placement too. I suspect that many people aren't even aware of being able to click on their initials in the sidebar.
+* ~~The users "Profile" page should be listed on this settings screen and with prominent placement too. I suspect that many people aren't even aware of being able to click on their initials in the sidebar.~~
+* Server Control would be split out from General into a dedicated section
 * Now would be a good time to closely examine the settings screen, and experiment with the order and placement of menu items.
   * For example, I think that Automation and Script should be given more prominence. These are what users continually return to the Configuration section for, yet they're currently listed near the very bottom more like an afterthought. I think that it should be in the same area as where Integrations currently is. So Integrations, Automations, Scripts in that order.
   * Maybe "Entity Registry" and "Customization" should possibly be merged and renamed to "Entity Manager" perhaps? Then it's your one stop shop for all entity related stuff.
@@ -191,7 +210,13 @@ Oh boy, where to start... This one needs a complete overhaul to be honest.
 * Similarly, the icon doesn't seem to have any color specified, so it falls back to displaying as `primary-text-color` so on dark themes, the icon is almost always white on white background. Here is an [example picture](https://i.imgur.com/v72olgt.png) showing what the maps look on my instance (left) and the demo (right). Theme creators have made [workarounds like this](https://community.home-assistant.io/t/green-slate/96179/4?u=seanm) and users have complained like [here](https://community.home-assistant.io/t/how-to-change-map-icon/59218) and [here](https://community.home-assistant.io/t/separate-css-for-map-icons/97864) for example.
 
 # Logbook page
-Currently the Logbook page is read-only. There's no way to delete logbook entries and there's no way to exclude them either. This leads to a lot of users ignoring it completely, and very long load times on a Raspberry Pi. Here are some ideas on how to improve the user experience of Logbook.
+The big issue with Logbook from a user perspective is that it's very chatty by default and also impossible to manage what gets logged via the UI. So it quickly spirals out of control and becomes a cluttered mess with long loading times -- and then ends up just getting ignored completely.
+
+Configuring includes and excludes via YAML is _extremely tedious_ to put it nicely. It requires cross-referencing the States page and copying and pasting lots of extremely long entity ID's -- certainly not a task you'd want to do on a mobile device. Not really a task anyone wants to do _period_ to be honest, so the least that can be done is making it convenient as possible.
+
+So this is an area that is _much_ better suited to configuring directly from the user interface. See something you don't want logged? Press a button to get rid of it and supress further logs.
+
+That is the use case that should be solved here - making users feel in control of what gets logged.
 
 * **Exclude domains from UI** - Add an `mdi:settings` to the top right corner next to the refresh button. Clicking on it will allow you to exclude/include entire domains. Home Assistant Cloud does something similar already on the Google Assistant manage entities page.
 * **Logbook "Edit" Mode** - Have some kind of button to put Logbook into "Edit" mode, similar to how Lovelace works. This allows it to maintain a clean and minimal appearance by default, but still allow users to clean things up when necessary. When in edit mode, each logbook entry will have an `mdi:dots-vertical` to the left of it, with options:
