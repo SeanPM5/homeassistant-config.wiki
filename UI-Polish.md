@@ -48,7 +48,7 @@ Now I'll go over each individual settings page (in order of how they appear in 0
   * The Nabu Casa URL goes outside of the card width on mobile (issue #[2982](https://github.com/home-assistant/home-assistant-polymer/issues/2982))
   * There are two different style links inside cards on the HA Cloud view. "LEARN HOW IT WORKS" in the Remote Control card is all caps, the "Learn more about creating webhook-powered automations." is in normal case. I think the Remote Control one should follow the precedent set by Webhooks card and be normal case, since it's a link and not a button.
 * **Alexa card** ([see mockup](https://i.imgur.com/tcoxyv1.jpg))
-  * Rather than text saying "To activate, search in the Alexa app for the Home Assistant Smart Home skill", can make things easier and simply [provide a link directly to the skill](https://skills-store.amazon.com/deeplink/dp/B0772J1QKB?deviceType=app&share&refSuffix=ss_copy) like with the Google Assistant card.
+  * ~~Rather than text saying "To activate, search in the Alexa app for the Home Assistant Smart Home skill", can make things easier and simply [provide a link directly to the skill](https://skills-store.amazon.com/deeplink/dp/B0772J1QKB?deviceType=app&share&refSuffix=ss_copy) like with the Google Assistant card.~~ Fixed in #[3364](https://github.com/home-assistant/home-assistant-polymer/pull/3364)
   * There should also be a "Manage Entities" button that takes you to [Amazon's Alexa website](https://alexa.amazon.com/spa/index.html#appliances) where you could discover new devices or forget all devices.
   * Remove the "_This integration requires an Alexa-enabled device like the Amazon Echo_" text because the description already makes that clear.
   * My above mockup could use some refinement still, in the description area mostly, but it's better imo.
@@ -190,7 +190,18 @@ Oh boy, where to start... This one needs a complete overhaul to be honest.
 
 # Notifications
 * Long text goes outside of width (#3160)
-* Show the orange notification dot / badge on the favicon itself ([guide](https://webdesign.tutsplus.com/tutorials/how-to-display-update-notifications-in-the-browser-tab--cms-23458))
+* Enhancement idea: Show the orange notification dot / badge on the favicon itself ([guide](https://webdesign.tutsplus.com/tutorials/how-to-display-update-notifications-in-the-browser-tab--cms-23458))
+* In the future, I think it would make sense to have **a "Notifications" panel under Configuration**. Here's why:
+  * Currently there's no way to rename or delete HTML5 notification targets from the UI. You must edit `html5_push_registrations.conf`. Expecting "normal" users to edit JSON file is unrealistic and just asking for issues.
+  * There is no way to create or manage [Notify Groups](https://www.home-assistant.io/components/notify.group/) through the UI. The way it's set up right now with requiring just "part" of an entity ID is kind of confusing, and this is an area better suited for UI. You could have the user just check boxes and press the Add to Group button and give it a name, done.
+  * There's a bunch of things that can have simple toggles. 
+    * Notify me of new Home Assistant updates (nested toggle for Beta updates)
+    * Notify me of Discovered devices (can disable all discovery notifications here, or on a per-integration basis)
+    * Notify me of Community updates (would use `feedreader` + `persistent_notification`)
+    * Notify me of newly added Integrations. Upon updating to a new version of HA, this send a notification that there's "2 New Integrations in Home Assistant 0.95 - AdGuard, Life360" with a "Go to Integrations Page" button underneath. Those who don't keep up on the blog posts instantly. 
+     * Notify me of Hass.io add-on updates. Similar to above idea, would notify the user if there's new versions of their installed add-ons and/or new releases.
+     * Send me occasional Home Assistant Tips. Will expand on this below.
+  * Basically the idea is to consolidate Notifications into one area.
 
 ## Script Editor
 * The introductory/helper text on the left says "Please read the instructions to make sure that you have configured Home Assistant correctly." and it links to a page about including `scripts.yaml` into your configuration. The thing is, new user setups work out of the box so this just confuses them. And existing users would have had 2 years to update their configs. This text should be removed.
@@ -305,6 +316,12 @@ Would be handy to have some kind of "Cheat Sheet" view that would tell the user 
 
 ## Icon Picker
 There are many places icons are used and displayed in Home Assistant. Selecting icons should be as easy as doing an emoji. Similar UI (expand further, mockup)
+
+## Guided Tour and Tips
+More can be done to get new users accustomed to Home Assistant. I think a floating action button that when you click... (make a mockup for this).
+
+There'd also be the concept of "Tips and Hints" that a user can **opt-in** to and it would send occasional tips to them as persistent_notifications with actionable buttons underneath. The benefit of this approach is that it's not completely overwhelming the user during onboarding and first-run. We can show a useful tip or two every couple of days, and ideally it would be based on the users behavioral patterns. Let's say for example the user has no `device_tracker` entities, they'd be sent a tip about the benefits of presence detection. If the user has only used a local URL they might not know how to setup port forwarding etc, so let's recommend them Nabu Casa. Or if they haven't used the official app yet, make them aware of it, etc... Things like that.
+
 
 ## Dark Theme
 Now would be a good time to consider including an official dark theme as part of the default install.
