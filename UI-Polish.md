@@ -1,4 +1,4 @@
-Here are some ideas on polishing up the UI / UX in Home Assistant in preparation for 1.0 release. The vast majority of these suggestions are relatively small tweaks but would have a big cumulative impact. Even if some of these suggestions are decided against, hopefully they'll at least shine some light on potential areas for improvement.
+Here are some ideas on polishing up the UI / UX in Home Assistant in preparation for 1.0 release. Most of these suggestions are relatively small tweaks but would have a big cumulative impact. Even if some of these suggestions are decided against, hopefully they'll at least shine some light on potential areas for improvement.
 
 I will create a separate page for Lovelace UX suggestions since this will already be quite long.
 
@@ -236,6 +236,60 @@ That is the use case that should be solved here - making users feel in control o
 * In addition to managing the Logbook on this page, the more info panels would have a toggle where you could exclude from Logbook. See the **Enhanced "More Info" Panels** mockup below.
 * Flesh this out later with mockups etc.
 
+# More Info Dialogs
+Here's an area where I think there can be a big noticeable improvement. The current approach to the `more-info` dialogs is attempting to be a one size fits all approach. But this leads to a subpar user experience a lot of times imo. Here are some examples of where I feel it's lacking (do improvement mockups eventually). [More Info Dialog Types](https://github.com/home-assistant/home-assistant-polymer/tree/master/src/dialogs/more-info/controls).
+
+## More Info > Edit Mode
+Currently when you click the edit cog, you can change the friendly name and entity ID. But more can be done here, to make it really user friendly.
+
+* Assign it to an Area, or change the Area if it's already part of one
+* Change the icon (like Customization panel can)
+* Expose to Google Assistant or Alexa with simple toggles if they are a Nabu Casa subscriber
+* Allow including or excluding from the recorder/history/logbook
+
+(older mockup below, move it here)
+
+## More Info > Doors
+Let's think about when people open their doors in a typical everyday scenario - leaving and arriving from work or school, taking out the garbage, maybe checking the mailbox, walking the dog, etc. When you add this all up, it's really not much. Probably less than a dozen times a day for the front door, which is the most highly trafficked one.
+
+And I think that in most cases, doors fall under one of these usage patterns: 
+1) Always closed, but opened for several seconds to enter/exit. Typically your front and back doors.
+2) Always open, but closed briefly for privacy. Typically the bathroom door, or a bedroom when you're changing etc.
+
+So in the majority of cases, doors are opened between ~2-10 times per day and their state only changes for very brief moments. The UI should be optimized for this type of usage pattern. The current UI is not ideal for doors the following reasons:
+
+![moreinfo-doors](https://i.imgur.com/QxAk9vI.png)
+
+This interface is like finding a needle in a haystack. It requires you to look for an extremely thin line, the size of a strand of hair. This is frustrating even with a mouse pointer, but a thousand times worse on a mobile device where your thumb is covering it completely. The history graph has markers for the twelve hour points, but these just get in the way.
+
+**Proposal**: This should be in a list view by default rather than a 24 hour history graph. The door icon should be larger and centered. The Open/Closed state should also be in a larger font and centered directly under the door icon. To prevent clutter, the list portion would only display either "Opened", "Currently Open", and "Left Opened."
+
+## More Info > Device Tracker
+More to come...
+
+## More Info > Person
+This is going to be a very important part of Home Assistant, and so it should have a specialized `more-info` dialog. Currently it just displays all the attributes listed alphabetically, meaning `source` (the only important one) is listed at the bottom below two rather useless attributes (`editable` and `id`). 
+
+Source should be listed at the very top since that's the reason people are clicking on it, they want to see which device triggered the update. And underneath it should list all of the other devices attached to that person and the states of those devices. 
+
+When you click the edit cog on a person `more-info` dialog, it should allow you to edit the devices or offer a link to the Person panel in the configuration section. 
+
+## More Info > Lights
+I don't think too much needs to get added or removed here, it's primarily cosmetic tweaks. Let's think about how people are accessing the more info dialog for lights. Almost every Lovelace card (entity row, entity button, picture glance, etc) allows you to easily toggle the lights on or off. 
+
+
+* Like every other `more-info` dialog, there's a "duplicate" friendly name displayed.
+* As described above, when you click the cog to edit a light, it should allow you to assign it to an area.
+* We have Areas support now, but it's not displayed in this dialog at all. It should be displayed in gray/secondary text underneath the Friendly Name.
+* Color temperature slider - it should go full-width, and there should also be labels underneath saying "Cool" and "Warm" to help people understand.
+* Brightness slider - should have a slightly different icon, `mdi:brightness-6` instead of 5. Should take more advantage of the full width of the card instead of being like half-width. When you're interacting with the brightness slider, it should display the current brightness percentage (0-100%) either in a circle like an `input_number` would or on the right of the slider. And maybe it should be a dynamic color? If you set the lamp to red, change the slider to red as well? Not sure about this one.
+* Color wheel - should have a label to be consistent with the other sections. I think the wheel can be made a bit smaller without sacrificing much. There should be a tooltip when hovering over the icon to change the color wheel.
+* Effect dropdown - once you set an effect such as `colorloop` for example, it's not immediately clear to the user how to stop it and return things to normal. With the service calls you can do `effect: stop` I believe, but maybe there should be an actual stop icon to the right of the dropdown when an effect is active.
+
+## More Info > Misc
+* The time shown in the frontend and the more-info dialog is not consistent.  `more-info-input_datetime.js`
+
+
 # Lovelace UI Polish
 I will move this to another dedicated page probably in the future, just writing down some things here for now.
 
@@ -271,7 +325,7 @@ I will move this to another dedicated page probably in the future, just writing 
 
 # New Features / Enhancements
 
-## Enhanced "More Info" Panels
+## Enhanced "More Info" Dialogs
 I did this mockup in February, and with the recently added support for exposing Alexa and Google via UI toggles, I would assume that part at least would be a lot easier to implement now that most of the legwork has been done?
 
 ![enhanced-more-info-panels](https://i.imgur.com/yC6OAeb.jpg)
@@ -288,7 +342,7 @@ Anywhere that coordinates are displayed, it would be helpful to display a small 
 Places this would be used include:
 * Your home zone under Configuration -> General
 * Adding Zones via the UI
-* More info panels on device trackers
+* More info dialogs on device trackers
 
 ![more-info-enhanced-view](https://i.imgur.com/0xA8fUV.jpg)
 
