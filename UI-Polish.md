@@ -286,6 +286,19 @@ I don't think too much needs to get added or removed here, it's primarily cosmet
 * Color wheel - should have a label to be consistent with the other sections. I think the wheel can be made a bit smaller without sacrificing much. There should be a tooltip when hovering over the icon to change the color wheel.
 * Effect dropdown - once you set an effect such as `colorloop` for example, it's not immediately clear to the user how to stop it and return things to normal. With the service calls you can do `effect: stop` I believe, but maybe there should be an actual stop icon to the right of the dropdown when an effect is active.
 
+## More Info > Camera
+The biggest problem with Cameras in Home Assistant is that none of the services are exposed in the user interface. You have to read documentation and spend time writing tedious automations. 
+
+The idea here would be to add 3-4 more small buttons over the stream. I assume this would be possible since there's already a `Preload stream` checkbox overlay, this idea is pretty similar.
+
+* Take Photo (`service: camera.snapshot`)
+* Record (`service: camera.record`)
+* Camera On/Off toggle (`service: camera.turn_off` / `service: camera.turn_on`)
+* Enable/Disable motion detection (`service: camera.enable_motion_detection`)
+* Cast (`service: camera.play_stream`). Clicking this would show the same type of UI as Home Assistant Cast, display all the Chromecasts and allow the user to pick one.
+
+The Snapshot and Record should definitely be shown by default, but the others can be behind a "More..." button to reduce any clutter. I think these should be enabled by default, so that users don't have to update their configs or jump through hoops trying to add expected functionality.
+
 ## More Info > Misc
 * The time shown in the frontend and the more-info dialog is not consistent.  `more-info-input_datetime.js`
 
@@ -298,6 +311,7 @@ I will move this to another dedicated page probably in the future, just writing 
   * I think the "X" button should be reconsidered. It's not immediately clear what it does, it has no tooltip on hover, and it's not in a great location either. The user enters Configure UI mode on the right side, that should also be where they exit it.  
   * The "Raw config editor" menu option and "Edit Config" text (after clicked) should both be updated to something better. Even though most of us use this type of shorthand when discussing it casually on chat and forums, it shouldn't be written like that in the UI. Apple doesn't refer to things as "System Prefs" on macOS for example.
   * Related to the above, "Configure UI" seems like something that can be worded better. This makes sense to us, but our parents probably don't know what a "UI" is, maybe it is worth considering other options. "Organize Layout" or even just "Customize" perhaps?
+  * When performing a "Refresh" from the 3 dots menu in YAML mode, it shows a toast prompt that "The Lovelace config was updated, would you like to refresh?" ([pic](https://i.imgur.com/zx348pT.png)) yet this isn't actually optional. There's no way to close this prompt or swipe it away, and it stays on the screen even when switching views. The only way to get rid of it is by refreshing, so why not just do it automatically?
   * Upon clicking the vertical ellipses under a card, the menu options for "Move" and "Delete" should be updated to a more descriptive "Move Card To..." and "Delete Card" or something similar. Especially since there's already move buttons (the up/down arrow icons), having unique text there will differentiate. 
   * When attempting to Configure UI while in YAML mode, the error message is not as great as it could be. `The edit UI is not available when in YAML mode.`
 
