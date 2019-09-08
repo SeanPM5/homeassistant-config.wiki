@@ -1,4 +1,4 @@
-Here are some ideas on polishing up the UI / UX in Home Assistant in preparation for 1.0 release. Most of these suggestions are relatively small tweaks but would have a big cumulative impact. Even if some of these suggestions are decided against, hopefully they'll at least shine some light on potential areas for improvement.
+Here are some ideas on polishing up the UI / UX in Home Assistant. I will make GitHub issues for these over time. Most of these suggestions are relatively small tweaks but would have a big cumulative impact. Even if some of these suggestions are decided against, hopefully they'll at least shine some light on potential areas for improvement.
 
 I will create a separate page for Lovelace UX suggestions since this will already be quite long.
 
@@ -29,7 +29,7 @@ Besides the addition of icons, here are some other things that should be looked 
 
 * The secondary descriptive text here doesn't add all that much value currently. Not saying to get rid of it necessarily, but at the very least the copy should be improved. It's also fairly inconsistent at the moment too - half of the descriptions end with periods and the other half don't.
 * ~~The users "Profile" page should be listed on this settings screen and with prominent placement too. I suspect that many people aren't even aware of being able to click on their initials in the sidebar.~~
-* Server Control would be split out from General into a dedicated section
+* ~~Server Control would be split out from General into a dedicated section~~
 * Now would be a good time to closely examine the settings screen, and experiment with the order and placement of menu items.
   * For example, I think that Automation and Script should be given more prominence. These are what users continually return to the Configuration section for, yet they're currently listed near the very bottom more like an afterthought. I think that it should be in the same area as where Integrations currently is. So Integrations, Automations, Scripts in that order.
   * Maybe "Entity Registry" and "Customization" should possibly be merged and renamed to "Entity Manager" perhaps? Then it's your one stop shop for all entity related stuff.
@@ -38,7 +38,7 @@ Besides the addition of icons, here are some other things that should be looked 
 Now I'll go over each individual settings page (in order of how they appear in 0.94).
 
 ## Home Assistant Cloud Settings
-* The tooltips for exposed entities do not show entity id's. I have three TV's and they all just say "TV" and there's no way to differentiate.
+* ~~The tooltips for exposed entities do not show entity id's. I have three TV's and they all just say "TV" and there's no way to differentiate.~~
 * Should avoid abbreviated terms like "Config documentation" and instead use more user friendly terms like "Setup Help" or something like that.
 * **Nabu Casa Account card**
   * Should the card title be renamed to "Home Assistant Cloud Account" instead? There could be a "Powered by Nabu Casa" subtitle instead maybe. There's not a single other reference to "Nabu Casa" on this page so it just sort of makes things confusing. 
@@ -54,7 +54,7 @@ Now I'll go over each individual settings page (in order of how they appear in 0
   * My above mockup could use some refinement still, in the description area mostly, but it's better imo.
 * **Google Assistant card**
   * Remove the "_This integration requires a Google Assistant-enabled device like the Google Home or Android phone_" text because the description already makes that clear.
-  * Improve the UI for Secure Device Pin. The grayed out placeholder text of "Secure devices disabled" almost makes it look like you cannot click inside the field to set one.
+  * ~~Improve the UI for Secure Device Pin. The grayed out placeholder text of "Secure devices disabled" almost makes it look like you cannot click inside the field to set one.~~
 * **Google Assistant Manage Entities Screen** ([see mockup](https://i.imgur.com/VoU9qpv.png))
   * ~See mockup link for some improvements to current design. Basically it splits the list into two sections: "Entities exposed to Google Assistant" and "Unexposed entities."~
     * ~When a user toggles an entity to be exposed to GA, it would get pinned to the top list.~ 
@@ -91,7 +91,7 @@ I've went over this in great depth on the "Improving Integrations" page [here](h
   * Could maybe think about using the outlined style button with a leading icon here? https://i.imgur.com/UiJA00r.jpg
 * **Server management card**
   * Rewrite the text here. It should be explained a bit when it's necessary to restart Home Assistant.
-  * Consider introducing a confirmation dialog prompt for shutdown at least. Both the Restart and Stop buttons are the same color and close to each other, it would be possible for a user to select the wrong one by accident. 
+  * ~~Consider introducing a confirmation dialog prompt for shutdown at least. Both the Restart and Stop buttons are the same color and close to each other, it would be possible for a user to select the wrong one by accident.~~ 
 * **Other Settings**
   * The map should not allow user to interact with it, if their configuration is in the yaml
   * Should the Home name / location stuff even be shown at all if the user has it configured via YAML? Having a grayed out UI with the `Editor disabled because config stored in configuration.yaml.` does not do too much for the user, except make them have to scroll more.
@@ -108,14 +108,14 @@ I've went over this in great depth on the "Improving Integrations" page [here](h
 * The tooltip is currently "CREATE AREA" why the screaming? Guessing accidental.
 * Create button should be "Create Area"
 * Delete button should be "Delete Area"
-* Areas should have icons, this will allow for much greater flexibility (and prettier looks) when displaying them in UI. 
-* Home Assistant should also suggest some common areas when the user goes to add one. The UI for this would basically be "Enter the name of an area, or choose from one below." There are common areas that every place has like Living Room, Kitchen, Bedroom, Bathroom, Hallway etc. The user being able to just click the one they want saves a whole lot of typing and thinking -- and it would ensure there is always an icon (for example the pre-configured/suggested "Garden" area would have `mdi:flower` for example).
+* Areas should have icons, this will allow for much greater flexibility (and prettier looks) when displaying them in UI. (#3638)
+* Home Assistant should also suggest some common areas when the user goes to add one. The UI for this would basically be "Enter the name of an area, or choose from one below." There are common areas that every place has like Living Room, Kitchen, Bedroom, Bathroom, Hallway etc. The user being able to just click the one they want saves a whole lot of typing and thinking -- and it would ensure there is always an icon (for example the pre-configured/suggested "Garden" area would have `mdi:flower` for example). (#3638)
 
 ## Persons Settings
 * **Overview Page**
   * The intro/helper text on the main page ("Here you can define each person of interest in Home Assistant.") is not that helpful at explaining what it actually does or the benefits it provides. Wording needs to be improved.
   * There should also be a link to the [Person docs](https://www.home-assistant.io/components/person/) underneath the intro text.
-  * The tooltip when hovering the + button says "Create Area" rather than "Add Person"
+  * ~~The tooltip when hovering the + button says "Create Area" rather than "Add Person"~~
 
 * **Editing a person**
   * There needs to be a more clear designation between actual real user accounts and system generated user accounts. Currently, when adding or editing a person you see system accounts like "Hass.io", "Home Assistant Cloud", "Legacy API password user" and others. These should all be filtered out. (issue #[22372](https://github.com/home-assistant/home-assistant/issues/22372))
@@ -132,6 +132,8 @@ I've went over this in great depth on the "Improving Integrations" page [here](h
 Here is a quick mockup of how the nav would look after the above suggestions:
 
 ![hassio nav mockup](https://i.imgur.com/0LHkkvB.png)
+
+Additionally there is a mismatch between the update icons on the dashboard and when clicked through. The dashboard has the up arrow icon in orange, while the detail page has it in gray. I don't think the CSS is consistent.
 
 ### Snapshots Tab
 It's not immediately clear how to restore a snapshot. There's a Create Snapshot card, there should be a Restore Snapshot card too in my opinion.
@@ -189,7 +191,7 @@ Oh boy, where to start... This one needs a complete overhaul to be honest.
 * The Push Notifications toggle is extremely close to the Log Out button on mobile ([pic](https://i.imgur.com/CqPg86v.png)). Could easily imagine accidental taps.
 
 # Notifications
-* Long text goes outside of width (#3160)
+* ~Long text goes outside of width (#3160)~
 * Enhancement idea: Show the orange notification dot / badge on the favicon itself ([guide](https://webdesign.tutsplus.com/tutorials/how-to-display-update-notifications-in-the-browser-tab--cms-23458))
 * In the future, I think it would make sense to have **a "Notifications" panel under Configuration**. Here's why:
   * Currently there's no way to rename or delete HTML5 notification targets from the UI. You must edit `html5_push_registrations.conf`. Expecting "normal" users to edit JSON file is unrealistic and just asking for issues.
@@ -284,7 +286,7 @@ I don't think too much needs to get added or removed here, it's primarily cosmet
 * Color temperature slider - it should go full-width, and there should also be labels underneath saying "Cool" and "Warm" to help people understand.
 * Brightness slider - should have a slightly different icon, `mdi:brightness-6` instead of 5. Should take more advantage of the full width of the card instead of being like half-width. When you're interacting with the brightness slider, it should display the current brightness percentage (0-100%) either in a circle like an `input_number` would or on the right of the slider. And maybe it should be a dynamic color? If you set the lamp to red, change the slider to red as well? Not sure about this one.
 * Color wheel - should have a label to be consistent with the other sections. I think the wheel can be made a bit smaller without sacrificing much. There should be a tooltip when hovering over the icon to change the color wheel.
-* Effect dropdown - once you set an effect such as `colorloop` for example, it's not immediately clear to the user how to stop it and return things to normal. With the service calls you can do `effect: stop` I believe, but maybe there should be an actual stop icon to the right of the dropdown when an effect is active.
+* ~~Effect dropdown - once you set an effect such as `colorloop` for example, it's not immediately clear to the user how to stop it and return things to normal. With the service calls you can do `effect: stop` I believe, but maybe there should be an actual stop icon to the right of the dropdown when an effect is active.~~
 
 ## More Info > Camera
 The biggest problem with Cameras in Home Assistant is that none of the services are exposed in the user interface. You have to read documentation and spend time writing tedious automations. 
