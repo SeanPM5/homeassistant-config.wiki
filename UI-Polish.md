@@ -114,7 +114,7 @@ I've went over this in great depth on the "Improving Integrations" page [here](h
 ## Persons Settings
 * **Overview Page**
   * The intro/helper text on the main page ("Here you can define each person of interest in Home Assistant.") is not that helpful at explaining what it actually does or the benefits it provides. Wording needs to be improved.
-  * There should also be a link to the [Person docs](https://www.home-assistant.io/components/person/) underneath the intro text.
+  * ~~There should also be a link to the [Person docs](https://www.home-assistant.io/components/person/) underneath the intro text.~~
   * ~~The tooltip when hovering the + button says "Create Area" rather than "Add Person"~~
 
 * **Editing a person**
@@ -167,14 +167,12 @@ It's not immediately clear how to restore a snapshot. There's a Create Snapshot 
 * I've made a mockup a few months ago that seemed well liked: [Improving the Update Available screen](https://github.com/home-assistant/home-assistant-polymer/issues/2819).
 
 ## Z-Wave Settings
-Oh boy, where to start... This one needs a complete overhaul to be honest. 
-
-* Right off the bat there's an icon overlapping the main heading of the page when on mobile devices ([pic](https://i.imgur.com/XhfgjEa.jpg)).
+* ~Right off the bat there's an icon overlapping the main heading of the page when on mobile devices ([pic](https://i.imgur.com/XhfgjEa.jpg)).~
 * Another bad first impression is that the introductory text on the left kind of has a downer tone. "You won't get feedback on whether the command succeeded" and you can "try to figure out."
 * Z-Wave Node Management section:
   * In just three lines there's three different spellings of Z-Wave: "zwave", "z-wave", and "Z-Wave" ([see pic](https://i.imgur.com/hZvTCbw.png))
 * **Node config options card** - What does this do? No descriptive text at all.
-* Could use a "learn more" link to the Z-Wave Docs, like script/automation editor has.
+* ~Could use a "learn more" link to the Z-Wave Docs, like script/automation editor has.~
 * Continue expanding thoughts on this section later...
 
 ### OZW Log
@@ -318,19 +316,19 @@ I will move this to another dedicated page probably in the future, just writing 
   * When attempting to Configure UI while in YAML mode, the error message is not as great as it could be. `The edit UI is not available when in YAML mode.`
 
 * **Moving Cards**
-  * The list of views should display an icon to the left of the text if the view has an icon specified. This allows for quicker visual identification when selecting a view to move it to. And would look nicer as well.
+  * ~The list of views should display an icon to the left of the text if the view has an icon specified. This allows for quicker visual identification when selecting a view to move it to. And would look nicer as well.~
   * The bottom of this window should have a "Cancel" option.
   * I think a little more can be done to show the user a move was successful. Maybe display a toast saying "Moved card to Lights view." Maybe also switch to the view it was moved to?
   * It would be nice to include a "Move to new view" option here as well. When this option is selected it would show the UI for creating a new view, and then finish moving the card to it once that view is created.
 * **Deleting Cards**
   * I realize there's already a confirmation prompt to prevent accidental deletions, but maybe there could also be a toast message shown with undo button? "Deleted Lights card. Undo?"
-* **Renaming Home**
-  * The "Edit Lovelace" heading for this needs to be more descriptive. 
-  * The button for "Save" should be more descriptive, like "Update Name" for example.
-  * Try to have some consistency with the panel in Configuration -> General.
+* ~**Renaming Home**~
+  * ~The "Edit Lovelace" heading for this needs to be more descriptive.~ 
+  * ~The button for "Save" should be more descriptive, like "Update Name" for example.~
+  * ~Try to have some consistency with the panel in Configuration -> General.~
 
 * **Adding Views**
-  * The "URL path" field should be auto-populated after the user types in a title. 99% of the time these are going to be named the exact same thing (a "Lights" title and `/lights/` URL path, a "Cameras" title and `/cameras/` URL path etc) so let's auto-generate that for the user and save them some extra taps and keystrokes. WordPress blogging software does something like this. 
+  * ~The "URL path" field should be auto-populated after the user types in a title. 99% of the time these are going to be named the exact same thing (a "Lights" title and `/lights/` URL path, a "Cameras" title and `/cameras/` URL path etc) so let's auto-generate that for the user and save them some extra taps and keystrokes. WordPress blogging software does something like this.~ 
   * Panel mode toggle could use some descriptive text. Users shouldn't have to go to the docs page to find out what it does. Even if the option was renamed to "Panel Mode (Full Width)" it would help a bit.
   * Rather than "Save" the button should be something more descriptive like "Create View" or "Add View"
   * The bottom of this window shows a trash can icon for delete, yet the cancel and save buttons are plain text buttons. Why the inconsistency? It should say "DELETE VIEW" in red text to indicate it's destructive. 
