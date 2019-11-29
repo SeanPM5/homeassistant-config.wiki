@@ -2,6 +2,19 @@ With iOS 13 or later, you can take advantage of the power of Siri Shortcuts to c
 
 Explain what Shortcuts is (app by Apple etc), 
 
+## collapsible markdown?
+
+<details><summary>CLICK ME</summary>
+<p>
+
+#### yes, even hidden code blocks!
+
+```python
+print("hello world!")
+```
+
+</p>
+</details>
 
 ## Getting Started - Creating Your First Shortcut
 
@@ -28,7 +41,44 @@ With Personal Automations, you can take things a step further. In the below exam
 
 Now when your iPhone alarm clock wakes you up in the morning and you tap the "Stop" button, your Home Assistant morning routine automation will run. 
 
-There are many other possibilities. If you have a home gym, you can start a workout on your Apple Watch and have it automatcally start a playlist, turn on the fan, etc.
+There are many other possibilities. If you have a home gym, you can start a workout on your Apple Watch and have it automatically start a playlist, turn on the fan, etc.
+
+# Launching Shortcuts
+
+After creating a Shortcut, you have numerous ways to launch them. 
+
+* **Shortcuts App** - On the "My Shortcuts" tab, simply tap on the shortcut you want to run. If you have many Shortcuts, you can use the search bar at the top to quickly filter the list.
+* **Siri / Voice** - Please be aware that this will override any standard Siri command.
+
+* **Widget** - 
+* **Add to Home Screen** - 
+* **Add to Lovelace** - 
+
+When you create a shortcut
+
+After you've created some Shortcuts, you can also launch them from within Home Assistant. Here's an example of how you'd launch a Shortcut using a standard weblink inside a Lovelace [Entities card](https://www.home-assistant.io/lovelace/entities/). Simply update the part after `?name=` with the name of your shortcut.
+
+```
+- type: weblink
+  name: Run Shortcut
+  url: "shortcuts://run-shortcut?name=Your Shortcut"
+  icon: mdi:layers
+```
+
+If you'd rather have a button instead, you can do this with the custom [Button Card](https://github.com/custom-cards/button-card).
+
+```
+- type: "custom:button-card"
+  name: Shortcut Launcher
+  color_type: card
+  icon: mdi:rocket
+  tap_action:
+    action: url
+    url: "shortcuts://run-shortcut?name=Your Shortcut"
+```
+
+Note that these Shortcuts URL's will only work while on your iOS device. Clicking on these links from a desktop computer will do nothing. 
+
 
 ## Shortcuts Gallery
 
