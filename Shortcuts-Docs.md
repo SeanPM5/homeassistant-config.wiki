@@ -16,6 +16,18 @@ print("hello world!")
 </p>
 </details>
 
+## Home Assistant Shortcut Actions
+
+Home Assistant currently supports five actions for Shortcuts. You can see a listing below, also add a bit more explanation below.
+
+| Action           | Description                                    |
+|------------------|------------------------------------------------|
+| Call Service     | Call a service on the Home Assistant instance. |
+| Fire Event       | Fire an event to the Home Assistant event bus. |
+| Get Camera Image | Get a single still frame from a camera.        |
+| Render Template  | Renders the Home Assistant template.           |
+| Send Location    | Send location to Home Assistant.               |
+
 ## Getting Started - Creating Your First Shortcut
 
 1. Open the Shortcuts app and tap the "My Shortcuts" tab
@@ -30,7 +42,6 @@ print("hello world!")
 [DOWNLOAD LINK BUTTON]
 
 ## Shortcuts Personal Automations
-
 With Personal Automations, you can take things a step further. In the below example, we'll explain how to trigger a Home Assistant "morning routine" automation after tapping the stop button on your iPhone wakeup alarm.
 
 1. Open the Shortcuts app and tap the "Automation" tab
@@ -43,16 +54,60 @@ Now when your iPhone alarm clock wakes you up in the morning and you tap the "St
 
 There are many other possibilities. If you have a home gym, you can start a workout on your Apple Watch and have it automatically start a playlist, turn on the fan, etc.
 
-# Launching Shortcuts
+### Personal Automation Triggers
+Below is a listing of all 14 triggers available from Shortcuts Personal Automations in iOS 13.
+
+| Trigger             | Options                                                                                |
+|---------------------|----------------------------------------------------------------------------------------|
+| Time of Day         | Sunrise, Sunset, Exact Time of Day, Repeat on Days.                                    |
+| Alarm               | Alarm snoozed or stopped. Any alarm, wake-up alarm, or specific alarm.                 |
+| Apple Watch Workout | Workout Type: Any workout or specific workout. Workout Starts, Ends, Starts or Ends.   |
+| Arrive              | Arrive at a specified location. At any time or a specified time range.                 |
+| Leave               | Leave a specified location. At any time or a specified time range.                     |
+| Before I Commute    | To work or back home. At predicted time or certain minutes before (5, 10, 15, 30, 60). |
+| CarPlay             | When connecting or disconnecting to CarPlay.                                           |
+| AirPlane Mode       | When AirPlane mode is turned on, off, or toggled.                                      |
+| Wi-Fi               | When your device joins any Wi-Fi network or a specific Wi-Fi network.                  |
+| Bluetooth           | Connects to any Bluetooth device or a specific Bluetooth device.                       |
+| Do Not Disturb      | When Do Not Disturb is turned on, off, or toggled.                                     |
+| Low Power Mode      | When Low Power Mode is turned on, off, or toggled.                                     |
+| NFC                 | When a specific NFC Tag is scanned.                                                    |
+| Open App            | When a specific app is opened.                                                         |
+
+
+**Note**: Apple has erred on the side of caution and currently requires manual confirmation for six personal automation triggers - Arrive, Before I Leave, Bluetooth, Leave, Time of Day, and Wi-Fi. When using these triggers, you will receive a notification that you must tap to continue.
+
+The other nine triggers (Airplane Mode, Alarm, Apple Watch Workout, CarPlay, Do Not Disturb, Low Power Mode, NFC, Open App) can be set to run automatically. Simply toggle off the "Ask Before Running" setting.
+
+**Note 2:** Although Personal Automations get backed up via iCloud, they do not sync across devices. If you create a Personal Automation on your iPhone, it will not be synced to your iPad.
+
+
+
+## Shortcuts Home Automations
+
+These work for everyone in your home. To use Home Automations, you must own an HomePod, Apple TV, or iPad as a home hub.
+
+| Trigger                    | Options                                                                                                                                                              |
+|----------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| People Arrive              | Anyone arrives, specific person arrives, first person arrives. <br>Location (home or specified area). <br>Time (any time, during the day, at night, specific times). |
+| People Leave               | ditto above                                                                                                                                                          |
+| A Time of Day Occurs       | Sunrise, sunset, specific time of day, repeat on days. <br>Conditions: When somebody is home, when I am home, when nobody is home, when I am not home.               |
+| An Accessory is Controlled | When accessory turns on or off. <br>Conditions: X                                                                                                                    |
+| A Sensor Detects Something | Detects motion or stops detecting motion. <br>Conditions: X                                                                                                          |
+
+## Launching Shortcuts
 
 After creating a Shortcut, you have numerous ways to launch them. 
 
-* **Shortcuts App** - On the "My Shortcuts" tab, simply tap on the shortcut you want to run. If you have many Shortcuts, you can use the search bar at the top to quickly filter the list.
-* **Siri / Voice** - Please be aware that this will override any standard Siri command.
-
-* **Widget** - 
-* **Add to Home Screen** - 
+* **Shortcuts App** - On the "My Shortcuts" tab, simply tap on the shortcut you want to launch. If you have many Shortcuts, you can use the search bar at the top to quickly filter the list.
+* **Siri / Voice** - You can launch any of your Shortcuts using Siri from any iOS device - iPhone, iPad, HomePod, or Apple Watch. Please be aware that this will override any standard Siri command.
+* **Widget** - Shortcuts has a widget on the Today View which can be accessed by swiping right from the Home or Lock screen. At the bottom of the widgets screen, press "Edit" and then the green plus button to add the widget to your Today View. [Apple Support](https://support.apple.com/en-us/HT207122).
+* **Spotlight Search** - When on your iOS device Home screen, swipe down from the center of your Home screen to bring up Spotlight search. From here you can type the name of a Shortcut and run it with one tap.
+* **Add to Home Screen** - When editing any Shortcut, press the (...) button in the top right to see options. You can customize the name or change the icon. These are treated like apps and can be placed into folders.
+* **Launch from Home Assistant app push notification** - this should be added to Notifications page probably, and then just linked to from here?
 * **Add to Lovelace** - 
+
+
 
 When you create a shortcut
 
@@ -79,45 +134,7 @@ If you'd rather have a button instead, you can do this with the custom [Button C
 
 Note that these Shortcuts URL's will only work while on your iOS device. Clicking on these links from a desktop computer will do nothing. 
 
-
-## Shortcuts Gallery
-
-Below is a list of pre-made Shortcuts, that should give you a good understanding of how things work. 
-
-## Additional Help
-Get additional help from this guide (link), and the /r/Shortcuts/ subreddit.
-
-# Actions
-
-## Call Service
-You can call any service that shows up in the "Services" page <img src="https://www.home-assistant.io/images/screenshots/developer-tool-services-icon.png" width="24" height="24"> of Home Assistant. 
-
-As an example, if you wanted to start your bedtime routine automation you would do the following:
-
-1. In the Home Assistant mobile app, navigate to App Configuration -> Siri Shortcuts
-2. Select `automation.trigger` from the list of Services.
-3. Type "Bedtime" in the Shortcut name field at the top of the screen.
-4. Select your `automation.bedtime_routine` from the entity_id picker.
-5. Press the "Add to Siri" button.
-6. Record a brief easy to remember voice phrase such as "it's bedtime" and press the "Done" button at the top.
-
-It's that easy! Now when you say "Hey Siri, it's bedtime" Siri will trigger your bedtime routine automation without you even having to lift a finger.
-
-
-## Fire Event
-
-> Must be valid JSON. If no payload is provided, clipboard contents will be used.
-
-## Get Camera Snapshot
-Get a single still frame from the entity ID found on the clipboard and place it on the clipboard.
-
-## Render Template
-Render text found on the clipboard.
-
-## Send Location
-Send a location to Home Assistant. Will attempt to use clipboard contents as location, otherwise will use current location.
-
-# Using Shortcuts
+## Using Shortcuts in Notifications
 
 You can send a special push notification to your device, that when tapped, will open the Shortcut of your choosing and run it. Here's an example payload:
 
@@ -131,3 +148,11 @@ data:
 ```
 
 The `input` key will be passed into the shortcut as well and accepts a dictionary.
+
+
+## Shortcuts Gallery
+
+Below is a list of pre-made Shortcuts, that should give you a good understanding of how things work. 
+
+## Additional Help
+Get additional help from this guide (link), and the [Shortcuts subreddit](https://www.reddit.com/r/shortcuts/).
