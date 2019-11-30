@@ -75,7 +75,8 @@ Below is a listing of all 14 triggers available from Shortcuts Personal Automati
 | Open App            | When a specific app is opened.                                                         |
 
 
-**Note**: Apple has erred on the side of caution and currently requires manual confirmation for six personal automation triggers - Arrive, Before I Leave, Bluetooth, Leave, Time of Day, and Wi-Fi. When using these triggers, you will receive a notification that you must tap to continue.
+**Note**: 
+Apple has erred on the side of caution with this initial release and currently requires manual confirmation for six personal automation triggers - Arrive, Before I Leave, Bluetooth, Leave, Time of Day, and Wi-Fi. When using these triggers, you will receive a notification that you must tap to continue.
 
 The other nine triggers (Airplane Mode, Alarm, Apple Watch Workout, CarPlay, Do Not Disturb, Low Power Mode, NFC, Open App) can be set to run automatically. Simply toggle off the "Ask Before Running" setting.
 
