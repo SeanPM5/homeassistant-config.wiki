@@ -28,21 +28,33 @@ Home Assistant currently supports five actions for Shortcuts. You can see a list
 | Render Template  | Renders the Home Assistant template.           |
 | Send Location    | Send location to Home Assistant.               |
 
+
 ## Getting Started - Creating Your First Shortcut
 
 1. Open the Shortcuts app and tap the "My Shortcuts" tab
-2. Tap the "Create Shortcut" button or the blue plus button in the upper-right corner to create a new shortcut.
+2. Tap the blue (+) button in the upper-right corner to create a new shortcut.
 3. Select or search the actions to use. From this screen you can either type "Home Assistant" in the search bar, or select it from Apps > Home Assistant. 
 4. Tap the "Call Service" action
-5. Enter the service data. For this you have two options.
-    a. Dictionary
-    b. JSON `{"entity_id":"switch.vizio_tv"}`
-6. Press the "Next" button in the upper-right corner. On this screen you can give your Shortcut a name and icon.
+5. You'll see that the "Service" text is colored blue, much like a hyperlink would be on a webpage. This indicates that it's tappable. Tapping on this will bring up all of the services from your Home Assistant instance.
+6. Enter the service data. For this you have two options.
+    * JSON `{"entity_id": "switch.vizio_tv"}`
+    * Dictionary
+7. Press the "Play" button in the bottom to test your Shortcut
+8. When you're finished, press the "Next" button in the upper-right corner. You can give your Shortcut a name and customize the icon. Congratulations, you've created your first Shortcut!
+
+**Optional Tips (make collapsed list?)**
+* By tapping on the "info" button to the right of each action, you can mark that action as a Favorite. This will provide easy access to your most used actions - they'll be just one tap away in the "Favorites" section.
+* You can duplicate an existing Shortcut by long-pressing on it and selecting Duplicate.
+* Run Shortcut action allows you to easily daisy-chain 
 
 [DOWNLOAD LINK BUTTON]
 
 ## Shortcuts Personal Automations
-With Personal Automations, you can take things a step further. In the below example, we'll explain how to trigger a Home Assistant "morning routine" automation after tapping the stop button on your iPhone wakeup alarm.
+Now that you've learned the basics of the Shortcuts app and successfully created your first Shortcut, let's take things a step further with Personal Automations.
+
+Personal Automations are essentially triggers.
+
+For this example, we'll explain how to trigger a Home Assistant "morning routine" automation after tapping the stop button on your iPhone's wakeup alarm.
 
 1. Open the Shortcuts app and tap the "Automation" tab
 2. Tap the blue "Create Personal Automation" button
@@ -55,7 +67,7 @@ Now when your iPhone alarm clock wakes you up in the morning and you tap the "St
 There are many other possibilities. If you have a home gym, you can start a workout on your Apple Watch and have it automatically start a playlist, turn on the fan, etc.
 
 ### Personal Automation Triggers
-Below is a listing of all 14 triggers available from Shortcuts Personal Automations in iOS 13.
+Below is a listing of all 14 triggers available from Shortcuts Personal Automations in iOS 13.3.
 
 | Trigger             | Options                                                                                |
 |---------------------|----------------------------------------------------------------------------------------|
