@@ -10,10 +10,8 @@ Although the focus will be on simplicity, I think it's possible to satisfy the m
 ## Core Goals
 **Simplicity is key**
 1. The user should never be asked to enter JSON, Jinja templates, or YAML. This is the job of the UI editor to solve.
-2. The "Developer Tools" section in the sidebar should be exactly that, developer tools. The current editor forces you to be familiar with the States section at the very least. This new one is going to hopefully retrieve all available states for an entity.
-3. Minimize any text entry period. The most a user should ever have to type is a few characters before the auto-suggest kicks in. 
-  * 2a. Editor will use the full toolbox of available UI elements. Checkboxes and radio selects, sliders, etc.
-  * 2b. This eliminates errors
+2. The "Developer Tools" section in the sidebar should be exactly that, developer tools. The current editor forces you to be familiar with the States panel at the very least. This new one is going to hopefully retrieve all available states for an entity.
+3. Minimize any text entry period. The most a user should ever have to type is a few characters before the auto-suggest kicks in. This makes for a nicer mobile experience, and it eliminates any possibility of errors/typos. The Automation Editor should use the full toolbox of available UI elements - checkboxes, dropdowns, toggles, radio buttons, chips, sliders, etc. 
 3. Simplify or de-emphasize technical jargon when possible. Avoid terms like geolocation, geofence, etc. The reason IFTTT was so successful is because literally everyone can understand the simple "if this, then that" terminology.
 4. Remove all the descriptive text and links on the left. A simple straightforward UI shouldn't need so much explanations.
 5. Maybe experiment with a handful of pre-made automation templates where the automation is more or less done and the user just fills in some fields MadLibs style? Use [Chips](https://material.io/design/components/chips.html)?
@@ -68,24 +66,29 @@ Improve: Merge `Sun` and `Time` into one `Time of Day` condition.
 ## Actions
 Heading: _Home Assistant should perform the following actions..._
 
-The majority of actions are going to be of the `Call Service` type, and out of the many available services there's really only like a dozen or so that people actually use on a regular basis, so the UI should be optimized for those most common use cases.
+Currently, the majority of automation actions performed in Home Assistant have to go through the "Call Service" type. Then you get a dropdown with dozens, potentially hundreds of choices. It's overwhelming and can be confusing. For example there's a `media_player.play_media` service and a `media_player.media_play` service - which one do I use? By the time you figure this stuff out, you might've forgotten what you were attempting to automate in the first place.
 
-There would still be the ability to call any service, but it would be listed under the bottom as a more advanced option.
-
+This proposal makes things significantly easier by grouping things in a logical way and optimizing the UI for these most common use cases. There would still be the ability to call any service, but it would be listed at the very bottom as more of a last resort.
 
 | Icon | Action Category | Services |
 | :--- | :--- | :---: |
-| `mdi:light` | **Control a Light**<br>Turn on, off, or toggle a light. | 3 |
-| `mdi:fan` | **Control a Fan**<br>Turn on, off, or toggle a fan. | 3 |
-| `mdi:toggle-switch` | **Control an Input Boolean**<br>Turn on, off, or toggle an input boolean. | 3 |
-| `mdi:cast` | **Control a Media Player**<br>Turn on, off, play, pause, stop, adjust volume, mute. | 7 |
-| `mdi:camera` | **Control a Camera**<br>Play or record camera stream, take snapshot, enable or disable motion. | 5 |
-| `mdi:bell-ring` | **Notify Me**<br>Send a notification to you or a family member using any notify service. | ? |
-| `mdi:voice` | **Say something**<br>Send a TTS (text to speech) message to a supported media_player. | 1 |
-| `mdi:robot` | **Trigger an Automation** | 1 |
-| `mdi:script-text-outline` | **Run a script** | 1 |
-| `mdi:image-area` | **Set a scene** | 1 |
-| `mdi:wrench` | **Call any service**<br>Advanced option that lets you run any Service not listed above. | 1 |
+| ![alarm-icon](https://i.imgur.com/9a0s9sC.png) <!--`mdi:shield-home`--> | **Change Alarm Status**<br>Trigger, Disarm, Arm Away, Arm Home, Arm Night, Custom Bypass. | 6 |
+| ![light-icon](https://i.imgur.com/1oxzUWU.png) <!--`mdi:light`--> | **Control a Light**<br>Turn on, off, or toggle a light. | 3 |
+| ![fan-icon](https://i.imgur.com/NBQXJFM.png) <!--`mdi:fan`--> | **Control a Fan**<br>Turn on, off, or toggle a fan. | 3 |
+| ![toggle-icon](https://i.imgur.com/x75na9R.png) <!--`mdi:toggle-switch`--> | **Control an Input Boolean**<br>Turn on, off, or toggle an input boolean. | 3 |
+| ![media-icon](https://i.imgur.com/zQoQ5yS.png) <!--`mdi:cast`--> | **Control a Media Player**<br>Turn on, off, play, pause, stop, adjust volume, mute. | 7 |
+| ![camera-icon](https://i.imgur.com/n03Sddx.png) <!--`mdi:camera`--> | **Control a Camera**<br>Play or record camera stream, take snapshot, enable or disable motion. | 5 |
+| ![notification-icon](https://i.imgur.com/0FieYL7.png) <!--`mdi:bell-ring`--> | **Notify Me**<br>Send a notification to you or a family member using any notify service. | ? |
+| ![voice-icon](https://i.imgur.com/e5Kl6er.png) <!--`mdi:voice`--> | **Say something**<br>Send a TTS (text to speech) message to a supported media_player. | 1 |
+| ![automation-icon](https://i.imgur.com/mby8aqf.png) <!--`mdi:robot`--> | **Trigger an Automation** | 1 |
+| ![script-icon](https://i.imgur.com/xbKck9o.png) <!--`mdi:script-text-outline`--> | **Run a script** | 1 |
+| ![scene-icon](https://i.imgur.com/I88a0Qw.png) <!--`mdi: palette `--> | **Set a scene** | 1 |
+| ![call-service-icon](https://i.imgur.com/6IAYXN5.png) <!--`mdi:wrench`--> | **Call any service**<br>Advanced option that lets you run any Service not listed above. | 1 |
+| ![home-assistant-icon](https://i.imgur.com/AvjXX11.png) <!--`mdi:home-assistant`--> | **Control Home Assistant**<br>Restart, Shut down, Update Entity, Snapshot, etc... | X |
+
+Need feedback on: 
+* Add Counters and Timers here?
+* 
 
 **Action** (groupings of various services)
 * Turn on, off, or Toggle a Switch
