@@ -1,4 +1,4 @@
-> This page is intended to rethink the current Automation Editor in Home Assistant. It's very much an early work in progress / brainstorming session at the moment. After I get things mostly figured out I'll create some mockups and detailed explanation of how everything would work, but that's the best I can do without any programming or webdev experience. Hopefully I come up with some good ideas that motivates someone much smarter than me into making this a reality.
+> This page is intended to rethink the current Automation Editor in Home Assistant. It's very much an early work in progress / brainstorming session at the moment. Going to gather feedback, refine these ideas, and then create mockups.
 
 # Automation Editor Revamp
 It would be extremely hard to fully satisfy both novice and advanced users at the same time, so it's important to pick a certain target audience to focus on (at least initially). 
@@ -7,19 +7,26 @@ And it makes a lot more sense to **focus on making things as simple as possible 
 
 Although the focus will be on simplicity, I think it's possible to satisfy the more advanced users too by having a button or tab that shows a raw YAML output. So the more experienced users could use this tool to quickly build out their automations, copy the YAML output, and then just put the finishing touches on it in their text editor of choice.
 
+## Problems with current Automation Editor
+(List a quick summary of problems here)
+
+So this is an attempt at solving a lot of the issues I've found. Here's what this new Automation Editor would be like.
+
 ## Core Goals
 **Simplicity is key**
-1. The user should never be asked to enter JSON, Jinja templates, or YAML. This is the job of the UI editor to solve.
-2. The "Developer Tools" section in the sidebar should be exactly that, developer tools. The current editor forces you to be familiar with the States panel at the very least. This new one is going to hopefully retrieve all available states for an entity.
-3. Minimize any text entry period. The most a user should ever have to type is a few characters before the auto-suggest kicks in. This makes for a nicer mobile experience, and it eliminates any possibility of errors/typos. The Automation Editor should use the full toolbox of available UI elements - checkboxes, dropdowns, toggles, radio buttons, chips, sliders, etc. 
-3. Simplify or de-emphasize technical jargon when possible. Avoid terms like geolocation, geofence, etc. The reason IFTTT was so successful is because literally everyone can understand the simple "if this, then that" terminology.
-4. Remove all the descriptive text and links on the left. A simple straightforward UI shouldn't need so much explanations.
-5. Maybe experiment with a handful of pre-made automation templates where the automation is more or less done and the user just fills in some fields MadLibs style? Use [Chips](https://material.io/design/components/chips.html)?
+1. The user should never be asked to enter YAML, JSON, or Jinja templates. This is the job of the UI editor to solve.
+2. The "Developer Tools" section in the sidebar should be exactly that, _developer_ tools. You shouldn't be required to have the States panel open in another browser window to cross-reference stuff. 
+3. A simple straightforward UI shouldn't need paragraphs of explanations. Remove all of the introductory text and links to the docs.
+4. Minimize any text entry period. The most a user should ever have to type is a few characters before the auto-suggest kicks in. This makes for a nicer mobile experience, and it eliminates any possibility of errors/typos. The Automation Editor should use the full toolbox of available UI elements - checkboxes, dropdowns, toggles, radio buttons, chips, sliders, etc. 
+5. Simplify or de-emphasize technical jargon whenever possible. Avoid terms like geolocation and geofencing; describe things in less geeky terms like "when I arrive at this location." One of the reasons IFTTT became so successful is because literally everyone can understand the simple "if this, then that" terminology.
+6. The user interface needs to be optimized for the _user_ first and foremost, not developers. When someone purchases a device that says "motion sensor" on the box, that is what they'll expect it to be called when automating it; not a "binary sensor."
+7. Automations should take no longer than a minute to create.
+8. Mobile first design. This is super important.
 
 <hr>
 
 ## Triggers
-One of the friction points for beginners is that they might know what they want to automate, but it can be difficult to transfer that into Home Assistant lingo. For example the user might know they want to turn on the lights when motion is detected but it's not immediately obvious that they should select the "State" dropdown, find the `binary_sensor.living_room_motion` entity, and type `from: off` `to: on`. And this is one of the more easier examples since it's just on/off - once you start getting into the various states of an entity, things become significantly harder. 
+One of the friction points for beginners is that although they know exactly what they want to automate, it can be difficult to "translate" that into Home Assistant lingo. For example the user might know they want to turn on the lights when motion is detected but it's not immediately obvious that they should select the "State" dropdown, find the `binary_sensor.living_room_motion` entity, and type `from: off` `to: on`. And this is one of the more easier examples since it's just on/off - once you start getting into the various states of an entity, things become significantly harder. 
 
 So it would be very helpful if the triggers section focused more on common use cases. Not only does it eliminate a lot of confusion but it also provides some inspiration too.
 
@@ -48,6 +55,8 @@ Another idea here, that I'm kind of iffy about, is hiding things that the user d
 ## Conditions
 Heading: _Under the condition... (optional)_
 
+At the very top would be a radio button to select ALL conditions (default) or ANY condition. If "Any condition" is selected, this would add "or" text between each card.
+
 * **Time of Day**
   * Specific Times (Start / End)
   * During the day
@@ -59,48 +68,62 @@ Heading: _Under the condition... (optional)_
   * Nobody is home
 * **Weekday**
 
-Improve: Current Editor does not support "OR" conditions, just "AND" this can be fixed.
-
 Improve: Merge `Sun` and `Time` into one `Time of Day` condition.
+
+### Saved Condition Sets
+_Think of a better name: Quick Conditions, Common Conditions, Favorite Conditions, Recent Conditions?_
+
+Often times you'll find yourself reusing the same conditions across many automations. For example, let's say all of your TTS automations have the same three conditions (don't play during night time, don't play if media player is already in use, don't play if house is empty). Copying and pasting those conditions from one automation to another using YAML is super simple. But doing this from the UI? Not so much.
+
+Saved Condition Sets will solve this problem. All you have to do is create those conditions once, then you save it as a favorite basically. Next time you create an automation you can just select that saved condition set and add it to your new automation. 
+
+
 
 ## Actions
 Heading: _Home Assistant should perform the following actions..._
 
-Currently, the majority of automation actions performed in Home Assistant have to go through the "Call Service" type. Then you get a dropdown with dozens, potentially hundreds of choices. It's overwhelming and can be confusing. For example there's a `media_player.play_media` service and a `media_player.media_play` service - which one do I use? By the time you figure this stuff out, you might've forgotten what you were attempting to automate in the first place.
+**The problem**:  
+Currently, the vast majority of automation actions are of the "Call Service" type. A huge dropdown list with dozens, potentially hundreds of choices. It's overwhelming. And it can be very confusing.
 
-This proposal makes things significantly easier by grouping things in a logical way and optimizing the UI for these most common use cases. There would still be the ability to call any service, but it would be listed at the very bottom as more of a last resort.
+For example there's a `media_player.play_media` service and a `media_player.media_play` service - which one do I use? You might want to record a clip on your camera, so logically you'd type in `camera` but the service doesn't show up, because it's actually named `stream.record`. By the time you figure this stuff out, you might've forgotten what you were attempting to automate in the first place.
+
+**The solution**:
+1. First step is organizing and grouping related services in a logical way. Think of the reason we use folders on our computer, so that there's not hundreds of files strewn all over our desktop.
+2. Create specialized UI for these common use cases.
+3. Allow contributors to hook into this. Integrations like Discord and Telegram notifications would be listed under the "Notify" category for example. They would use the brand icons.
+
+This proposal makes things significantly easier by grouping things in a logical way and optimizing the UI for these most common use cases. We use folders because having a ton of things in an unorganized way is hard to deal with. The ability to call any service will still remain, but it'll be listed at the very bottom as more of a "last resort." Most users will never have to use it.
+
+### Grouping of Actions
+Below are the categories everything would be grouped into. Each category has a relevant icon that makes it easy to quickly identify. Not all of these will be visible to all users - if you don't have an alarm, you won't see the alarm category for example. 
 
 | Icon | Action Category | Services |
 | :--- | :--- | :---: |
-| ![alarm-icon](https://i.imgur.com/9a0s9sC.png) <!--`mdi:shield-home`--> | **Change Alarm Status**<br>Trigger, Disarm, Arm Away, Arm Home, Arm Night, Custom Bypass. | 6 |
+| ![alarm-icon](https://i.imgur.com/9a0s9sC.png) <!--`mdi:shield-home`--> | **Change Alarm Status**<br>Arm, disarm, or trigger your alarm panel. | 6 |
 | ![light-icon](https://i.imgur.com/1oxzUWU.png) <!--`mdi:light`--> | **Control a Light**<br>Turn on, off, or toggle a light. | 3 |
 | ![fan-icon](https://i.imgur.com/NBQXJFM.png) <!--`mdi:fan`--> | **Control a Fan**<br>Turn on, off, or toggle a fan. | 3 |
 | ![toggle-icon](https://i.imgur.com/x75na9R.png) <!--`mdi:toggle-switch`--> | **Control an Input Boolean**<br>Turn on, off, or toggle an input boolean. | 3 |
 | ![media-icon](https://i.imgur.com/zQoQ5yS.png) <!--`mdi:cast`--> | **Control a Media Player**<br>Turn on, off, play, pause, stop, adjust volume, mute. | 7 |
 | ![camera-icon](https://i.imgur.com/n03Sddx.png) <!--`mdi:camera`--> | **Control a Camera**<br>Play or record camera stream, take snapshot, enable or disable motion. | 5 |
-| ![notification-icon](https://i.imgur.com/0FieYL7.png) <!--`mdi:bell-ring`--> | **Notify Me**<br>Send a notification to you or a family member using any notify service. | ? |
+| ![notification-icon](https://i.imgur.com/0FieYL7.png) <!--`mdi:bell-ring`--> | **Notify Someone**<br>Send a notification to you or a family member using any notify service. | ? |
 | ![voice-icon](https://i.imgur.com/e5Kl6er.png) <!--`mdi:voice`--> | **Say something**<br>Send a TTS (text to speech) message to a supported media_player. | 1 |
 | ![automation-icon](https://i.imgur.com/mby8aqf.png) <!--`mdi:robot`--> | **Trigger an Automation** | 1 |
 | ![script-icon](https://i.imgur.com/xbKck9o.png) <!--`mdi:script-text-outline`--> | **Run a script** | 1 |
 | ![scene-icon](https://i.imgur.com/I88a0Qw.png) <!--`mdi: palette `--> | **Set a scene** | 1 |
+| ![home-assistant-icon](https://i.imgur.com/AvjXX11.png) <!--`mdi:home-assistant`--> | **Perform Home Assistant Task**<br>Restart, Shut down, Update Entity, Change Theme, Snapshot, etc... | X |
 | ![call-service-icon](https://i.imgur.com/6IAYXN5.png) <!--`mdi:wrench`--> | **Call any service**<br>Advanced option that lets you run any Service not listed above. | 1 |
-| ![home-assistant-icon](https://i.imgur.com/AvjXX11.png) <!--`mdi:home-assistant`--> | **Control Home Assistant**<br>Restart, Shut down, Update Entity, Snapshot, etc... | X |
 
 Need feedback on: 
-* Add Counters and Timers here?
-* 
+* I'm definitely missing a bunch of stuff (feedback welcome). Counters? Timers? Remotes? Vacuums? Water heaters? Weather? Locks? Covers? Climate/Thermostat? Switch (and should switch be merged with input boolean)?
+* Could or _should_ any of these categories be merged? TTS could maybe go under "Notify" for example since it's a voice notification. But maybe it's better at top level?
 
-**Action** (groupings of various services)
-* Turn on, off, or Toggle a Switch
-* Adjust thermostat
-* Control Home Assistant (set theme, restart, purge recorder, hassio snapshot)
 
 **Other**
 * Delay for...
 * Wait until...
 * Under the Conditions... (would benefit from the improvements to Conditions section above, use same type of UI)
 
-Here's an example of how it would look:
+Here's an example of how it would look (OLD MOCKUP FROM OVER A YEAR AGO...REDO):
 ![automation editor actions](https://i.imgur.com/GNsRacJ.png)
 
 The example mockup above combines **eighteen different services** into a very clean and organized list of just four items.
@@ -119,12 +142,16 @@ The example mockup above combines **eighteen different services** into a very cl
 # New Features
 
 ### Initial State
-There will be an "Initial State on Startup" option that you can toggle on or off. Right now there's no way of doing so through the Automation Editor.
+There will be an "Initial State on Startup" option that you can toggle on or off. Right now there's no way of doing so through the Automation Editor. Advanced mode only.
 
 ### Icon
-User can set an icon in the Editor now. This would appear by the name field.
+User can set an icon in the Editor now. This would appear by the name field. Advanced mode only.
+
+### Create Helpers
+You should be able to create helpers directly from the automation editor. If you notice that you need a condition on the state of an input boolean you don't have, quickly create one and set it all in the same flow.
 
 ### Testing Automations
+_I think this was added as the "Execute" button a while back, have to check though if it works as I described or if it requires saving automation first_
 One of the more tedious parts of creating automations even for experienced users is actually _tweaking them_ until they're working as expected. The user might need to make a very minor adjustment like tweaking the value of a `delay` command but that involves saving, editing, reopening, reloading automations etc which can take quite a long time. There could be a much easier way.
 
 At the very bottom of the page would be a `TEST AUTOMATION` button where the user could test run their automation prior to saving it.
@@ -157,8 +184,18 @@ Since everyones entities are going to be unique, it would replace the entity ID'
 * In the documentation you could have clickable buttons/links that beginners can add the automations to their setup.
 * Every link that gets shared is also promoting Home Assistant, and the Home Assistant apps.
 
+# Templated Automations
+Maybe experiment with a handful of pre-made automation templates where the automation is more or less done and the user just fills in some fields MadLibs style? Use [Chips](https://material.io/design/components/chips.html)?
+
+
 # UI Ideas
+Remove the "Naming" feature until you hit save? Then it could pre-populate with a best guess name already for you. Idea is to get people making automations right away without worrying about what it's named first etc... But I dunno, might be more of an annoyance. 
+
+After saving, condense all cards to "mini" cards. These would basically just show what's happening in text form, without all the input field controls and such. You'd click to see the full card and edit it. This will let you more quickly see a high level overview of your automation.
+
 Card based UI
+
+do a proof of concept with this using Lovelace, button card, markdown cards and stuff, so that it's usable.. and then share the link to my HA instance so people could try it. would be the flow of triggers etc.
 
 Each trigger would have a number, so it's clear which order things run in.
 
