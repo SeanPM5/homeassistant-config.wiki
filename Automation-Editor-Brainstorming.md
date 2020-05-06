@@ -8,13 +8,21 @@ And it makes a lot more sense to **focus on making things as simple as possible 
 Although the focus will be on simplicity, I think it's possible to satisfy the more advanced users too by having a button or tab that shows a raw YAML output. So the more experienced users could use this tool to quickly build out their automations, copy the YAML output, and then just put the finishing touches on it in their text editor of choice.
 
 ## Problems with current Automation Editor
-(List a quick summary of problems here)
+I have gathered a lot of feedback, and also done actual testing with new users. Here are the three most common issues:
+
+1. **It requires users to think in a way that just isn't natural**. When somebody purchases a product that has "Motion Sensor" on the box, they expect that wording to be used here too. The logical way of thinking about the trigger would be "When motion detector detects motion" right? But the automation editor makes you think State > Binary Sensor > from off to on. Nobody is familiar with this term, it's not used in any other platform AFAIK. If you type "binary sensor" into BestBuy.com you'll get no results. [Device Class](https://www.home-assistant.io/integrations/binary_sensor/#device-class) exists for this purpose and is used in the frontend, but not the Automation Editor for some reason. 
+2. **The interface is very unclear**. There's no descriptive text in the actual cards. Often you get a field to type things into, but it's never clear what type of text input is accepted. If you want an automation to trigger at 4:45pm you'd think of typing that into the box. There's no validation so you think it worked, except when you go to save the automation and get some unclear error message at the very top of the screen: `Message malformed: Invalid time specified: 4:45pm for dictionary value @ data['trigger'][0]['at']`
+
+If you click the "Time" trigger for example it has just a field that says "at" - do I type in 24 hour format, 12 hour format.
+3. 
+
+There have been some attempts at improving this stuff. Device Automations were a good step forward. Almond natural language was a good step forward. 
 
 So this is an attempt at solving a lot of the issues I've found. Here's what this new Automation Editor would be like.
 
-## Core Goals
+## Core Principles
 **Simplicity is key**
-1. The user should never be asked to enter YAML, JSON, or Jinja templates. This is the job of the UI editor to solve.
+1. The user should never be asked to enter YAML, JSON, or Jinja templates - this is the job of the UI editor to solve. It could still be supported via the overflow menu > edit as YAML, but it must never be required or encouraged.
 2. The "Developer Tools" section in the sidebar should be exactly that, _developer_ tools. You shouldn't be required to have the States panel open in another browser window to cross-reference stuff. 
 3. A simple straightforward UI shouldn't need paragraphs of explanations. Remove all of the introductory text and links to the docs.
 4. Minimize any text entry period. The most a user should ever have to type is a few characters before the auto-suggest kicks in. This makes for a nicer mobile experience, and it eliminates any possibility of errors/typos. The Automation Editor should use the full toolbox of available UI elements - checkboxes, dropdowns, toggles, radio buttons, chips, sliders, etc. 
@@ -187,17 +195,20 @@ Since everyones entities are going to be unique, it would replace the entity ID'
 # Templated Automations
 Maybe experiment with a handful of pre-made automation templates where the automation is more or less done and the user just fills in some fields MadLibs style? Use [Chips](https://material.io/design/components/chips.html)?
 
-
+# UI Ideas
+<details>
+  <summary>UI Ideas</summary>
+  
 # UI Ideas
 Remove the "Naming" feature until you hit save? Then it could pre-populate with a best guess name already for you. Idea is to get people making automations right away without worrying about what it's named first etc... But I dunno, might be more of an annoyance. 
 
 After saving, condense all cards to "mini" cards. These would basically just show what's happening in text form, without all the input field controls and such. You'd click to see the full card and edit it. This will let you more quickly see a high level overview of your automation.
 
-Card based UI
+Corners of cards should be more rounded than rectangular, border radius..there's a good reason for this
 
 do a proof of concept with this using Lovelace, button card, markdown cards and stuff, so that it's usable.. and then share the link to my HA instance so people could try it. would be the flow of triggers etc.
 
-Each trigger would have a number, so it's clear which order things run in.
+Each thing would have a number, so it's clear which order things run in.
 
 ![1](http://services.google.com/fh/files/emails/crosssell_contesnt_number1.png)
 ![2](http://services.google.com/fh/files/emails/crosssell_contesnt_number2.png)
@@ -229,3 +240,12 @@ Gradient similar to this on the input_number slider for battery level (red repre
 ![gradient](https://i.imgur.com/D0Iz1GO.png)
 
 and do a similar one for weather slider (blue for cold, red for hot)
+</details>
+
+
+
+## Old vs New Automation Editor
+Here's the comparison between the old and new one, in terms of amount of clicks and time involved in creating automations. 
+
+TABLE HERE
+
