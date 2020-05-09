@@ -22,13 +22,13 @@ So this is an attempt at solving a lot of the issues I've found. Here's what thi
 
 ## Core Principles
 **Simplicity is key**
-1. The user should never be asked to enter YAML, JSON, or Jinja templates - this is the job of the UI editor to solve. It could still be supported via the overflow menu > edit as YAML, but it must never be required or encouraged.
+1. The user should never be asked to enter YAML, JSON, or Jinja templates - this is the job of the UI editor to solve. It could still be supported via the overflow menu > edit as YAML, but it must be kept completely optional like that, never a requirement.
 2. The "Developer Tools" section in the sidebar should be exactly that, _developer_ tools. You shouldn't be required to have the States panel open in another browser window to cross-reference stuff. 
 3. A simple straightforward UI shouldn't need paragraphs of explanations. Remove all of the introductory text and links to the docs.
 4. Minimize any text entry period. The most a user should ever have to type is a few characters before the auto-suggest kicks in. This makes for a nicer mobile experience, and it eliminates any possibility of errors/typos. The Automation Editor should use the full toolbox of available UI elements - checkboxes, dropdowns, toggles, radio buttons, chips, sliders, etc. 
 5. Simplify or de-emphasize technical jargon whenever possible. Avoid terms like geolocation and geofencing; describe things in less geeky terms like "when I arrive at this location." One of the reasons IFTTT became so successful is because literally everyone can understand the simple "if this, then that" terminology.
 6. The user interface needs to be optimized for the _user_ first and foremost, not developers. When someone purchases a device that says "motion sensor" on the box, that is what they'll expect it to be called when automating it; not a "binary sensor."
-7. Automations should take no longer than a minute to create.
+7. Automations should take no longer than a minute to create and our goal should be under 10 taps.
 8. Mobile first design. This is super important.
 
 <hr>
@@ -103,11 +103,12 @@ For example there's a `media_player.play_media` service and a `media_player.medi
 This proposal makes things significantly easier by grouping things in a logical way and optimizing the UI for these most common use cases. We use folders because having a ton of things in an unorganized way is hard to deal with. The ability to call any service will still remain, but it'll be listed at the very bottom as more of a "last resort." Most users will never have to use it.
 
 ### Grouping of Actions
-Below are the categories everything would be grouped into. Each category has a relevant icon that makes it easy to quickly identify. Not all of these will be visible to all users - if you don't have an alarm, you won't see the alarm category for example. 
+We're going to organize and group related services together in a smart and logical way. Rather than seeing on massive dropdown list with an overwhelming number of services, it's going to be really user friendly and approachable. 
+
+Below are the categories everything would be grouped into. Each category has a relevant icon that makes it easy to quickly identify with minimal reading. If you don't have a relevant device, you won't see that category - users without a smart vacuum won't see the vacuum category for example. 
 
 | Icon | Action Category | Services |
 | :--- | :--- | :---: |
-| ![alarm-icon](https://i.imgur.com/9a0s9sC.png) <!--`mdi:shield-home`--> | **Change Alarm Status**<br>Arm, disarm, or trigger your alarm panel. | 6 |
 | ![light-icon](https://i.imgur.com/1oxzUWU.png) <!--`mdi:light`--> | **Control a Light**<br>Turn on, off, or toggle a light. | 3 |
 | ![fan-icon](https://i.imgur.com/NBQXJFM.png) <!--`mdi:fan`--> | **Control a Fan**<br>Turn on, off, or toggle a fan. | 3 |
 | ![toggle-icon](https://i.imgur.com/x75na9R.png) <!--`mdi:toggle-switch`--> | **Control an Input Boolean**<br>Turn on, off, or toggle an input boolean. | 3 |
@@ -120,11 +121,20 @@ Below are the categories everything would be grouped into. Each category has a r
 | ![scene-icon](https://i.imgur.com/I88a0Qw.png) <!--`mdi: palette `--> | **Set a scene** | 1 |
 | ![home-assistant-icon](https://i.imgur.com/AvjXX11.png) <!--`mdi:home-assistant`--> | **Perform Home Assistant Task**<br>Restart, Shut down, Update Entity, Change Theme, Snapshot, etc... | X |
 | ![call-service-icon](https://i.imgur.com/6IAYXN5.png) <!--`mdi:wrench`--> | **Call any service**<br>Advanced option that lets you run any Service not listed above. | 1 |
+| ![alarm-icon](https://i.imgur.com/9a0s9sC.png) <!--`mdi:shield-home`--> | **Change Alarm Status**<br>Arm, disarm, or trigger your alarm panel. | 6 |
+| ![climate-icon](https://i.imgur.com/o0YcRKt.png) <!--`mdi:thermostat`--> | **Control Climate**<br>Set climate settings. | 9 |
+| ![water-heater-icon](https://i.imgur.com/lmsArDn.png) <!--`mdi:water-boiler`--> | **Control a Water Heater**<br>Turn a water heater on or off, change temperature or operation mode. | 5 |
+| ![vacuum-icon](https://i.imgur.com/FF2esRj.png) <!--`mdi:robot-vacuum-variant`--> | **Control a Vacuum**<br>Turn a vacuum on or off, start or pause, etc. | 12 |
+| ![lock-icon](https://i.imgur.com/kztuNmG.png) <!--`mdi:lock-smart`--> | **Control a Lock**<br>Lock, unlock, or open a lock. | 3 |
+| ![timer-icon](https://i.imgur.com/aX2gxcG.png) <!--`mdi:timer-outline`--> | **Control a Timer**<br>Start, stop, pause, or cancel a timer. | 5 |
+| ![counter-icon](https://i.imgur.com/mgGy0hZ.png) <!--`mdi:counter`--> | **Control a Counter**<br>Increment, decrement, or reset a counter. | 3 |
+| ![cover-icon](https://i.imgur.com/4p1O2qL.png) <!--`mdi:garage`--> | **Control a Cover**<br>Open or close a cover, set position. | 10 |
+
 
 Need feedback on: 
-* I'm definitely missing a bunch of stuff (feedback welcome). Counters? Timers? Remotes? Vacuums? Water heaters? Weather? Locks? Covers? Climate/Thermostat? Switch (and should switch be merged with input boolean)?
+* I'm probably missing a bunch of stuff (feedback welcome). Remotes? Weather? What else? Switch? Should switch be merged with input boolean?
 * Could or _should_ any of these categories be merged? TTS could maybe go under "Notify" for example since it's a voice notification. But maybe it's better at top level?
-
+* Maybe it is not a good idea to start everything with "Control a <blank>" cause now it makes it harder to parse the available actions quickly if they all start the same?
 
 **Other**
 * Delay for...
@@ -200,6 +210,8 @@ Maybe experiment with a handful of pre-made automation templates where the autom
   <summary>UI Ideas</summary>
   
 # UI Ideas
+There would be a search / filter box above the triggers and actions, you'd be able to type something in and it would filter the list of cards/buttons whatever that may be... So if you type "garage" or "blinds" it would show the Cover trigger/action for example. So each thing would have aliases kinda.
+
 Remove the "Naming" feature until you hit save? Then it could pre-populate with a best guess name already for you. Idea is to get people making automations right away without worrying about what it's named first etc... But I dunno, might be more of an annoyance. 
 
 After saving, condense all cards to "mini" cards. These would basically just show what's happening in text form, without all the input field controls and such. You'd click to see the full card and edit it. This will let you more quickly see a high level overview of your automation.
