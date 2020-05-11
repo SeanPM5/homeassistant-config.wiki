@@ -10,21 +10,21 @@ Although the focus will be on simplicity, I think it's possible to satisfy the m
 ## Problems with current Automation Editor
 I have gathered a lot of feedback, and also done actual testing with new users. Here are the ~~three~~ most common issues:
 
-1. **It requires users to think in a way that just isn't natural**. When somebody purchases a product that has "Motion Sensor" on the box, they expect that wording to be used here too. The logical way of thinking about the trigger would be "When motion detector detects motion" right? But the automation editor makes you think State > Binary Sensor > from off to on. Nobody is familiar with this term, it's not used in any other platform AFAIK. If you type "binary sensor" into BestBuy.com you'll get no results. Nobody thinks of their door being on/off, they think of it as opened/closed. And this is how automations should be built too. [Device Class](https://www.home-assistant.io/integrations/binary_sensor/#device-class) exists for this purpose and is used in the frontend, but not the Automation Editor for some reason. 
+1. **It requires users to think in a way that just isn't natural**. When somebody purchases a product that has "Motion Sensor" on the box, they expect that wording to be used when automating it. The logical way of thinking about the trigger would be "When motion detector detects motion" right? But the automation editor makes you think State > Binary Sensor > from `off` to `on`. Nobody is familiar with this term, it's not used in any other platform AFAIK. If you type "binary sensor" into BestBuy.com you'll get no results. Nobody thinks of their door being on/off, they think of it as opened/closed. And this is how automations should be built too. [Device Class](https://www.home-assistant.io/integrations/binary_sensor/#device-class) exists for this purpose and is used in the frontend, but not the Automation Editor for some reason. 
 2. **The interface is overwhelming**. The user sees triggers, conditions, actions all at once - there's a ton to process. It's intimidating. We have paragraphs of intro text on the left with three links to documentation where we send users down a rabbit hole of YAML examples despite this being a UI editor. We should remove a lot of this clutter and be smarter about things. Why are we showing a button to add a second trigger before the first one was added? Why are we showing the conditions & actions sections before the user has even added a trigger? Take it one step at a time.
 3. **The interface is very unclear**. There's no descriptive text in the actual cards. Often you get a field to type things into, but it's never clear what type of text input is accepted. For example, if you create a "Time" trigger you might think of typing 4:45pm into the "At" field. Since there's no real-time validation you _think_ it worked until you actually attempt to save the automation and then you'll receive some unclear error message at the very top of the screen: `Message malformed: Invalid time specified: 4:45pm for dictionary value @ data['trigger'][0]['at']`
 4. **Terrible error handling**. There's no real-time error validation on anything. So the user could put in the wrong text input for 50 cards and only find out there's a problem when they go to save it. None of the error messages are user-friendly whatsoever. All of the error messages show up at the very TOP of your screen, so you won't even see them 99% of the time because you'll be scrolled further down.
+5. **Multiple ways of doing things**. There have been attempts at solving some of these issues with Almond natural language and Device Automations, but these haven't been elegantly rolled into the automation editor, they feel a bit bolted on.
 
-There have been some attempts at improving this stuff. Device Automations were a good step forward. Almond natural language was a good step forward. 
 
 So this is an attempt at solving a lot of the issues I've found. Here's what this new Automation Editor would be like.
 
 ## Core Principles
 **Simplicity is key**
-1. **No code required**. The user should never be asked to enter YAML, JSON, or Jinja templates - this is the job of the UI editor to solve. It could still be supported via the overflow menu > edit as YAML, but it must be kept completely optional like that, never a requirement.
+1. **No code required**. The user should never be asked to enter YAML, JSON, or Jinja templates - this is the job of the UI editor to solve. This is very different from saying no code _allowed_. It could still be supported via the overflow menu > edit as YAML, but it must be kept completely optional like that, never a requirement.
 2. **No outside help required**. The "Developer Tools" section in the sidebar should be exactly that, _developer_ tools. You shouldn't be required to have the States panel open in another browser window to cross-reference stuff. 
-3. **No clutter**. A simple straightforward UI shouldn't need paragraphs of explanations. Remove all of the introductory text and links to the docs.
-4. **(Almost) no text entry required**. The most a user should ever have to type is a few characters before the auto-suggest kicks in. This makes for a nicer mobile experience, and it eliminates any possibility of errors/typos. The Automation Editor should use the full toolbox of available UI elements - checkboxes, dropdowns, toggles, radio buttons, chips, sliders, etc. 
+3. **No clutter allowed**. A simple straightforward UI shouldn't need paragraphs of explanations. Remove all of the introductory text and links to the docs.
+4. **(Almost) no text entry required**. The most a user should ever have to type is a few characters before the auto-suggest kicks in. This makes for a nicer mobile experience, and it eliminates any possibility of errors/typos. There's a lot of UI elements that can be used to reduce or eliminate typing - checkboxes, toggles, radio buttons, sliders, etc.
 5. **No nerdy knowledge required**. Simplify or de-emphasize technical jargon whenever possible. Avoid terms like geolocation and geofencing; describe things in less geeky terms like "when I arrive at this location." One of the reasons IFTTT became so successful is because literally everyone can understand the simple "if this, then that" terminology.
 6. **Optimize for users, not developers**. When someone purchases a device that says "motion sensor" on the box, that is what they'll expect it to be called when automating it; not a "binary sensor."
 7. **No time required**. Automations should take no longer than a minute to create and our goal should be under 10 taps.
@@ -33,7 +33,8 @@ So this is an attempt at solving a lot of the issues I've found. Here's what thi
 ## General User Interface Ideas
 * **Thoughts**
   * We must focus on showing the bare minimum only, remove any cruft or unnecessary text. 
-  * Make it feel a bit smarter. Rather than just an "Add Trigger" button it could say "Add First Trigger" if none exist, and "Add Another Trigger" if there is one already. Minor tweaks like that.
+  * Not fully sure about this, but one thing to consider is not asking for a name or description until you actually hit save for the first time. Two reasons for this, it helps the user make their automation quicker, and another is that sometimes automations grow in scope as you're creating them, so the title you created at the very start might not match how it ultimately ended up.   
+  * Make it feel a bit smarter. Rather than a static "Add Trigger" button it could say "Add First Trigger" if there isn't one yet, and "Add Another Trigger" if one exists already. Minor tweaks like that make it feel both smarter and more user-friendly.
   * Move away from dropdowns which are often unpredictable and terrible. Sometimes they appear downwards, sometimes upwards, and they often expand behind UI elements like the bottom tab bars or top app header. That does not feel polished at all. Instead let's use more simple lists and radio buttons.
   * There will only be a single "Help" link placed in a consistent spot. It would relate to what's currently on-screen. Rather than a link to documentation, it would be better if it could be a highly polished video walkthrough.
   * More things can be shown if the user has Advanced Mode enabled.
@@ -78,6 +79,17 @@ Heading: _When this happens..._
 * **Integration**
   * This will be a brand new thing where integrations can provide their own triggers. Kinda similar to Device Automations.
 
+|                                                                               | Triggers - Time of Day |                                                   |
+|-------------------------------------------------------------------------------|------------------------|---------------------------------------------------|
+| ![clock-icon](https://i.imgur.com/bmoHzlU.png) <!--`mdi:alarm-check`-->       | At a certain time      | ![right-chevron](https://i.imgur.com/0ftmdFm.png) |
+| ![sunset-icon](https://i.imgur.com/e6tiE7u.png) <!--`mdi:theme-light-dark`--> | At sunrise or sunset   | ![right-chevron](https://i.imgur.com/0ftmdFm.png) |
+
+
+|                                                                                       | Triggers - Location Event                     |                                                   |
+|---------------------------------------------------------------------------------------|-----------------------------|---------------------------------------------------|
+| ![arrive-home-icon](https://i.imgur.com/WSP3gCW.png) <!--`mdi:home-import-outline`--> | Arrive at Home              | ![right-chevron](https://i.imgur.com/0ftmdFm.png) |
+| ![leave-icon](https://i.imgur.com/a54WG1Q.png) <!--`mdi:exit-run`-->                  | Leave Home                  | ![right-chevron](https://i.imgur.com/0ftmdFm.png) |
+| ![zones-icon](https://i.imgur.com/ypaKsDB.png) <!--`mdi:map-marker-radius`-->         | Leaving or arriving at Zone | ![right-chevron](https://i.imgur.com/0ftmdFm.png) |
 
 UI: Display a small info icon next to the dropdown that will allow user to see `more-info` panel. This way they can determine whether it's the right entity they want, and see the available states to use in automation. Or better yet, if all available states can be retrieved (leverage recorder or something?). 
 
@@ -99,6 +111,7 @@ At the very top would be a radio button to select ALL conditions (default) or AN
   * Nobody is home
 * **Weekday**
 
+
 Improve: Merge `Sun` and `Time` into one `Time of Day` condition.
 
 ### Saved Condition Sets
@@ -106,7 +119,7 @@ _Think of a better name: Quick Conditions, Common Conditions, Favorite Condition
 
 Often times you'll find yourself reusing the same conditions across many automations. For example, let's say all of your TTS automations have the same three conditions (don't play during night time, don't play if media player is already in use, don't play if house is empty). Copying and pasting those conditions from one automation to another using YAML is super simple. But doing this from the UI? Not so much.
 
-Saved Condition Sets will solve this problem. All you have to do is create those conditions once, then you save it as a favorite basically. Next time you create an automation you can just select that saved condition set and add it to your new automation. 
+Saved Condition Sets will solve this problem. All you have to do is create those conditions once, then you save it as a favorite basically. Next time you create an automation you can just select that saved condition set from an overflow menu and add it to your new automation. Could ALSO show "Copy automation from recently created automation" and show the last 5 or so. So if you're making 5 similar automations in a row, you won't have to save it as a set, simply import it from a recently created one.
 
 
 
@@ -194,7 +207,7 @@ There will be an "Initial State on Startup" option that you can toggle on or off
 User can set an icon in the Editor now. This would appear by the name field. Advanced mode only.
 
 ### Create Helpers
-You should be able to create helpers directly from the automation editor. If you notice that you need a condition on the state of an input boolean you don't have, quickly create one and set it all in the same flow.
+You should be able to create helpers directly from the automation editor. If you notice that you need a condition on the state of an input boolean you don't have, quickly create one and set it all in the same flow. Same idea could be expanded elsewhere, if you're creating an automation around location and notice you don't have a zone for that yet, allow creating one directly in the automation editor. Would pop open a dialog.
 
 ### Testing Automations
 _I think this was added as the "Execute" button a while back, have to check though if it works as I described or if it requires saving automation first_
