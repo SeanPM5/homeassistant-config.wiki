@@ -21,25 +21,36 @@ So this is an attempt at solving a lot of the issues I've found. Here's what thi
 
 ## Core Principles
 **Simplicity is key**
-1. The user should never be asked to enter YAML, JSON, or Jinja templates - this is the job of the UI editor to solve. It could still be supported via the overflow menu > edit as YAML, but it must be kept completely optional like that, never a requirement.
-2. The "Developer Tools" section in the sidebar should be exactly that, _developer_ tools. You shouldn't be required to have the States panel open in another browser window to cross-reference stuff. 
-3. A simple straightforward UI shouldn't need paragraphs of explanations. Remove all of the introductory text and links to the docs.
-4. Minimize any text entry period. The most a user should ever have to type is a few characters before the auto-suggest kicks in. This makes for a nicer mobile experience, and it eliminates any possibility of errors/typos. The Automation Editor should use the full toolbox of available UI elements - checkboxes, dropdowns, toggles, radio buttons, chips, sliders, etc. 
-5. Simplify or de-emphasize technical jargon whenever possible. Avoid terms like geolocation and geofencing; describe things in less geeky terms like "when I arrive at this location." One of the reasons IFTTT became so successful is because literally everyone can understand the simple "if this, then that" terminology.
-6. The user interface needs to be optimized for the _user_ first and foremost, not developers. When someone purchases a device that says "motion sensor" on the box, that is what they'll expect it to be called when automating it; not a "binary sensor."
-7. Automations should take no longer than a minute to create and our goal should be under 10 taps.
-8. Mobile first design. This is super important.
+1. **No code required**. The user should never be asked to enter YAML, JSON, or Jinja templates - this is the job of the UI editor to solve. It could still be supported via the overflow menu > edit as YAML, but it must be kept completely optional like that, never a requirement.
+2. **No outside help required**. The "Developer Tools" section in the sidebar should be exactly that, _developer_ tools. You shouldn't be required to have the States panel open in another browser window to cross-reference stuff. 
+3. **No clutter**. A simple straightforward UI shouldn't need paragraphs of explanations. Remove all of the introductory text and links to the docs.
+4. **(Almost) no text entry required**. The most a user should ever have to type is a few characters before the auto-suggest kicks in. This makes for a nicer mobile experience, and it eliminates any possibility of errors/typos. The Automation Editor should use the full toolbox of available UI elements - checkboxes, dropdowns, toggles, radio buttons, chips, sliders, etc. 
+5. **No nerdy knowledge required**. Simplify or de-emphasize technical jargon whenever possible. Avoid terms like geolocation and geofencing; describe things in less geeky terms like "when I arrive at this location." One of the reasons IFTTT became so successful is because literally everyone can understand the simple "if this, then that" terminology.
+6. **Optimize for users, not developers**. When someone purchases a device that says "motion sensor" on the box, that is what they'll expect it to be called when automating it; not a "binary sensor."
+7. **No time required**. Automations should take no longer than a minute to create and our goal should be under 10 taps.
+8. **No desktop required**. Mobile first design. This is super important. Accounts for more usage than desktop.
 
 ## General User Interface Ideas
-* More use of icons. Not just MDI, but implement brand icons and in the future, device icons too
-* Design
+* **Thoughts**
+  * We must focus on showing the bare minimum only, remove any cruft or unnecessary text. 
+  * Make it feel a bit smarter. Rather than just an "Add Trigger" button it could say "Add First Trigger" if none exist, and "Add Another Trigger" if there is one already. Minor tweaks like that.
+  * Move away from dropdowns which are often unpredictable and terrible. Sometimes they appear downwards, sometimes upwards, and they often expand behind UI elements like the bottom tab bars or top app header. That does not feel polished at all. Instead let's use more simple lists and radio buttons.
+  * There will only be a single "Help" link placed in a consistent spot. It would relate to what's currently on-screen. Rather than a link to documentation, it would be better if it could be a highly polished video walkthrough.
+  * More things can be shown if the user has Advanced Mode enabled.
+
+* **Design**
+  * More use of icons. Not just MDI, but implement brand icons and in the future, device icons too
+  * All cards would have border radius, make the corners more rounded.
   * It would be structured a bit similar to the Lovelace card editors. The left side of the screen will be where the configuration part takes place and the right side will serve as more of a "preview" (high level overview).
-  * Right side of the screen will be a "Details" docked sidebar.
-    * It would display more or less the same information shown today (automation name and optional description, triggers/conditions/actions, and save button) but in a significantly smaller/condensed format.
-    * Rather than the orange circular FAB with an outdated floppy disk icon reference, let's just have a button that says "Save."
-    * You do not actually edit anything on the right (besides name and description), all the triggers and conditions and actions will be basically in list format. Clicking on it will update the view on the left where you perform the configuration. 
-    * There would be no cards.
-    * There would be a little grab bar icon (`mdi:drag-vertical`) for drag and drop re-ordering of actions that replaces up/down arrows.
+  * Left side is where you pick which action / trigger / condition you want and set all the options. The configuration part basically.
+    * There would be a search / filter box above the triggers and actions, you'd be able to type something in and it would filter the list of cards/buttons whatever that may be... So if you type "garage" or "blinds" it would show the Cover trigger/action for example. So each thing would have aliases kinda. 
+  * Right side of the screen will be a "Details" or "Summary" docked sidebar.
+    * It would display more or less the same information shown today (automation name and optional description, triggers/conditions/actions, and save button) but in a significantly smaller/condensed format. Mini cards basically.
+    * You will not do any actual editing of things on the right, except for deleting or re-arranging the order of things. All of the triggers and conditions and actions will be shown using simple wording, just a text-based list. Clicking on it will update the view on the left where you perform the configuration. There will be an X icon to the right to delete. 
+    * There would be a little grab bar icon (`mdi:drag-vertical`) for drag and drop re-ordering of actions that replaces up/down arrows. On desktop, this would be hidden behind the icon.
+    * Swap placement of Conditions and Actions. Since conditions are completely optional and often won't be used, I think they should be underneath actions. Lets the user create things quicker.
+    * Rather than the orange circular FAB with an outdated floppy disk icon reference, let's just have a button that says "Save Automation." When there's no unsaved changes the button would show in a gray disabled state, otherwise blue background.
+  * On mobile devices the entire interface would be the sidebar described above. When you tap one of the list items, instead of showing it on the left, it would simply show the full card (with editing controls) underneath. So basically functions like an expansion panel / collapsible accordion menu type thing.
 
 <hr>
 
@@ -171,7 +182,7 @@ The example mockup above combines **eighteen different services** into a very cl
 
 # New Features
 
-### Integrations
+### Deep Support of Integrations
 Integrations will be able to add their own custom triggers, conditions, and actions to the automation editor. For example the Logitech Harmony integration could add an action for "Change channel" that calls the `harmony.change_channel` service and the user would select which hub and enter in a channel number. Then they'd never have to touch YAML for any of that stuff. There would be a "Home Assistant" integration too which could provide conditions like Home Assistant was online for at least X minutes etc.. flesh this out more.
 
 When sharing automations (more on that later), if the user who imports the automation does not have this integration on their system, it would help them install it. So you'd get a message that says "This action requires an integration to be installed" and then you click that and it launches the config flow to install it (or if not available via the UI it would be a link to the docs for that integration).  
@@ -222,20 +233,8 @@ Since everyones entities are going to be unique, it would replace the entity ID'
 # Templated Automations
 Maybe experiment with a handful of pre-made automation templates where the automation is more or less done and the user just fills in some fields MadLibs style? Use [Chips](https://material.io/design/components/chips.html)?
 
-# UI Ideas
-<details>
-  <summary>UI Ideas</summary>
-  
-# UI Ideas
-There would be a search / filter box above the triggers and actions, you'd be able to type something in and it would filter the list of cards/buttons whatever that may be... So if you type "garage" or "blinds" it would show the Cover trigger/action for example. So each thing would have aliases kinda.
-
+# Random UI Ideas - Incorporate Above
 Remove the "Naming" feature until you hit save? Then it could pre-populate with a best guess name already for you. Idea is to get people making automations right away without worrying about what it's named first etc... But I dunno, might be more of an annoyance. 
-
-After saving, condense all cards to "mini" cards. These would basically just show what's happening in text form, without all the input field controls and such. You'd click to see the full card and edit it. This will let you more quickly see a high level overview of your automation.
-
-Corners of cards should be more rounded than rectangular, border radius..there's a good reason for this
-
-do a proof of concept with this using Lovelace, button card, markdown cards and stuff, so that it's usable.. and then share the link to my HA instance so people could try it. would be the flow of triggers etc.
 
 Each thing would have a number, so it's clear which order things run in.
 
@@ -243,38 +242,19 @@ Each thing would have a number, so it's clear which order things run in.
 ![2](http://services.google.com/fh/files/emails/crosssell_contesnt_number2.png)
 ![3](http://services.google.com/fh/files/emails/crosssell_contesnt_number3.png)
 
-Look into using Action Chips.
+Chips?
 
 ![image](https://storage.googleapis.com/spec-host-backup/mio-design%2Fassets%2F1gD9PUGah3V2AZ3CqSvFdsns3QiXGCM5t%2Fchips-types-action-outlined.png)
 
-Explanatory tooltips on hovering over a question mark (help) or "i" (info) icon. This will allow a more clean and minimal UI with just as much, if not more, helper text and links. 
-![image](https://i.imgur.com/DFB33FR.png)
 
+# How it Compares
+Below is a table of some commonly created automations and the amount of steps (clicks or taps) it requires to create. Besides just pitting the current editor against this proposal, I am also comparing it to some of the larger platforms out there. I want to get it on par with those.  
 
-Gradient similar to this on the input_number slider for battery level (red represents low battery obviously, green high battery):
+| Automation                         | HA Current | HA Proposal | Alexa | Google Home | HomeKit |
+|------------------------------------|------------|-------------|-------|-------------|---------|
+| Turn on light when motion detected | TBD        | TBD         | TBD   | TBD         | TBD     |
+|                                    | TBD        | TBD         | TBD   | TBD         | TBD     |
+|                                    | TBD        | TBD         | TBD   | TBD         | TBD     |
+|                                    | TBD        | TBD         | TBD   | TBD         | TBD     |
 
-```
-.gradient {
-  background-image:
-    linear-gradient(
-      to right, 
-      red, 
-      #f06d06, 
-      rgb(255, 255, 0), 
-      green
-    );
-}
-```
-
-![gradient](https://i.imgur.com/D0Iz1GO.png)
-
-and do a similar one for weather slider (blue for cold, red for hot)
-</details>
-
-
-
-## Old vs New Automation Editor
-Here's the comparison between the old and new one, in terms of amount of clicks and time involved in creating automations. 
-
-TABLE HERE
-
+_Note: Not using Almond or Device Automations for the current figures, always the full-fledged editor._
