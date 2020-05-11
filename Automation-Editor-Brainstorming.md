@@ -13,6 +13,7 @@ I have gathered a lot of feedback, and also done actual testing with new users. 
 1. **It requires users to think in a way that just isn't natural**. When somebody purchases a product that has "Motion Sensor" on the box, they expect that wording to be used here too. The logical way of thinking about the trigger would be "When motion detector detects motion" right? But the automation editor makes you think State > Binary Sensor > from off to on. Nobody is familiar with this term, it's not used in any other platform AFAIK. If you type "binary sensor" into BestBuy.com you'll get no results. Nobody thinks of their door being on/off, they think of it as opened/closed. And this is how automations should be built too. [Device Class](https://www.home-assistant.io/integrations/binary_sensor/#device-class) exists for this purpose and is used in the frontend, but not the Automation Editor for some reason. 
 2. **The interface is overwhelming**. The user sees triggers, conditions, actions all at once - there's a ton to process. It's intimidating. We have paragraphs of intro text on the left with three links to documentation where we send users down a rabbit hole of YAML examples despite this being a UI editor. We should remove a lot of this clutter and be smarter about things. Why are we showing a button to add a second trigger before the first one was added? Why are we showing the conditions & actions sections before the user has even added a trigger? Take it one step at a time.
 3. **The interface is very unclear**. There's no descriptive text in the actual cards. Often you get a field to type things into, but it's never clear what type of text input is accepted. For example, if you create a "Time" trigger you might think of typing 4:45pm into the "At" field. Since there's no real-time validation you _think_ it worked until you actually attempt to save the automation and then you'll receive some unclear error message at the very top of the screen: `Message malformed: Invalid time specified: 4:45pm for dictionary value @ data['trigger'][0]['at']`
+4. **Terrible error handling**. There's no real-time error validation on anything. So the user could put in the wrong text input for 50 cards and only find out there's a problem when they go to save it. None of the error messages are user-friendly whatsoever. All of the error messages show up at the very TOP of your screen, so you won't even see them 99% of the time because you'll be scrolled further down.
 
 There have been some attempts at improving this stuff. Device Automations were a good step forward. Almond natural language was a good step forward. 
 
@@ -28,6 +29,17 @@ So this is an attempt at solving a lot of the issues I've found. Here's what thi
 6. The user interface needs to be optimized for the _user_ first and foremost, not developers. When someone purchases a device that says "motion sensor" on the box, that is what they'll expect it to be called when automating it; not a "binary sensor."
 7. Automations should take no longer than a minute to create and our goal should be under 10 taps.
 8. Mobile first design. This is super important.
+
+## General User Interface Ideas
+* More use of icons. Not just MDI, but implement brand icons and in the future, device icons too
+* Design
+  * It would be structured a bit similar to the Lovelace card editors. The left side of the screen will be where the configuration part takes place and the right side will serve as more of a "preview" (high level overview).
+  * Right side of the screen will be a "Details" docked sidebar.
+    * It would display more or less the same information shown today (automation name and optional description, triggers/conditions/actions, and save button) but in a significantly smaller/condensed format.
+    * Rather than the orange circular FAB with an outdated floppy disk icon reference, let's just have a button that says "Save."
+    * You do not actually edit anything on the right (besides name and description), all the triggers and conditions and actions will be basically in list format. Clicking on it will update the view on the left where you perform the configuration. 
+    * There would be no cards.
+    * There would be a little grab bar icon (`mdi:drag-vertical`) for drag and drop re-ordering of actions that replaces up/down arrows.
 
 <hr>
 
@@ -52,6 +64,8 @@ Heading: _When this happens..._
   * Battery falls below threshold
 * **System**
   * Home Assistant startup or shutdown
+* **Integration**
+  * This will be a brand new thing where integrations can provide their own triggers. Kinda similar to Device Automations.
 
 
 UI: Display a small info icon next to the dropdown that will allow user to see `more-info` panel. This way they can determine whether it's the right entity they want, and see the available states to use in automation. Or better yet, if all available states can be retrieved (leverage recorder or something?). 
@@ -156,6 +170,11 @@ The example mockup above combines **eighteen different services** into a very cl
 <hr>
 
 # New Features
+
+### Integrations
+Integrations will be able to add their own custom triggers, conditions, and actions to the automation editor. For example the Logitech Harmony integration could add an action for "Change channel" that calls the `harmony.change_channel` service and the user would select which hub and enter in a channel number. Then they'd never have to touch YAML for any of that stuff. There would be a "Home Assistant" integration too which could provide conditions like Home Assistant was online for at least X minutes etc.. flesh this out more.
+
+When sharing automations (more on that later), if the user who imports the automation does not have this integration on their system, it would help them install it. So you'd get a message that says "This action requires an integration to be installed" and then you click that and it launches the config flow to install it (or if not available via the UI it would be a link to the docs for that integration).  
 
 ### Initial State
 There will be an "Initial State on Startup" option that you can toggle on or off. Right now there's no way of doing so through the Automation Editor. Advanced mode only.
