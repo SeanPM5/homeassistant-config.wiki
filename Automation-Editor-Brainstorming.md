@@ -5,6 +5,8 @@ It would be extremely hard to fully satisfy both novice and advanced users at th
 
 And it makes a lot more sense to **focus on making things as simple as possible for novice users** in my opinion. More experienced users already have a wide range of options to choose from like YAML, Node-RED, and AppDaemon among others. But for beginners there's a very steep learning curve and no good options.
 
+Goal with this proposal is that anyone, regardless of skill level, will be able to open the automation editor and create automations without needing to look up documentation or ask for support. Everything should just feel 100% natural. It's about finding the right balance between accessible and capable.
+
 With that said, despite the focus on simplicity, it will have some nice features for more advanced users too. Even for the more advanced users who prefer YAML, this could be used as a nice tool to quickly build the base of their automations and then get the raw YAML output and put the finishing touches on it in their text editor of choice.
 
 ## Problems with current Automation Editor
@@ -20,14 +22,14 @@ So this is an attempt at solving a lot of the issues I've found. Here's what thi
 
 ## Core Principles
 **Simplicity is key**
-1. **No code required**. The user should never be asked to enter YAML, JSON, or Jinja templates - this is the job of the UI editor to solve. This is very different from saying no code _allowed_. Code will still be supported via things like the overflow menu > edit as YAML, but it must be kept entirely optional like that, never a requirement.
-2. **No outside help required**. You shouldn't be required to have the States panel open in another browser window to cross-reference entity ID's and states and whatnot. The "Developer Tools" section in the sidebar should be exactly that, _developer_ tools. To help make this work, integrations should make a list of all their possible states available to the automation editor, or we should leverage recorder to show recently used states ([#4760](https://github.com/home-assistant/frontend/issues/4760)).
+1. **No code required**. The user should never be asked to enter YAML, JSON, or Jinja templates - this is the job of the UI editor to solve. This is very different from saying no code _allowed_ though. Code will still be supported through various ways like the overflow menu > edit as YAML and such. But it must be kept entirely optional like that, never a requirement.
+2. **No outside help required**. You shouldn't be required to have the States panel open in another browser window to cross-reference entity ID's and available states and whatnot. The "Developer Tools" section in the sidebar should be exactly that, _developer_ tools. To help make this work, integrations will make a list of all their possible states available to the automation editor, or we should leverage recorder to show recently used states ([#4760](https://github.com/home-assistant/frontend/issues/4760)).
 3. **No clutter allowed**. Remove all of the introductory text and links to the docs, because a simple straightforward UI shouldn't need paragraphs of explanations. 
 4. **(Almost) no text entry required**. The most a user should ever have to type is a few characters before the auto-suggest kicks in. This makes for a much nicer mobile experience when the keyboard isn't covering half of your screen. And more importantly eliminating text entry eliminates any possibility of typos etc causing errors and misconfigurations. There's a lot of UI elements that can be used to reduce text input - checkboxes, toggles, radio buttons, sliders, etc.
 5. **No nerdy knowledge required**. Simplify or de-emphasize technical jargon whenever possible. Avoid terms like geolocation and geofencing; describe things in less geeky terms like "when I arrive at this location." One of the reasons IFTTT became so successful is because literally everyone can understand the simple "if this, then that" terminology.
 6. **Optimize for users, not developers**. We need to think about how _users_ actually think, not how developers would think. It might be called certain things on the backend, but the frontend should always align with what the user expects. 
-7. **No time required**. Automations should take no longer than a minute to create and our goal should be under 10 taps.
-8. **No desktop required**. Mobile first design, this is crucial. Mobile accounts for more usage than desktop and is constantly trending up. All of the other platforms are like this, and we are not.
+7. **No time required**. We should aim for automations to take no longer than a minute to create, and strive for no more than ten taps. 
+8. **No desktop required**. Mobile first design, this is crucial. Mobile accounts for more usage than desktop and is constantly trending up. 
 
 ## General User Interface Ideas
 * **Thoughts**
@@ -111,6 +113,8 @@ At the very top would be a radio button to select ALL conditions (default) or AN
   * Nobody is home
 * **Weekday**
 
+Time is after X / Time is before X
+Sun elevation and such
 
 Improve: Merge `Sun` and `Time` into one `Time of Day` condition.
 
