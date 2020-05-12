@@ -1,39 +1,38 @@
-> This page is intended to rethink the current Automation Editor in Home Assistant. It's very much an early work in progress / brainstorming session at the moment. Going to gather feedback, refine these ideas, and then create mockups.
+> This page is intended to rethink the current Automation Editor in Home Assistant. It's very much an early work in progress / brainstorming session at the moment. Going to gather feedback, refine these ideas, and then create mockups. This is a huge undertaking. 
 
 # Automation Editor Revamp
 It would be extremely hard to fully satisfy both novice and advanced users at the same time, so it's important to pick a certain target audience to focus on (at least initially). 
 
 And it makes a lot more sense to **focus on making things as simple as possible for novice users** in my opinion. More experienced users already have a wide range of options to choose from like YAML, Node-RED, and AppDaemon among others. But for beginners there's a very steep learning curve and no good options.
 
-Although the focus will be on simplicity, I think it's possible to satisfy the more advanced users too by having a button or tab that shows a raw YAML output. So the more experienced users could use this tool to quickly build out their automations, copy the YAML output, and then just put the finishing touches on it in their text editor of choice.
+With that said, despite the focus on simplicity, it will have some nice features for more advanced users too. Even for the more advanced users who prefer YAML, this could be used as a nice tool to quickly build the base of their automations and then get the raw YAML output and put the finishing touches on it in their text editor of choice.
 
 ## Problems with current Automation Editor
-I have gathered a lot of feedback, and also done actual testing with new users. Here are the ~~three~~ most common issues:
+I have gathered a lot of feedback, and also done actual testing with new users. Here are _some_ of the most common issues:
 
 1. **It requires users to think in a way that just isn't natural**. When somebody purchases a product that has "Motion Sensor" on the box, they expect that wording to be used when automating it. The logical way of thinking about the trigger would be "When motion detector detects motion" right? But the automation editor makes you think State > Binary Sensor > from `off` to `on`. Nobody is familiar with this term, it's not used in any other platform AFAIK. If you type "binary sensor" into BestBuy.com you'll get no results. Nobody thinks of their door being on/off, they think of it as opened/closed. And this is how automations should be built too. [Device Class](https://www.home-assistant.io/integrations/binary_sensor/#device-class) exists for this purpose and is used in the frontend, but not the Automation Editor for some reason. 
-2. **The interface is overwhelming**. The user sees triggers, conditions, actions all at once - there's a ton to process. It's intimidating. We have paragraphs of intro text on the left with three links to documentation where we send users down a rabbit hole of YAML examples despite this being a UI editor. We should remove a lot of this clutter and be smarter about things. Why are we showing a button to add a second trigger before the first one was added? Why are we showing the conditions & actions sections before the user has even added a trigger? Take it one step at a time.
-3. **The interface is very unclear**. There's no descriptive text in the actual cards. Often you get a field to type things into, but it's never clear what type of text input is accepted. For example, if you create a "Time" trigger you might think of typing 4:45pm into the "At" field. Since there's no real-time validation you _think_ it worked until you actually attempt to save the automation and then you'll receive some unclear error message at the very top of the screen: `Message malformed: Invalid time specified: 4:45pm for dictionary value @ data['trigger'][0]['at']`
+2. **The interface is overwhelming**. The user sees triggers, conditions, actions all at once - there's a ton to process. It's intimidating. We have paragraphs of intro text on the left with three links to documentation where we send users down a rabbit hole of YAML examples despite this being a UI editor. We should remove a lot of this clutter and be smarter about things. Why are we showing a button to add a second trigger before the first one was even touched? Why are we showing the conditions & actions sections before the user has even added a trigger? Take it one step at a time.
+3. **The interface is very unclear**. There's no descriptive text in the actual cards. Often you get a field to type things into, but it's never clear to the user what is expected from them. For example, if you create a "Time" trigger you might think of typing 4:45pm into the "At" field. Since there's no real-time validation you _think_ it worked until you actually attempt to save the automation and then you'll receive some unclear error message at the very top of the screen: `Message malformed: Invalid time specified: 4:45pm for dictionary value @ data['trigger'][0]['at']`
 4. **Terrible error handling**. There's no real-time error validation on anything. So the user could put in the wrong text input for 50 cards and only find out there's a problem when they go to save it. None of the error messages are user-friendly whatsoever. All of the error messages show up at the very TOP of your screen, so you won't even see them 99% of the time because you'll be scrolled further down.
-5. **Multiple ways of doing things**. There have been attempts at solving some of these issues with Almond natural language and Device Automations, but these haven't been elegantly rolled into the automation editor, they feel a bit bolted on.
-
+5. **Multiple ways of doing things**. There's been some good attempts at solving some of these issues with Almond natural language and Device Automations, but to be honest, these haven't really been elegantly rolled into the automation editor, they feel a little tacked on. Every time you want to create an automation you get the Almond dialog first that must be skipped, every time you get in the editor you're defaulted to Device which often must be changed... These are good things but can be implemented better.
 
 So this is an attempt at solving a lot of the issues I've found. Here's what this new Automation Editor would be like.
 
 ## Core Principles
 **Simplicity is key**
-1. **No code required**. The user should never be asked to enter YAML, JSON, or Jinja templates - this is the job of the UI editor to solve. This is very different from saying no code _allowed_. It could still be supported via the overflow menu > edit as YAML, but it must be kept completely optional like that, never a requirement.
-2. **No outside help required**. The "Developer Tools" section in the sidebar should be exactly that, _developer_ tools. You shouldn't be required to have the States panel open in another browser window to cross-reference stuff. 
-3. **No clutter allowed**. A simple straightforward UI shouldn't need paragraphs of explanations. Remove all of the introductory text and links to the docs.
-4. **(Almost) no text entry required**. The most a user should ever have to type is a few characters before the auto-suggest kicks in. This makes for a nicer mobile experience, and it eliminates any possibility of errors/typos. There's a lot of UI elements that can be used to reduce or eliminate typing - checkboxes, toggles, radio buttons, sliders, etc.
+1. **No code required**. The user should never be asked to enter YAML, JSON, or Jinja templates - this is the job of the UI editor to solve. This is very different from saying no code _allowed_. Code will still be supported via things like the overflow menu > edit as YAML, but it must be kept entirely optional like that, never a requirement.
+2. **No outside help required**. You shouldn't be required to have the States panel open in another browser window to cross-reference entity ID's and states and whatnot. The "Developer Tools" section in the sidebar should be exactly that, _developer_ tools. To help make this work, integrations should make a list of all their possible states available to the automation editor, or we should leverage recorder to show recently used states ([#4760](https://github.com/home-assistant/frontend/issues/4760)).
+3. **No clutter allowed**. Remove all of the introductory text and links to the docs, because a simple straightforward UI shouldn't need paragraphs of explanations. 
+4. **(Almost) no text entry required**. The most a user should ever have to type is a few characters before the auto-suggest kicks in. This makes for a much nicer mobile experience when the keyboard isn't covering half of your screen. And more importantly eliminating text entry eliminates any possibility of typos etc causing errors and misconfigurations. There's a lot of UI elements that can be used to reduce text input - checkboxes, toggles, radio buttons, sliders, etc.
 5. **No nerdy knowledge required**. Simplify or de-emphasize technical jargon whenever possible. Avoid terms like geolocation and geofencing; describe things in less geeky terms like "when I arrive at this location." One of the reasons IFTTT became so successful is because literally everyone can understand the simple "if this, then that" terminology.
-6. **Optimize for users, not developers**. When someone purchases a device that says "motion sensor" on the box, that is what they'll expect it to be called when automating it; not a "binary sensor."
+6. **Optimize for users, not developers**. We need to think about how _users_ actually think, not how developers would think. It might be called certain things on the backend, but the frontend should always align with what the user expects. 
 7. **No time required**. Automations should take no longer than a minute to create and our goal should be under 10 taps.
-8. **No desktop required**. Mobile first design. This is super important. Accounts for more usage than desktop.
+8. **No desktop required**. Mobile first design, this is crucial. Mobile accounts for more usage than desktop and is constantly trending up. All of the other platforms are like this, and we are not.
 
 ## General User Interface Ideas
 * **Thoughts**
   * We must focus on showing the bare minimum only, remove any cruft or unnecessary text. 
-  * Not fully sure about this, but one thing to consider is not asking for a name or description until you actually hit save for the first time. Two reasons for this, it helps the user make their automation quicker, and another is that sometimes automations grow in scope as you're creating them, so the title you created at the very start might not match how it ultimately ended up.   
+  * Not fully sure about this, but one thing to consider is not asking for a name or description until you actually hit save for the first time. Two reasons for this, it helps the user make their automation quicker, and another is that sometimes automations grow in scope as you're creating them, so the title you entered at the very start of the process might not match how it ultimately ended up.
   * Make it feel a bit smarter. Rather than a static "Add Trigger" button it could say "Add First Trigger" if there isn't one yet, and "Add Another Trigger" if one exists already. Minor tweaks like that make it feel both smarter and more user-friendly.
   * Move away from dropdowns which are often unpredictable and terrible. Sometimes they appear downwards, sometimes upwards, and they often expand behind UI elements like the bottom tab bars or top app header. That does not feel polished at all. Instead let's use more simple lists and radio buttons.
   * There will only be a single "Help" link placed in a consistent spot. It would relate to what's currently on-screen. Rather than a link to documentation, it would be better if it could be a highly polished video walkthrough.
@@ -47,9 +46,10 @@ So this is an attempt at solving a lot of the issues I've found. Here's what thi
     * There would be a search / filter box above the triggers and actions, you'd be able to type something in and it would filter the list of cards/buttons whatever that may be... So if you type "garage" or "blinds" it would show the Cover trigger/action for example. So each thing would have aliases kinda. 
   * Right side of the screen will be a "Details" or "Summary" docked sidebar.
     * It would display more or less the same information shown today (automation name and optional description, triggers/conditions/actions, and save button) but in a significantly smaller/condensed format. Mini cards basically.
+    * Almond powered automations would be integrated into this sidebar, so it eliminates the dialog you must skip when creating a new automation. Pretty similar to the dialog but just better integrated imo. 
     * You will not do any actual editing of things on the right, except for deleting or re-arranging the order of things. All of the triggers and conditions and actions will be shown using simple wording, just a text-based list. Clicking on it will update the view on the left where you perform the configuration. There will be an X icon to the right to delete. 
     * There would be a little grab bar icon (`mdi:drag-vertical`) for drag and drop re-ordering of actions that replaces up/down arrows. On desktop, this would be hidden behind the icon.
-    * Swap placement of Conditions and Actions. Since conditions are completely optional and often won't be used, I think they should be underneath actions. Lets the user create things quicker.
+    * Maybe swap placement of Conditions and Actions. Since conditions are completely optional and often won't be used, I think they should be underneath actions. Lets the user create things quicker.
     * Rather than the orange circular FAB with an outdated floppy disk icon reference, let's just have a button that says "Save Automation." When there's no unsaved changes the button would show in a gray disabled state, otherwise blue background.
   * On mobile devices the entire interface would be the sidebar described above. When you tap one of the list items, instead of showing it on the left, it would simply show the full card (with editing controls) underneath. So basically functions like an expansion panel / collapsible accordion menu type thing.
 
@@ -139,7 +139,7 @@ For example there's a `media_player.play_media` service and a `media_player.medi
 This proposal makes things significantly easier by grouping things in a logical way and optimizing the UI for these most common use cases. We use folders because having a ton of things in an unorganized way is hard to deal with. The ability to call any service will still remain, but it'll be listed at the very bottom as more of a "last resort." Most users will never have to use it.
 
 ### Grouping of Actions
-We're going to organize and group related services together in a smart and logical way. Rather than seeing on massive dropdown list with an overwhelming number of services, it's going to be really user friendly and approachable. 
+We're going to organize and group related services together in a smart and logical way. Rather than seeing one massive dropdown list with an overwhelming number of services, it's going to be really user friendly and approachable. 
 
 Below are the categories everything would be grouped into. Each category has a relevant icon that makes it easy to quickly identify with minimal reading. If you don't have a relevant device, you won't see that category - users without a smart vacuum won't see the vacuum category for example. 
 
@@ -166,9 +166,8 @@ Below are the categories everything would be grouped into. Each category has a r
 | ![counter-icon](https://i.imgur.com/mgGy0hZ.png) <!--`mdi:counter`--> | **Control a Counter**<br>Increment, decrement, or reset a counter. | 3 |
 | ![cover-icon](https://i.imgur.com/4p1O2qL.png) <!--`mdi:garage`--> | **Control a Cover**<br>Open or close a cover, set position. | 10 |
 
-
-Need feedback on: 
-* I'm probably missing a bunch of stuff (feedback welcome). Remotes? Weather? What else? Switch? Should switch be merged with input boolean?
+**Feedback Requested**: 
+* I'm probably missing a bunch of stuff, what would be important here? Remotes? Weather? What else? Switch obviously, but should Switch be merged with Input Boolean or is that too different?
 * Could or _should_ any of these categories be merged? TTS could maybe go under "Notify" for example since it's a voice notification. But maybe it's better at top level?
 * Maybe it is not a good idea to start everything with "Control a <blank>" cause now it makes it harder to parse the available actions quickly if they all start the same?
 
@@ -200,23 +199,25 @@ Integrations will be able to add their own custom triggers, conditions, and acti
 
 When sharing automations (more on that later), if the user who imports the automation does not have this integration on their system, it would help them install it. So you'd get a message that says "This action requires an integration to be installed" and then you click that and it launches the config flow to install it (or if not available via the UI it would be a link to the docs for that integration).  
 
-### Initial State
+### Smarter Almond Integration
+Need to think about this some more and figure out the best approach, but the basic gist is rather than having Almond be a separate dialog that you have to think about, you'd just enter the automation name as you normally do today. And then Almond would try to parse that and offer you suggestions. This could show up under your triggers/conditions/actions as "Suggested by Almond: Turn on light" and the user would just add it with one click but only if they wanted. 
+
+### Preview Conditions
+When you have an automation with conditions, that section will have a "Preview" button (or something in an overflow menu) that when clicked on will show either green checkmarks or red X's next to each condition. These would indicate whether the condition has been met or not. Clicking these icons will show either a tooltip or mini dialog with the current state. 
+
+### Initial State and Icon
 There will be an "Initial State on Startup" option that you can toggle on or off. Right now there's no way of doing so through the Automation Editor. Advanced mode only.
 
-### Icon
 User can set an icon in the Editor now. This would appear by the name field. Advanced mode only.
 
 ### Create Helpers
 You should be able to create helpers directly from the automation editor. If you notice that you need a condition on the state of an input boolean you don't have, quickly create one and set it all in the same flow. Same idea could be expanded elsewhere, if you're creating an automation around location and notice you don't have a zone for that yet, allow creating one directly in the automation editor. Would pop open a dialog.
 
-### Testing Automations
-_I think this was added as the "Execute" button a while back, have to check though if it works as I described or if it requires saving automation first_
-One of the more tedious parts of creating automations even for experienced users is actually _tweaking them_ until they're working as expected. The user might need to make a very minor adjustment like tweaking the value of a `delay` command but that involves saving, editing, reopening, reloading automations etc which can take quite a long time. There could be a much easier way.
+### Test Automations Before Saving
+One of the more tedious parts of creating automations, even for experienced users, is tweaking them to be just right. You might need to make very minor adjustments like tweaking the value of a delay command. But this involves saving, editing, reopening, reloading automations(?) etc. 
 
-At the very bottom of the page would be a `TEST AUTOMATION` button where the user could test run their automation prior to saving it.
+There can be a much easier way. Would be a "Test Now" button and it would run your actions. So you'd be able to test an automation prior to saving it, then keep tweaking it on the fly until it works how you want. Hitting Test Now button could also activate the "Preview Conditions" button described above (though it's not necessary to match conditions for this to work, much like the Execute button). 
 
-
-This would essentially be the same as running something on the "Services" page or the `TRIGGER` button on the more-info panel, but the benefit is that user doesn't have to save and then re-edit. I don't think it's necessary, but maybe even display some kind of helper window similar to Harmony Remotes where the user is asked to choose "Everything Works Fine" and "Something Needs Fixing" or something similar. 
 
 # Sharing Automations
 
@@ -247,8 +248,6 @@ Since everyones entities are going to be unique, it would replace the entity ID'
 Maybe experiment with a handful of pre-made automation templates where the automation is more or less done and the user just fills in some fields MadLibs style? Use [Chips](https://material.io/design/components/chips.html)?
 
 # Random UI Ideas - Incorporate Above
-Remove the "Naming" feature until you hit save? Then it could pre-populate with a best guess name already for you. Idea is to get people making automations right away without worrying about what it's named first etc... But I dunno, might be more of an annoyance. 
-
 Each thing would have a number, so it's clear which order things run in.
 
 ![1](http://services.google.com/fh/files/emails/crosssell_contesnt_number1.png)
@@ -263,11 +262,11 @@ Chips?
 # How it Compares
 Below is a table of some commonly created automations and the amount of steps (clicks or taps) it requires to create. Besides just pitting the current editor against this proposal, I am also comparing it to some of the larger platforms out there. I want to get it on par with those.  
 
-| Automation                         | HA Current | HA Proposal | Alexa | Google Home | HomeKit |
-|------------------------------------|------------|-------------|-------|-------------|---------|
-| Turn on light when motion detected | TBD        | TBD         | TBD   | TBD         | TBD     |
-|                                    | TBD        | TBD         | TBD   | TBD         | TBD     |
-|                                    | TBD        | TBD         | TBD   | TBD         | TBD     |
-|                                    | TBD        | TBD         | TBD   | TBD         | TBD     |
+| Automation                         | HA Current | HA Proposal | Alexa | Google | HomeKit |
+|------------------------------------|------------|-------------|-------|--------|---------|
+| Turn on light when motion detected | TBD        | TBD         | TBD   | TBD    | TBD     |
+|                                    | TBD        | TBD         | TBD   | TBD    | TBD     |
+|                                    | TBD        | TBD         | TBD   | TBD    | TBD     |
+|                                    | TBD        | TBD         | TBD   | TBD    | TBD     |
 
-_Note: Not using Almond or Device Automations for the current figures, always the full-fledged editor._
+_Note: Intentionally not using Almond or Device Automations for the current figures, always the full-fledged editor._
