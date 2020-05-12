@@ -92,10 +92,12 @@ Heading: _When this happens..._
 | ![arrive-home-icon](https://i.imgur.com/WSP3gCW.png) <!--`mdi:home-import-outline`--> | Arrive at Home              | ![right-chevron](https://i.imgur.com/0ftmdFm.png) |
 | ![leave-icon](https://i.imgur.com/a54WG1Q.png) <!--`mdi:exit-run`-->                  | Leave Home                  | ![right-chevron](https://i.imgur.com/0ftmdFm.png) |
 | ![zones-icon](https://i.imgur.com/ypaKsDB.png) <!--`mdi:map-marker-radius`-->         | Leaving or arriving at Zone | ![right-chevron](https://i.imgur.com/0ftmdFm.png) |
+| ![proximity-icon](https://i.imgur.com/gnhNf8t.png) <!--`mdi:crosshairs-gps`--> | Proximity              | ![right-chevron](https://i.imgur.com/0ftmdFm.png) |
+
 
 UI: Display a small info icon next to the dropdown that will allow user to see `more-info` panel. This way they can determine whether it's the right entity they want, and see the available states to use in automation. Or better yet, if all available states can be retrieved (leverage recorder or something?). 
 
-Another idea here, that I'm kind of iffy about, is hiding things that the user doesn't have. If user doesn't have any motion sensors inside their HA instance, it wouldn't display the "Motion Detected" trigger for example. This would make the UI even more simpler, but on the other hand it might be useful to show the user that they _can_ do certain things after buying the appropriate hardware. So it's sort of a tradeoff. Maybe display it but in a grayed out / disabled state.
+Another idea here, that I'm kind of iffy about, is hiding things that the user doesn't have. If user doesn't have any motion sensors inside their HA instance, it wouldn't display the "Motion Detected" trigger for example. This would make the UI even more simpler, but on the other hand it might be useful to show the user that they _can_ do certain things after buying the appropriate hardware. So it's sort of a tradeoff. Maybe display it but in a grayed out / disabled state or have a toggle or something so the user can see what's possible.
 
 ## Conditions
 Heading: _Under the condition... (optional)_
@@ -117,13 +119,6 @@ Time is after X / Time is before X
 Sun elevation and such
 
 Improve: Merge `Sun` and `Time` into one `Time of Day` condition.
-
-### Saved Condition Sets
-_Think of a better name: Quick Conditions, Common Conditions, Favorite Conditions, Recent Conditions?_
-
-Often times you'll find yourself reusing the same conditions across many automations. For example, let's say all of your TTS automations have the same three conditions (don't play during night time, don't play if media player is already in use, don't play if house is empty). Copying and pasting those conditions from one automation to another using YAML is super simple. But doing this from the UI? Not so much.
-
-Saved Condition Sets will solve this problem. All you have to do is create those conditions once, then you save it as a favorite basically. Next time you create an automation you can just select that saved condition set from an overflow menu and add it to your new automation. Could ALSO show "Copy automation from recently created automation" and show the last 5 or so. So if you're making 5 similar automations in a row, you won't have to save it as a set, simply import it from a recently created one.
 
 
 
@@ -149,6 +144,7 @@ Below are the categories everything would be grouped into. Each category has a r
 
 | Icon | Action Category | Services |
 | :--- | :--- | :---: |
+| ![lightning-bolt-icon](https://i.imgur.com/J9QH9N3.png) <!--`mdi:lightning-bolt`--> | **Quick Actions**<br>Import a previously saved set of actions to save time. | X |
 | ![light-icon](https://i.imgur.com/1oxzUWU.png) <!--`mdi:light`--> | **Control a Light**<br>Turn on, off, or toggle a light. | 3 |
 | ![fan-icon](https://i.imgur.com/NBQXJFM.png) <!--`mdi:fan`--> | **Control a Fan**<br>Turn on, off, or toggle a fan. | 3 |
 | ![toggle-icon](https://i.imgur.com/x75na9R.png) <!--`mdi:toggle-switch`--> | **Control an Input Boolean**<br>Turn on, off, or toggle an input boolean. | 3 |
@@ -169,30 +165,14 @@ Below are the categories everything would be grouped into. Each category has a r
 | ![timer-icon](https://i.imgur.com/aX2gxcG.png) <!--`mdi:timer-outline`--> | **Control a Timer**<br>Start, stop, pause, or cancel a timer. | 5 |
 | ![counter-icon](https://i.imgur.com/mgGy0hZ.png) <!--`mdi:counter`--> | **Control a Counter**<br>Increment, decrement, or reset a counter. | 3 |
 | ![cover-icon](https://i.imgur.com/4p1O2qL.png) <!--`mdi:garage`--> | **Control a Cover**<br>Open or close a cover, set position. | 10 |
+| ![wait-icon](https://i.imgur.com/AzRDgNN.png) <!--`mdi:dots-horizontal``--> | **Wait Until... (Wait Template)**<br>Wait until a certain condition is met before continuing running actions. | 1 |
+| ![delay-icon](https://i.imgur.com/AHkXJGJ.png) <!--`mdi:tortoise`--> | **Delay for Duration**<br>Delay the action from proceeding for a specified time. | 1 |
+| ![conditions-icon](https://i.imgur.com/WPoz0Ij.png) <!--`mdi:hand-right`--> | **Under These Conditions**<br>Any actions underneath this one will only run if conditions are met. | 1 |
 
 **Feedback Requested**: 
-* I'm probably missing a bunch of stuff, what would be important here? Remotes? Weather? What else? Switch obviously, but should Switch be merged with Input Boolean or is that too different?
+* I'm probably missing a bunch of stuff, what would be important here? Remotes? What else? Switches obviously, but should Switch be merged with Input Boolean or is that too different?
 * Could or _should_ any of these categories be merged? TTS could maybe go under "Notify" for example since it's a voice notification. But maybe it's better at top level?
 * Maybe it is not a good idea to start everything with "Control a <blank>" cause now it makes it harder to parse the available actions quickly if they all start the same?
-
-**Other**
-* Delay for...
-* Wait until...
-* Under the Conditions... (would benefit from the improvements to Conditions section above, use same type of UI)
-
-Here's an example of how it would look (OLD MOCKUP FROM OVER A YEAR AGO...REDO):
-![automation editor actions](https://i.imgur.com/GNsRacJ.png)
-
-The example mockup above combines **eighteen different services** into a very clean and organized list of just four items.
-* There are nice icons that allow you to quickly scan the list and find what you're looking for. These icons would use theme `primary-color` as the background color. In this example it's using the default theme which is blue, but here's some [more examples](https://i.imgur.com/cwpqZNd.png) of various colors.
-* Not only is it more readable in plain english, but also solves some discoverability issues. For example `camera.play_stream` and `stream.record` are related services, but they're on far opposite ends of the Services list. This UI combines them into a relevant group.
-* Although this pic has info buttons that can be hovered over for tooltips, I don't think they're needed as it's rather self explanatory already.
-
-**Step 2**: After selecting the category, you then select the entity from a dropdown list. This will be filtered to only show relevant entities - for example if you select "Control a Light" it would only show entities prefixed with `light.*` and so forth.
-
-**Step 3**: Lastly you select the specific action to perform. These would be radio selects or something similar, really simple layout. Print the "Friendly Name" inside here if there is one.
-
-![input boolean controls](https://i.imgur.com/NvjcHD0.gif)
 
 <hr>
 
@@ -203,18 +183,30 @@ Integrations will be able to add their own custom triggers, conditions, and acti
 
 When sharing automations (more on that later), if the user who imports the automation does not have this integration on their system, it would help them install it. So you'd get a message that says "This action requires an integration to be installed" and then you click that and it launches the config flow to install it (or if not available via the UI it would be a link to the docs for that integration).  
 
+### Quick Triggers / Actions / Conditions
+_Alternative names: Rapid, Favorite, Fast Favorites, Saved Sets, Frequently Used, Common, Recent?_
+
+Often times you'll find yourself re-using the same conditions across many automations. For example any time I use Text to Speech I always have three conditions - don't play during night hours, don't play if the media player is already playing something, and don't play if the apartment is empty. This is trivial to do in YAML since you can just copy and paste the parts you want from one automation to another. But it's cumbersome to recreate these all the time in the GUI. 
+
+So the idea of this feature is once you add some triggers/conditions/actions, you'll have the option of saving those for later. In my above example I would save that as "TTS Conditions" and then every time I add conditions there will be a quick menu to simply import those. This would be indicated by a lightning bolt icon ![lightning-bolt-icon](https://i.imgur.com/J9QH9N3.png) `mdi:lightning-bolt`
+
+This menu could also have "Copy from recently created automation" and it'd show the last five or so. This way if you're creating five or six similar automations in a row, you could simply import what you want from the other one.
+
 ### Smarter Almond Integration
 Need to think about this some more and figure out the best approach, but the basic gist is rather than having Almond be a separate dialog that you have to think about, you'd just enter the automation name as you normally do today. And then Almond would try to parse that and offer you suggestions. This could show up under your triggers/conditions/actions as "Suggested by Almond: Turn on light" and the user would just add it with one click but only if they wanted. 
 
 ### Preview Conditions
 When you have an automation with conditions, that section will have a "Preview" button (or something in an overflow menu) that when clicked on will show either green checkmarks or red X's next to each condition. These would indicate whether the condition has been met or not. Clicking these icons will show either a tooltip or mini dialog with the current state. 
 
+### User Friendly Templates
+Template support through the UI would be implemented where it makes sense in an easy and user-friendly way. Rather than making the user learn Jinja templates, wherever there is a text entry field, there'd be an "Insert Template" button with some of the more commonly used things like current time, current date, etc and you'd just pick from the list to insert it. There'd be an attribute one that you'd select an entity and then pick from the attributes which one you'd wanna show. I didn't think of this too much yet, other things have to get priority as one is a little more advanced.
+
 ### Initial State and Icon
 There will be an "Initial State on Startup" option that you can toggle on or off. Right now there's no way of doing so through the Automation Editor. Advanced mode only.
 
 User can set an icon in the Editor now. This would appear by the name field. Advanced mode only.
 
-### Create Helpers
+### Create Helpers on the fly
 You should be able to create helpers directly from the automation editor. If you notice that you need a condition on the state of an input boolean you don't have, quickly create one and set it all in the same flow. Same idea could be expanded elsewhere, if you're creating an automation around location and notice you don't have a zone for that yet, allow creating one directly in the automation editor. Would pop open a dialog.
 
 ### Test Automations Before Saving
@@ -262,6 +254,18 @@ Chips?
 
 ![image](https://storage.googleapis.com/spec-host-backup/mio-design%2Fassets%2F1gD9PUGah3V2AZ3CqSvFdsns3QiXGCM5t%2Fchips-types-action-outlined.png)
 
+Here's an example of how it would look (OLD MOCKUP FROM OVER A YEAR AGO...REDO):
+![automation editor actions](https://i.imgur.com/GNsRacJ.png)
+
+The example mockup above combines **eighteen different services** into a very clean and organized list of just four items.
+* There are nice icons that allow you to quickly scan the list and find what you're looking for. These icons would use theme `primary-color` as the background color. In this example it's using the default theme which is blue, but here's some [more examples](https://i.imgur.com/cwpqZNd.png) of various colors.
+* Not only is it more readable in plain english, but also solves some discoverability issues. For example `camera.play_stream` and `stream.record` are related services, but they're on far opposite ends of the Services list. This UI combines them into a relevant group.
+
+**Step 2**: After selecting the category, you then select the entity from a dropdown list. This will be filtered to only show relevant entities - for example if you select "Control a Light" it would only show entities prefixed with `light.*` and so forth.
+
+**Step 3**: Lastly you select the specific action to perform. These would be radio selects or something similar, really simple layout. Print the "Friendly Name" inside here if there is one.
+
+![input boolean controls](https://i.imgur.com/NvjcHD0.gif)
 
 # How it Compares
 Below is a table of some commonly created automations and the amount of steps (clicks or taps) it requires to create. Besides just pitting the current editor against this proposal, I am also comparing it to some of the larger platforms out there. I want to get it on par with those.  
