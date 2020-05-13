@@ -17,6 +17,7 @@ I have gathered a lot of feedback, and also done actual testing with new users. 
 3. **The interface is very unclear**. There's no descriptive text in the actual cards. Often you get a field to type things into, but it's never clear to the user what is expected from them. For example, if you create a "Time" trigger you might think of typing 4:45pm into the "At" field. Since there's no real-time validation you _think_ it worked until you actually attempt to save the automation and then you'll receive some unclear error message at the very top of the screen: `Message malformed: Invalid time specified: 4:45pm for dictionary value @ data['trigger'][0]['at']`
 4. **Terrible error handling**. There's no real-time error validation on anything. So the user could put in the wrong text input for 50 cards and only find out there's a problem when they go to save it. None of the error messages are user-friendly whatsoever. All of the error messages show up at the very TOP of your screen, so you won't even see them 99% of the time because you'll be scrolled further down.
 5. **Multiple ways of doing things**. There's been some good attempts at solving some of these issues with Almond natural language and Device Automations, but to be honest, these haven't really been elegantly rolled into the automation editor, they feel a little tacked on. Every time you want to create an automation you get the Almond dialog first that must be skipped, every time you get in the editor you're defaulted to Device which often must be changed... These are good things but can be implemented better.
+6. **Much of the community doesn't use it**. More advanced users have a number of reasons why they avoid the automation editor. In addition to some of the issues identified above, they also complain about more technical issues like their YAML code being rearranged, comments being stripped out on save, etc. But the problem here is if most of the prominent and active community members aren't using (and often _despise_ and _recommend against_) the automation editor, newcomers have nobody to turn to for help. I'm not necessarily saying we should cater to advanced users. But if the reality is that advanced users aren't going to be using this, then we need to make it easy enough to where it doesn't require any hand-holding.
 
 So this is an attempt at solving a lot of the issues I've found. Here's what this new Automation Editor would be like.
 
@@ -174,7 +175,7 @@ Below are the categories everything would be grouped into. Each category has a r
 
 **Feedback Requested**: 
 * I'm probably missing a bunch of stuff, what would be important here? Remotes? What else? Switches obviously, but should Switch be merged with Input Boolean or is that too different?
-* Could or _should_ any of these categories be merged? TTS could maybe go under "Notify" for example since it's a voice notification. But maybe it's better at top level?
+* Could or _should_ any of these categories be merged? TTS could maybe go under "Notify" for example since it's a voice notification. But maybe it's better at top level? Should the wait/delay/condition stuff go into a single category, and if so what should that be called?
 * Maybe it is not a good idea to start everything with "Control a <blank>" cause now it makes it harder to parse the available actions quickly if they all start the same?
 
 <hr>
@@ -204,18 +205,25 @@ When you have an automation with conditions, that section will have a "Preview" 
 ### User Friendly Templates
 Template support through the UI would be implemented where it makes sense in an easy and user-friendly way. Rather than making the user learn Jinja templates, wherever there is a text entry field, there'd be an "Insert Template" button with some of the more commonly used things like current time, current date, etc and you'd just pick from the list to insert it. There'd be an attribute one that you'd select an entity and then pick from the attributes which one you'd wanna show. I didn't think of this too much yet, other things have to get priority as one is a little more advanced.
 
-### Initial State and Icon
-There will be an "Initial State on Startup" option that you can toggle on or off. Right now there's no way of doing so through the Automation Editor. Advanced mode only.
-
-User can set an icon in the Editor now. This would appear by the name field. Advanced mode only.
+### If/Else Editor
+Want to have an editor for creating if/else and service templates etc. Need to figure out the best way to accomplish this, just jotting down the idea for now. The other things have to get priority first but this is something to tackle later.
 
 ### Create Helpers on the fly
-You should be able to create helpers directly from the automation editor. If you notice that you need a condition on the state of an input boolean you don't have, quickly create one and set it all in the same flow. Same idea could be expanded elsewhere, if you're creating an automation around location and notice you don't have a zone for that yet, allow creating one directly in the automation editor. Would pop open a dialog.
+Sometimes you're creating an automation and you want to add a condition whose criteria does not exist yet. You can add `input_boolean` and such easy now from the UI under Helpers, but this suggestion would make it even more convenient and quicker.
+
+Basically an "Add New" would be listed at the bottom of the dropdowns, and open up the dialog to create a new one. This is already done in certain spots like Areas. Once the user clicks add new it'll open the dialog to create an Input Boolean helper. When they hit save it's automatically added to the condition; no need to find out the entity ID or reload inputs or anything like that, it's all done for you in one convenient flow.
+
+This idea could also be expanded to other areas - if you're creating a location based automation and need a new zone, just create one from the automation editor. It'd pop open the add new zone dialog and you can add it/save it without ever leaving automation editor. 
 
 ### Test Automations Before Saving
 One of the more tedious parts of creating automations, even for experienced users, is tweaking them to be just right. You might need to make very minor adjustments like tweaking the value of a delay command. But this involves saving, editing, reopening, reloading automations(?) etc. 
 
 There can be a much easier way. Would be a "Test Now" button and it would run your actions. So you'd be able to test an automation prior to saving it, then keep tweaking it on the fly until it works how you want. Hitting Test Now button could also activate the "Preview Conditions" button described above (though it's not necessary to match conditions for this to work, much like the Execute button). 
+
+### Initial State and Icon (Advanced Mode only)
+There will be an "Initial State on Startup" option that you can toggle on or off. Right now there's no way of doing so through the Automation Editor. Advanced mode only.
+
+User can set an icon in the Editor now. This would appear by the name field. Advanced mode only. Not too important though so this would be a low priority thing or could be scrapped altogether. 
 
 
 # Sharing Automations
