@@ -46,13 +46,14 @@ So this is an attempt at solving a lot of the issues I've found. Here's what thi
   * It would be structured a bit similar to the Lovelace card editors. The left side of the screen will be where the configuration part takes place and the right side will serve as more of a "preview" (high level overview).
   * Left side is where you pick which action / trigger / condition you want and set all the options. The configuration part basically.
     * There would be a search / filter box above the triggers and actions, you'd be able to type something in and it would filter the list of cards/buttons whatever that may be... So if you type "garage" or "blinds" it would show the Cover trigger/action for example. So each thing would have aliases kinda. 
-  * Right side of the screen will be a "Details" or "Summary" docked sidebar.
-    * It would display more or less the same information shown today (automation name and optional description, triggers/conditions/actions, and save button) but in a significantly smaller/condensed format. Mini cards basically.
+  * Right side of the screen will be a "Details" or "Summary" docked sidebar. Can be collapsed if wanted.
+    * It would display more or less the same information shown today (automation name and optional description, triggers/conditions/actions, and save button) but in a significantly smaller/condensed format. Mini cards basically. It's intended as an outline / high-level summary. 
     * Almond powered automations would be integrated into this sidebar, so it eliminates the dialog you must skip when creating a new automation. Pretty similar to the dialog but just better integrated imo. 
     * You will not do any actual editing of things on the right, except for deleting or re-arranging the order of things. All of the triggers and conditions and actions will be shown using simple wording, just a text-based list. Clicking on it will update the view on the left where you perform the configuration. There will be an X icon to the right to delete. 
     * There would be a little grab bar icon (`mdi:drag-vertical`) for drag and drop re-ordering of actions that replaces up/down arrows. On desktop, this would be hidden behind the icon.
     * Maybe swap placement of Conditions and Actions. Since conditions are completely optional and often won't be used, I think they should be underneath actions. Lets the user create things quicker.
     * Rather than the orange circular FAB with an outdated floppy disk icon reference, let's just have a button that says "Save Automation." When there's no unsaved changes the button would show in a gray disabled state, otherwise blue background.
+      * Any steps that have errors would be shown in this sidebar with a red exclamation point over their icon. So you could easily see what needs addressing. Would not be able to save until fixing the errors. These errors would be user friendly such as "Your automation currently lacks an Action step. Add one now!"
   * On mobile devices the entire interface would be the sidebar described above. When you tap one of the list items, instead of showing it on the left, it would simply show the full card (with editing controls) underneath. So basically functions like an expansion panel / collapsible accordion menu type thing.
 
 <hr>
@@ -103,6 +104,8 @@ Another idea here, that I'm kind of iffy about, is hiding things that the user d
 Heading: _Under the condition... (optional)_
 
 At the very top would be a radio button to select ALL conditions (default) or ANY condition. If "Any condition" is selected, this would add "or" text between each card.
+
+Also want to look at what the most common conditions are. Want to implement things that currently require templates to do. Like don't trigger this automation if it has ran in the past X minutes. Or don't run this automation until Home Assistant has been running for 2-3 minutes. Stuff like that should be easy to do in this editor.
 
 * **Time of Day**
   * Specific Times (Start / End)
@@ -166,7 +169,7 @@ Below are the categories everything would be grouped into. Each category has a r
 | ![counter-icon](https://i.imgur.com/mgGy0hZ.png) <!--`mdi:counter`--> | **Control a Counter**<br>Increment, decrement, or reset a counter. | 3 |
 | ![cover-icon](https://i.imgur.com/4p1O2qL.png) <!--`mdi:garage`--> | **Control a Cover**<br>Open or close a cover, set position. | 10 |
 | ![wait-icon](https://i.imgur.com/AzRDgNN.png) <!--`mdi:dots-horizontal``--> | **Wait Until... (Wait Template)**<br>Wait until a certain condition is met before continuing running actions. | 1 |
-| ![delay-icon](https://i.imgur.com/AHkXJGJ.png) <!--`mdi:tortoise`--> | **Delay for Duration**<br>Delay the action from proceeding for a specified time. | 1 |
+| ![delay-icon](https://i.imgur.com/AHkXJGJ.png) <!--`mdi:tortoise`--> | **Delay for Duration**<br>Waits for a set amount of time before continuing your Actions. | 1 |
 | ![conditions-icon](https://i.imgur.com/WPoz0Ij.png) <!--`mdi:hand-right`--> | **Under These Conditions**<br>Any actions underneath this one will only run if conditions are met. | 1 |
 
 **Feedback Requested**: 
