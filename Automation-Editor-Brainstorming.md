@@ -65,6 +65,12 @@ One of the friction points for beginners is that although they know exactly what
 So it would be very helpful if the triggers section focused more on common use cases. Not only does it eliminate a lot of confusion but it also provides some inspiration too.
 
 Heading: _When this happens..._
+* **Weather Event**
+  * Temperature (less than, equal to, greater than). Slider for temperature with value listed in large font above it.
+  * Wind Speed (less than, equal to, greater than). Slider for miles per hour with value listed in large font.
+  * Humidity (Dry, Comfortable, Moist) - add percentages to these options
+  * Weather State (Sunny, Cloudy, Rainy, Snowy, Hazy, Foggy)
+  * Visibility and/or Air Pressure? Or is that too much.
 * **Location Event**
   * Leaving or arriving at home
   * Leaving or arriving at a zone
